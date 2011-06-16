@@ -265,11 +265,37 @@ COMMON_PACKAGE_SUFFIX := .zip
 COMMON_JAVA_PACKAGE_SUFFIX := .jar
 COMMON_ANDROID_PACKAGE_SUFFIX := .apk
 
+<<<<<<< HEAD   (e93ceafe6a90348abd5da70af33f6225910d0e97 Snap for 6986656 from 58bbc5d94a29dd8621b5aedca0cb8801730da2)
 ifdef TMPDIR
 JAVA_TMPDIR_ARG := -Djava.io.tmpdir=$(TMPDIR)
 else
 JAVA_TMPDIR_ARG :=
 endif
+||||||| BASE   (978f86ea5439ce192e9c343fc2565f1ec4e2e6d2 Merge "Increase the Java heap size for droiddoc")
+# list of flags to turn specific warnings in to errors
+TARGET_ERROR_FLAGS := -Werror=return-type -Werror=non-virtual-dtor -Werror=address -Werror=sequence-point
+
+# TODO: do symbol compression
+TARGET_COMPRESS_MODULE_SYMBOLS := false
+
+# Default is to prelink modules.
+TARGET_PRELINK_MODULE := true
+
+# Default shell is ash. Other possible value is mksh.
+TARGET_SHELL := ash
+=======
+# list of flags to turn specific warnings in to errors
+TARGET_ERROR_FLAGS := -Werror=return-type -Werror=non-virtual-dtor -Werror=address -Werror=sequence-point
+
+# TODO: do symbol compression
+TARGET_COMPRESS_MODULE_SYMBOLS := false
+
+# Default is to prelink modules.
+TARGET_PRELINK_MODULE := true
+
+# Default shell is mksh. Other possible value is ash.
+TARGET_SHELL := mksh
+>>>>>>> CHANGE (256b14b2f868223e9adcdd355acffb950b230fb1 Switch back to mksh as the default)
 
 # ###############################################################
 # Include sub-configuration files
