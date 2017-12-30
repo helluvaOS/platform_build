@@ -378,6 +378,7 @@ endif
 # Build broken variables that should be treated as booleans
 _build_broken_bool_vars :=
 
+<<<<<<< HEAD   (f18b00186f9e8e5f12f8d208d2e8085fe3ee9939 Version bump to BP1A.250405.007.C1 [core/build_id.mk])
 # Build broken variables that should be treated as lists
 _build_broken_list_vars := \
   BUILD_BROKEN_PLUGIN_VALIDATION \
@@ -385,6 +386,13 @@ _build_broken_list_vars := \
 _build_broken_var_names := $(_build_broken_bool_vars)
 _build_broken_var_names += $(_build_broken_list_vars)
 $(foreach v,$(_build_broken_var_names),$(eval $(v) :=))
+||||||| BASE   (256b14b2f868223e9adcdd355acffb950b230fb1 Switch back to mksh as the default)
+# Default shell is mksh. Other possible value is ash.
+TARGET_SHELL := mksh
+=======
+# Default shell is ash. Other possible value is mksh.
+TARGET_SHELL := ash
+>>>>>>> CHANGE (cdbecbdd8427d0c1c0cb640449ce38f768c33f52 Revert "Switch back to mksh as the default")
 
 # ###############################################################
 # Include sub-configuration files
