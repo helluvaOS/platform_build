@@ -119,6 +119,9 @@ endif
 # compiles except for arm, so the HOST is whatever we are
 # running on
 
+# DO NOT SUBMIT: test with musl on
+USE_HOST_MUSL := true
+
 # HOST_OS
 ifneq (,$(findstring Linux,$(UNAME)))
   HOST_OS := linux
@@ -174,8 +177,13 @@ endif
 # HOST_ARCH
 ifneq (,$(findstring x86_64,$(UNAME)))
   HOST_ARCH := x86_64
-  HOST_2ND_ARCH := x86
   HOST_IS_64_BIT := true
+
+  ifneq ($(USE_HOST_MUSL),true)
+    HOST_2ND_ARCH := x86
+  else
+    HOST_2ND_ARCH :=
+  endif
 else
 ifneq (,$(findstring i686,$(UNAME))$(findstring x86,$(UNAME)))
 $(error Building on a 32-bit x86 host is not supported: $(UNAME)!)
