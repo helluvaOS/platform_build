@@ -182,6 +182,11 @@ $(error Building on a 32-bit x86 host is not supported: $(UNAME)!)
 endif
 endif
 
+# The simulator does not support 32 bit architectures.
+ifeq ($(ART_USE_SIMULATOR),true)
+  HOST_2ND_ARCH :=
+endif
+
 ifeq ($(HOST_OS),darwin)
   # Mac no longer supports 32-bit executables
   HOST_2ND_ARCH :=
