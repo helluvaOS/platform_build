@@ -136,6 +136,7 @@ def BuildSuperImageFromDict(info_dict, output):
   if info_dict.get("build_non_sparse_super_partition") != "true":
     cmd.append("--sparse")
 
+  cmd += ["--force-full-image"]
   cmd += ["--output", output]
 
   common.RunAndCheckOutput(cmd)
