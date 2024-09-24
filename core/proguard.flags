@@ -1,16 +1,3 @@
-# Keep classes and members with the platform-defined @VisibleForTesting annotation.
--keep @com.android.internal.annotations.VisibleForTesting class *
--keepclassmembers class * {
-    @com.android.internal.annotations.VisibleForTesting *;
-}
-
-# Keep classes and members with platform @TestApi annotations, similar to
-# @VisibleForTesting.
--keep @android.annotation.TestApi class *
--keepclassmembers class * {
-    @android.annotation.TestApi *;
-}
-
 # Keep classes and members with non-platform @VisibleForTesting annotations, but
 # only within platform-defined packages. This avoids keeping external, library-specific
 # test code that isn't actually needed for platform testing.
@@ -36,26 +23,6 @@
 -if class * extends @com.android.internal.annotations.WeaklyReferencedCallback **
 -keepclassmembers,allowaccessmodification,allowobfuscation,allowshrinking class * {
   !synthetic <1> *;
-}
-
-# Understand the common @Keep annotation from various Android packages:
-#  * android.support.annotation
-#  * androidx.annotation
-#  * com.android.internal.annotations
--keep class **android**.annotation*.Keep
-
--keep @**android**.annotation*.Keep class * { *; }
-
--keepclasseswithmembers class * {
-    @**android**.annotation*.Keep <methods>;
-}
-
--keepclasseswithmembers class * {
-    @**android**.annotation*.Keep <fields>;
-}
-
--keepclasseswithmembers class * {
-    @**android**.annotation*.Keep <init>(...);
 }
 
 # Keep Dalvik optimization annotations. These annotations are special in that
