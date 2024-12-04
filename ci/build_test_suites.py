@@ -71,8 +71,8 @@ class BuildPlanner:
 
   def create_build_plan(self):
 
-    if 'optimized_build' not in self.build_context.enabled_build_features:
-      return BuildPlan(set(self.args.extra_targets), set())
+    #if 'optimized_build' not in self.build_context.enabled_build_features:
+    #  return BuildPlan(set(self.args.extra_targets), set())
 
     if not self.build_context.test_infos:
       logging.warning('Build context has no test infos, skipping optimizations.')
