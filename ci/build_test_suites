@@ -15,5 +15,17 @@
 # limitations under the License.
 set -euo pipefail
 
+echo "--- start ---"
 build/soong/soong_ui.bash --make-mode build_test_suites
+echo "--- end build_test_suites build ---"
+
+cp ./out/soong/release-config/release_config-aosp_arm64-trunk_staging.vars $DIST_DIR/before_release_config-aosp_arm64-trunk_staging.vars
+cat ./out/soong/soong.${TARGET_PRODUCT}.variables
+cat ./out/soong/soong.${TARGET_PRODUCT}.extra.variables
+
 $(build/soong/soong_ui.bash --dumpvar-mode HOST_OUT)/bin/build_test_suites $@
+
+echo "--- AT THE END ---"
+cp ./out/soong/release-config/release_config-aosp_arm64-trunk_staging.vars $DIST_DIR/after_release_config-aosp_arm64-trunk_staging.vars
+cat ./out/soong/soong.${TARGET_PRODUCT}.variables
+cat ./out/soong/soong.${TARGET_PRODUCT}.extra.variables
