@@ -16,6 +16,24 @@
       "message": "The breakage is caused by auto-merging from AOSP to internal failed for aosp/3446212 and aosp/3444766 while the child CL (aosp/3445142) in the same topic was successfully merged into internal. Manual cherry-picks have been created in internal branch",
       "revId": "ab772313849bb0e91ca81e9205de6c0a6505f3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079a70a8_fa321270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3096390
+      },
+      "writtenOn": "2025-01-13T17:43:40Z",
+      "side": 1,
+      "message": "There is another weird problem with the manual cherry-pick. Let\u0027s just do the reverts for now and investigate the cause of the auto-merge failures later.",
+      "parentUuid": "72214fb5_ce78309f",
+      "revId": "ab772313849bb0e91ca81e9205de6c0a6505f3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
