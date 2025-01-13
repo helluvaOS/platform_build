@@ -34,6 +34,24 @@
       "parentUuid": "23adb71a_7ac428e2",
       "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da60e286_23572b66",
+        "filename": "core/robolectric_test_config_template.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1957215
+      },
+      "writtenOn": "2025-01-13T19:16:56Z",
+      "side": 1,
+      "message": "Huh pretty sure overriding the test jar would be bad, but I suppose it\u0027s unlikely.",
+      "parentUuid": "07873b1a_f930fb47",
+      "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
