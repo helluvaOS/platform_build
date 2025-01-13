@@ -16,6 +16,24 @@
       "message": "All the other templates put this at the top, right after the `\u003ctest class...\u003e` line.  I don\u0027t know if ordering matters, but might as well put it there for consistency.",
       "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07873b1a_f930fb47",
+        "filename": "core/robolectric_test_config_template.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2025-01-13T19:07:02Z",
+      "side": 1,
+      "message": "order does matter. If your Android.bp plans to override some existing options, adding this here makes sense. However, existing options are all java-flags, unlikely you can override these.\n\nFor other usage of EXTRA_TEST_RUNNER_CONFIGS, they are listed before other options only for `runner` and `package`, which shouldn\u0027t be overridden. Maybe that\u0027s why EXTRA_TEST_RUNNER_CONFIGS is added at the top.",
+      "parentUuid": "23adb71a_7ac428e2",
+      "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
