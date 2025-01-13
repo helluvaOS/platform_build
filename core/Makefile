@@ -1053,13 +1053,26 @@ $(call declare-0p-target,$(INSTALLED_FILES_JSON_ROOT))
 
 #------------------------------------------------------------------
 # dtb
+
+# We only need the DTB if we're building a bootimage, but the conditions that
+# determine whether we're building a bootimage are too complex to duplicate
+# here. Instead, define a function to lazily populate and return
+# INSTALLED_DTBIMAGE_TARGET when we later construct command lines that
+# actually need it.
+
+define define-installed-dtbimage-target
 ifdef BOARD_INCLUDE_DTB_IN_BOOTIMG
 INSTALLED_DTBIMAGE_TARGET := $(PRODUCT_OUT)/dtb.img
 ifdef BOARD_PREBUILT_DTBIMAGE_DIR
 $(INSTALLED_DTBIMAGE_TARGET) : $(sort $(wildcard $(BOARD_PREBUILT_DTBIMAGE_DIR)/*.dtb))
 	cat $^ > $@
-endif
-endif
+endif # BOARD_PREBUILT_DTBIMAGE_DIR
+endif # BOARD_INCLUDE_DTB_IN_BOOTIMG
+endef
+
+define install-dtbimage-target
+$(eval $(call define-installed-dtbimage-target))
+endef
 
 
 # -----------------------------------------------------------------
@@ -1388,6 +1401,7 @@ endif
 
 ifndef BUILDING_VENDOR_BOOT_IMAGE
 ifdef BOARD_INCLUDE_DTB_IN_BOOTIMG
+  $(call install-dtbimage-target)
   INTERNAL_BOOTIMAGE_ARGS += --dtb $(INSTALLED_DTBIMAGE_TARGET)
 endif
 endif
@@ -1679,6 +1693,7 @@ ifdef BOARD_INCLUDE_DTB_IN_BOOTIMG
   ifneq ($(BUILDING_VENDOR_KERNEL_BOOT_IMAGE),true)
     # If we have vendor_kernel_boot partition, we migrate dtb image to that image
     # and allow dtb in vendor_boot to be empty.
+    $(call install-dtbimage-target)
     INTERNAL_VENDOR_BOOTIMAGE_ARGS += --dtb $(INSTALLED_DTBIMAGE_TARGET)
   endif
 endif
@@ -1828,6 +1843,7 @@ INSTALLED_VENDOR_KERNEL_BOOTIMAGE_TARGET := $(PRODUCT_OUT)/vendor_kernel_boot.im
 $(INSTALLED_VENDOR_KERNEL_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(INTERNAL_VENDOR_KERNEL_RAMDISK_TARGET)
 
 ifdef BOARD_INCLUDE_DTB_IN_BOOTIMG
+  $(call install-dtbimage-target)
   INTERNAL_VENDOR_KERNEL_BOOTIMAGE_ARGS += --dtb $(INSTALLED_DTBIMAGE_TARGET)
   $(INSTALLED_VENDOR_KERNEL_BOOTIMAGE_TARGET): $(INSTALLED_DTBIMAGE_TARGET)
 endif
@@ -2785,6 +2801,7 @@ ifdef BOARD_INCLUDE_RECOVERY_ACPIO
   INTERNAL_RECOVERYIMAGE_ARGS += --recovery_acpio $(BOARD_RECOVERY_ACPIO)
 endif
 ifdef BOARD_INCLUDE_DTB_IN_BOOTIMG
+  $(call install-dtbimage-target)
   INTERNAL_RECOVERYIMAGE_ARGS += --dtb $(INSTALLED_DTBIMAGE_TARGET)
 endif
 endif # (BUILDING_VENDOR_BOOT_IMAGE and BOARD_USES_RECOVERY_AS_BOOT)
