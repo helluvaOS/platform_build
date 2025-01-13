@@ -52,6 +52,24 @@
       "parentUuid": "07873b1a_f930fb47",
       "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fb1aac_54c0e1f1",
+        "filename": "core/robolectric_test_config_template.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1957215
+      },
+      "writtenOn": "2025-01-13T19:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da60e286_23572b66",
+      "revId": "e23567b5e43fe5050a9dbaeeee5a5c7322f9dfef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
