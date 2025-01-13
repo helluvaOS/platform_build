@@ -46,6 +46,30 @@
       },
       "revId": "5ae386cdb4ddad4861b623f138de28b1a13fa1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2e4c51_64d14bc4",
+        "filename": "target/product/gsi_release.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2025-01-13T03:12:07Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "a80a316d_0563b137",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "5ae386cdb4ddad4861b623f138de28b1a13fa1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
