@@ -22,6 +22,30 @@
       },
       "revId": "5ae386cdb4ddad4861b623f138de28b1a13fa1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80a316d_0563b137",
+        "filename": "target/product/gsi_release.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1307893
+      },
+      "writtenOn": "2025-01-13T02:58:34Z",
+      "side": 0,
+      "message": "It will cause error if we don\u0027t have default value.\n\ne.g.\n```\nOPTIONAL_64_SUFFIX \u003d select((soong_config_variable(\"gsi\", \"building_gsi\"), soong_config_variable(\"ANDROID\", \"TARGET_SUPPORTS_32_BIT_APPS\"), soong_config_variable(\"ANDROID\", \"TARGET_SUPPORTS_64_BIT_APPS\")), {\n    (true, default, true): \"64\",\n    (false, false, default): \"64\",\n    (default, default, default): \"\",   \u003c--- It will alwasy run this case, because we don\u0027t have default value in `soong_config_variables.mk\n})\n```\n\nAnd that\u0027s why we need this fix.",
+      "parentUuid": "4a601101_bde64f3f",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "5ae386cdb4ddad4861b623f138de28b1a13fa1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
