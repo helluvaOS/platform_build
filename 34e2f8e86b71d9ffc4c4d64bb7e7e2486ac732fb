@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771fea0b_d6296c9c",
+        "filename": "tools/aconfig/aconfig/data/finalized_flags_35.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-14T07:59:35Z",
+      "side": 1,
+      "message": "Suggest we auto-generate this file as part of the build (genrule that takes as input all prebuilts/sdk/*/flags.txt files).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032b0e63_f7a174c9",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-14T07:59:35Z",
+      "side": 1,
+      "message": "Soon we\u0027ll also have a minor component to the API level, see go/android-sdk-new-versioning-scheme.",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61bde8d6_bddff607",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "  // SDK level in which the flag was finalized.  The format is a string of the form\n  // \"major.minor\", e.g. \"34.0\" or \"35.1\".\n  optional string min_sdk \u003d 5;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f464a87_d9de2488",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-14T07:59:35Z",
+      "side": 1,
+      "message": "SDK extension verisons are made up of two entities: the ID of the SDK extention (i.e. the T extensions, available on Android T and later, the U extensions available on Android U and later, ... or one of the special SDK extensions (currently only AD_SERVICES)), and a version code (int). If an API is part of the T ext, it\u0027s also part of the U ext, and any later dessert extentions.\n\nIt\u0027s complicated....",
+      "fixSuggestions": [
+        {
+          "fixId": "4a56112d_b2f7a6b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "  // SDK extension versions in which the flag was finalized.\n  repeated int32 min_sdk_extension \u003d 6;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
