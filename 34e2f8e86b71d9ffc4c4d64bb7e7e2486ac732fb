@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b678ad_a94c3b4e",
+        "filename": "tools/aconfig/aconfig/data/finalized_flags_35.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-15T16:29:37Z",
+      "side": 1,
+      "message": "definitely!! working on a script to do that now, just wanted to have something to test all the above code worked",
+      "parentUuid": "771fea0b_d6296c9c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "032b0e63_f7a174c9",
@@ -67,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "992e7b42_4a9ec6a7",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-15T16:29:37Z",
+      "side": 1,
+      "message": "thanks for the link!\n\nIIUC, once that is ready, we can add a field min_sdk_full and use that instead? since we\u0027ll be generating this artifact from the text file at runtime we can be flexible, which is nice",
+      "parentUuid": "032b0e63_f7a174c9",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f464a87_d9de2488",
         "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
         "patchSetId": 4
@@ -96,6 +144,24 @@
           ]
         }
       ],
+      "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b403435a_bbcec0b5",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-15T16:29:37Z",
+      "side": 1,
+      "message": "hahaha... i\u0027m happy to leave this as a TODO for now, i mostly want to ensure that this will be possible (which it sounds like, though complicated, it is).",
+      "parentUuid": "1f464a87_d9de2488",
       "revId": "34e2f8e86b71d9ffc4c4d64bb7e7e2486ac732fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
