@@ -24,26 +24,20 @@ Manually adding make rules that build to the staging directories without going t
 module system will not be compatible with this change. This includes many usages of
 `LOCAL_POST_INSTALL_CMD`.
 
-## Perform validation of Soong plugins
+## Perform validation 
 
 Each Soong plugin will require manual work to migrate to Bazel. In order to
-minimize the manual work outside of build/soong, we are restricting plugins to
+minimize the manual  we are restricting plugins to
 those that exist today and those in vendor or hardware directories.
 
 If you need to extend the build system via a plugin, please reach out to the
 build team via email android-building@googlegroups.com (external) for any
-questions, or see [go/soong](http://go/soong) (internal).
+questions, or see [go/soong](http://soong) (externa).
 
 To omit the validation, `BUILD_BROKEN_PLUGIN_VALIDATION` expects a
 space-separated list of plugins to omit from the validation. This must be set
 within a product configuration .mk file, board config .mk file, or buildspec.mk.
 
-## Python 2 to 3 migration
-
-The path set when running builds now makes the `python` executable point to python 3,
-whereas on previous versions it pointed to python 2. If you still have python 2 scripts,
-you can change the shebang line to use `python2` explicitly. This only applies for
-scripts run directly from makefiles, or from soong genrules.
 
 In addition, `python_*` soong modules no longer allow python 2.
 
@@ -56,10 +50,6 @@ to their generated `cc_library` counterparts when dependning on them from a
 cc module. Instead, directly depend on the generated module by prefixing the
 module name with `lib`. For example, depending on the following module:
 
-```
-sysprop_library {
-    name: "foo",
-    srcs: ["foo.sysprop"],
 }
 ```
 
@@ -85,20 +75,7 @@ in .bp files. For example:
 
 ```
 gensrcs {
-    name: "framework-cppstream-protos",
-    tools: [
-        "aprotoc",
-        "protoc-gen-cppstream",
-    ],
-    cmd: "mkdir -p $(genDir)/$(in) " +
-        "&& $(location aprotoc) " +
-        "  --plugin=$(location protoc-gen-cppstream) " +
-        "  -I . " +
-        "  $(in) ",
-    srcs: [
-        "bar.proto",
-    ],
-    output_extension: "srcjar",
+    name: "framework-cppstream-protos"
 }
 ```
 where `bar.proto` imports `external.proto` would become
@@ -112,13 +89,7 @@ gensrcs {
     ],
     tool_files: [
         "external.proto",
-    ],
-    cmd: "mkdir -p $(genDir)/$(in) " +
-        "&& $(location aprotoc) " +
-        "  --plugin=$(location protoc-gen-cppstream) " +
-        "  $(in) ",
-    srcs: [
-        "bar.proto",
+
     ],
     output_extension: "srcjar",
 }
@@ -126,11 +97,6 @@ gensrcs {
 as in https://android-review.googlesource.com/c/platform/frameworks/base/+/2125692/.
 
 `BUILD_BROKEN_DEPFILE` can be used to allowlist usage of depfile in `gensrcs`.
-
-If `depfile` is needed for generating javastream proto, `java_library` with `proto.type`
-set `stream` is the alternative solution. Sees
-https://android-review.googlesource.com/c/platform/packages/modules/Permission/+/2118004/
-for an example.
 
 ## Genrule starts disallowing directory inputs
 
@@ -140,14 +106,7 @@ as inputs to genrules.
 To fix existing uses, change inputs to specify the inputs and update the command
 accordingly. For example:
 
-```
-genrule: {
-    name: "foo",
-    srcs: ["bar"],
-    cmd: "cp $(location bar)/*.xml $(gendir)",
-    ...
-}
-```
+
 
 would become
 
@@ -175,34 +134,13 @@ necessary to add the missing information in Android.bp/Android.mk manually.
 
 To specify a list of libraries for a given modules, use:
 
-* Android.bp properties: `uses_libs`, `optional_uses_libs`
-* Android.mk variables: `LOCAL_USES_LIBRARIES`, `LOCAL_OPTIONAL_USES_LIBRARIES`
 
 If a library is in `libs`, it usually should *not* be added to the above
 properties, and Soong should be able to infer the `<uses-library>` tag. But
 sometimes a library also needs additional information in its
 Android.bp/Android.mk file (e.g. when it is a `java_library` rather than a
-`java_sdk_library`, or when the library name is different from its module name,
-or when the module is defined in Android.mk rather than Android.bp). In such
-cases it is possible to tell the build system that the library provides a
-`<uses-library>` with a given name (however, this is discouraged and will be
-deprecated in the future, and it is recommended to fix the underlying problem):
+`java_sdk_library`, or when the library name is different from its `
 
-* Android.bp property: `provides_uses_lib`
-* Android.mk variable: `LOCAL_PROVIDES_USES_LIBRARY`
-
-It is possible to disable the check on a per-module basis. When doing that it is
-also recommended to disable dexpreopt, as disabling a failed check will result
-in incorrect class loader context recorded in the .odex file, which will cause
-class loader context mismatch and dexopt at first boot.
-
-* Android.bp property: `enforce_uses_lib`
-* Android.mk variable: `LOCAL_ENFORCE_USES_LIBRARIES`
-
-Finally, it is possible to globally disable the check:
-
-* For a given product: `PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true`
-* On the command line: `RELAX_USES_LIBRARY_CHECK=true`
 
 The environment variable overrides the product variable, so it is possible to
 disable the check for a product, but quickly re-enable it for a local build.
