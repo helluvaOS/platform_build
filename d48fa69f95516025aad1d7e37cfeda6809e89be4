@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f8642f_3cc4aa0f",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig_internal.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1981530
+      },
+      "writtenOn": "2025-01-15T21:52:43Z",
+      "side": 1,
+      "message": "Can you add a note that says this does not include the package name?",
+      "fixSuggestions": [
+        {
+          "fixId": "c35ae45f_55b83ad9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig_protos/protos/aconfig_internal.proto",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  // Name of the flag (required). Must match name in the aconfig declaration. This does not include the package name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d48fa69f95516025aad1d7e37cfeda6809e89be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
