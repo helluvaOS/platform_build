@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e4cd28_4af2aa5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-15T09:20:43Z",
+      "side": 1,
+      "message": "a",
+      "revId": "741ef422e229dc653ef914e252726d6ee2db335d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0d1023_efcb3303",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-15T09:20:43Z",
+      "side": 1,
+      "message": "Should we remove the setting [here](https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/make/target/product/default_art_config.mk;drc\u003d7a4131f949b28539117c041a91f53bdd577cdf0c;l\u003d107) or do we need in both places?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "741ef422e229dc653ef914e252726d6ee2db335d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
