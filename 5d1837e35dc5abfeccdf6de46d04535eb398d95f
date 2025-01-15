@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff843cf3_08c10c62",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-15T20:33:38Z",
+      "side": 1,
+      "message": "aconfig.proto is 100% backwards compatible, so OEMs can build tooling around the all_aconfig_declarations blob without fear of upstream changes breaking that tooling.\n\nDo we need the same backwards compatibility for the messages this CL adds? If not, consider moving them to a new filed `aconfig_internal.proto` or similar, and add a comment to that file that all bets are off wrt compatibility.",
+      "fixSuggestions": [
+        {
+          "fixId": "57357b75_fd8fa0f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "  // TODO - b/315025930: Add support for minor SDK version \u0026 SDK extension.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d1837e35dc5abfeccdf6de46d04535eb398d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
