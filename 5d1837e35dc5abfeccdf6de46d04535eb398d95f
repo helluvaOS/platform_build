@@ -34,6 +34,24 @@
       ],
       "revId": "5d1837e35dc5abfeccdf6de46d04535eb398d95f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d85e34_ddef8962",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-15T21:03:05Z",
+      "side": 1,
+      "message": "Thanks for the context! I think when we want to implement a runtime archive of finalized flags, we will need this proto to be stored on device and therefore be backwards compatible.\n\nHowever, since I\u0027m not sure when that will happen, I think it\u0027s a good idea to put this in a separate file, and if/when we decide to store it we can move it here so we don\u0027t tie ourselves into maintaining this until we have to. Thanks!",
+      "parentUuid": "ff843cf3_08c10c62",
+      "revId": "5d1837e35dc5abfeccdf6de46d04535eb398d95f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
