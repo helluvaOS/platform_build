@@ -39,6 +39,30 @@
       },
       "revId": "741ef422e229dc653ef914e252726d6ee2db335d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa4f1e3_b46ed11c",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1951966
+      },
+      "writtenOn": "2025-01-15T09:34:29Z",
+      "side": 1,
+      "message": "Ideally we would only need it in one place. Though, I don\u0027t think it is harmful to have it in both place for now and then removed them both for flag clean up later.",
+      "parentUuid": "2e0d1023_efcb3303",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "741ef422e229dc653ef914e252726d6ee2db335d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
