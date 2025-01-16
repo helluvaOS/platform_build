@@ -34,6 +34,24 @@
       ],
       "revId": "d48fa69f95516025aad1d7e37cfeda6809e89be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1216289_634938a9",
+        "filename": "tools/aconfig/aconfig_protos/protos/aconfig_internal.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-16T19:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f8642f_3cc4aa0f",
+      "revId": "d48fa69f95516025aad1d7e37cfeda6809e89be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
