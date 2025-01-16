@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9953157c_ec6219f3",
+        "filename": "target/product/generic/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-16T01:09:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t this go against the spirit of GSI/treble? You\u0027re allowing differences in the image depending on what product is being built.",
+      "revId": "c651d3cbb5f9a3173c0af35d10a52aa4e2fb4c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
