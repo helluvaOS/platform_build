@@ -16,6 +16,24 @@
       "message": "It seems weird to truncate the file instead of having make_vbmeta_image produce a correctly-sized file, but if soong already does it and it works, I guess we can go with this for now.",
       "revId": "d44e13b41ae5f600e1279f2c5b60344c4f8c7088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69843498_df546ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-01-16T19:15:58Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not quite sure because I think the same could have been achieved by specifying this value as a `--padding_size` argument in `avbtool make_vbmeta_image` invocation. Maybe we can revisit this later.",
+      "parentUuid": "77edcb2f_3c5edfeb",
+      "revId": "d44e13b41ae5f600e1279f2c5b60344c4f8c7088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
