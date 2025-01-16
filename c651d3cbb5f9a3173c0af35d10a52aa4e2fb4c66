@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t this go against the spirit of GSI/treble? You\u0027re allowing differences in the image depending on what product is being built.",
       "revId": "c651d3cbb5f9a3173c0af35d10a52aa4e2fb4c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd50ab18_38fc49f1",
+        "filename": "target/product/generic/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2025-01-16T01:12:00Z",
+      "side": 1,
+      "message": "The difference happens only for 32-bit targets vs. 64-bit targets, and this is actually following Makefile\u0027s behavior.",
+      "parentUuid": "9953157c_ec6219f3",
+      "revId": "c651d3cbb5f9a3173c0af35d10a52aa4e2fb4c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
