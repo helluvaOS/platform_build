@@ -34,6 +34,24 @@
       "parentUuid": "9953157c_ec6219f3",
       "revId": "c651d3cbb5f9a3173c0af35d10a52aa4e2fb4c66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fe2d83_a891aa8f",
+        "filename": "target/product/generic/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-16T01:57:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd50ab18_38fc49f1",
+      "revId": "c651d3cbb5f9a3173c0af35d10a52aa4e2fb4c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
