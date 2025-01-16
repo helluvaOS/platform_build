@@ -16,6 +16,40 @@
       "message": "Upstream from Meta 😊",
       "revId": "5dc8530edcb3883e74e5dc14c29ffc2be0ebe6b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e268378_f496a34d",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-16T19:10:08Z",
+      "side": 1,
+      "message": "Could you add some mechanism so that if this is called twice, it doesn\u0027t redefine the rule causing us to get \"overriding commands for target\" warnings?",
+      "revId": "5dc8530edcb3883e74e5dc14c29ffc2be0ebe6b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbaf506_59ba468d",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-16T19:10:08Z",
+      "side": 1,
+      "message": "Can we drop these ifdefs in the definition, seeing as they should be covered at the call sites?",
+      "revId": "5dc8530edcb3883e74e5dc14c29ffc2be0ebe6b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
