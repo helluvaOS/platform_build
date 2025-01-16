@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77edcb2f_3c5edfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-16T19:12:07Z",
+      "side": 1,
+      "message": "It seems weird to truncate the file instead of having make_vbmeta_image produce a correctly-sized file, but if soong already does it and it works, I guess we can go with this for now.",
+      "revId": "d44e13b41ae5f600e1279f2c5b60344c4f8c7088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
