@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8203dc51_bb31f02f",
+        "filename": "core/soong_config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-01-16T23:21:09Z",
+      "side": 1,
+      "message": "nit: alternatively we could add `SYSTEM_OTHER` [here](https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/soong_config.mk;l\u003d386;drc\u003d3c08f2dcdf6c82fe3c5947977e81ccb13d39047e)",
+      "revId": "034d7536012094d6a180540df9b0bb227dab8a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
