@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6c0331_bde77e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1835071
+      },
+      "writtenOn": "2025-01-17T12:41:08Z",
+      "side": 1,
+      "message": "ok to do this in parallel, just wanted to make sure that this is something in plan",
+      "parentUuid": "c89a7fce_69f024bd",
+      "revId": "0b664f195cbe52ace5bd03e4bfdecbe2e3878208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba03c965_ac8115f1",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-01-15T19:45:08Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Team Rule Lint: A trendy team (id: 6463689697099776) has not been onboarded to Gantry. Instructions on how to onboard are here: go/android-flags-howto-onboarding\n\nAnalyzer Description: Validates Trendy TeamID.\nOwner: crumpet-eng@google.com\n\nA trendy team (id: 6463689697099776) has not been onboarded to Gantry. Instructions on how to onboard are here: go/android-flags-howto-onboarding",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "0b664f195cbe52ace5bd03e4bfdecbe2e3878208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f21227_1dce062c",
+        "filename": "teams/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1835071
+      },
+      "writtenOn": "2025-01-17T12:41:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba03c965_ac8115f1",
       "range": {
         "startLine": 0,
         "startChar": 0,
