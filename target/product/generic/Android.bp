@@ -979,6 +979,9 @@ android_filesystem_defaults {
                 default: [
                     "libuprobestats_client", // base_system internal
                 ],
+            }) + select(product_variable("shipping_api_level_34_or_less"), {
+                true: ["android.hidl.memory@1.0-impl"],
+                default: [],
             }),
         },
     },
