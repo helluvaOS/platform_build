@@ -34,6 +34,24 @@
       "parentUuid": "1a5e0828_5a316d4c",
       "revId": "f236b32498979a116a468bd162398795f9fffd53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b400777_7fac6f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2025-01-21T16:56:05Z",
+      "side": 1,
+      "message": "This is a HIDL same-process HAL library. \n\nIIUC, the old `/system` processes attempting to load it at runtime are looking in `/system` for it. Will they also end up looking in `/system_ext` for it?\n\nDo we have tests that build and use old system images that would catch a problem with this?",
+      "parentUuid": "dcccbd72_fe07459a",
+      "revId": "f236b32498979a116a468bd162398795f9fffd53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
