@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8936293e_f90267b3",
+        "filename": "core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-01-21T15:47:28Z",
+      "side": 1,
+      "message": "I suppose this change assumes that the provided `PRODUCT_PVMFW_{BIN,IMAGE}_PREBUILT` was built embedding this AOSP-provided key? Should this be documented?",
+      "range": {
+        "startLine": 4464,
+        "startChar": 0,
+        "endLine": 4464,
+        "endChar": 30
+      },
+      "revId": "59fa070d07c0ed0df0ff7040669fa8dbfada35e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b83c230_dedfe74b",
+        "filename": "core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-01-21T15:47:28Z",
+      "side": 1,
+      "message": "TBC, this `ifeq` is based on `pvmfw_img` (Soong module) currently being\n```\n    target: {\n        android_arm64: {\n            enabled: true,\n        },\n    },\n```\nmaking `PRODUCT_PVMFW_IMAGE_PREBUILT` have no effect on `android_arm64` targets, correct?",
+      "range": {
+        "startLine": 4470,
+        "startChar": 0,
+        "endLine": 4470,
+        "endChar": 36
+      },
+      "revId": "59fa070d07c0ed0df0ff7040669fa8dbfada35e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
