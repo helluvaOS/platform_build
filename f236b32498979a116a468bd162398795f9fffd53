@@ -70,6 +70,24 @@
       "parentUuid": "0b400777_7fac6f19",
       "revId": "f236b32498979a116a468bd162398795f9fffd53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c8a15f_12917c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-01-21T23:38:31Z",
+      "side": 1,
+      "message": "\u003e Do we have tests that build and use old system images that would catch a problem with this?\n\nThis isn\u0027t about old system images. This is about building up-to-date system image for old products which were shipped 2-3 years go. So, this is more on using the latest system image with old vendor which needs the HIDL system HAL would exist.\n\nI believe our mixed build tests cover this case.",
+      "parentUuid": "d96d3dc1_625feed5",
+      "revId": "f236b32498979a116a468bd162398795f9fffd53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
