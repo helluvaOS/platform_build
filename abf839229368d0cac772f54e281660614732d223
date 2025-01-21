@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef2d4c0_af034986",
+        "filename": "tools/ide_query/cc_analyzer/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2025-01-21T18:16:37Z",
+      "side": 1,
+      "message": "We should actually point to the `clang-tools` README at https://source.corp.google.com/h/android/platform/superproject/main/+/main:prebuilts/clang-tools/README.md.",
+      "revId": "abf839229368d0cac772f54e281660614732d223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
