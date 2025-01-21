@@ -219,6 +219,7 @@ pub fn create_java_lib(
     codegen_mode: CodegenMode,
     allow_instrumentation: bool,
     new_exported: bool,
+    sdk_check: bool,
 ) -> Result<Vec<OutputFile>> {
     let parsed_flags = input.try_parse_flags()?;
     let modified_parsed_flags =
@@ -238,6 +239,7 @@ pub fn create_java_lib(
         allow_instrumentation,
         package_fingerprint,
         new_exported,
+        sdk_check,
     )
 }
 

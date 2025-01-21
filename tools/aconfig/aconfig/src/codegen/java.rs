@@ -34,12 +34,14 @@ pub fn generate_java_code<I>(
     allow_instrumentation: bool,
     package_fingerprint: u64,
     new_exported: bool,
+    sdk_check: bool,
 ) -> Result<Vec<OutputFile>>
 where
     I: Iterator<Item = ProtoParsedFlag>,
 {
-    let flag_elements: Vec<FlagElement> =
-        parsed_flags_iter.map(|pf| create_flag_element(package, &pf, flag_ids.clone())).collect();
+    let flag_elements: Vec<FlagElement> = parsed_flags_iter
+        .map(|pf| create_flag_element(package, &pf, flag_ids.clone(), sdk_check))
+        .collect();
     let namespace_flags = gen_flags_by_namespace(&flag_elements);
     let properties_set: BTreeSet<String> =
         flag_elements.iter().map(|fe| format_property_name(&fe.device_config_namespace)).collect();
@@ -152,12 +154,15 @@ struct FlagElement {
     pub is_read_write: bool,
     pub method_name: String,
     pub properties: String,
+    pub finalized_sdk_present: bool,
+    pub finalized_sdk_value: i32,
 }
 
 fn create_flag_element(
     package: &str,
     pf: &ProtoParsedFlag,
     flag_offsets: HashMap<String, u16>,
+    sdk_check: bool,
 ) -> FlagElement {
     let device_config_flag = codegen::create_device_config_ident(package, pf.name())
         .expect("values checked at flag parse time");
@@ -190,6 +195,8 @@ fn create_flag_element(
         is_read_write: pf.permission() == ProtoFlagPermission::READ_WRITE,
         method_name: format_java_method_name(pf.name()),
         properties: format_property_name(pf.namespace()),
+        finalized_sdk_present: sdk_check,
+        finalized_sdk_value: 0, // TODO: b/378936061 - Read value from artifact.
     }
 }
 
@@ -531,6 +538,7 @@ mod tests {
             true,
             5801144784618221668,
             false,
+            false,
         )
         .unwrap();
         let expect_flags_content = EXPECTED_FLAG_COMMON_CONTENT.to_string()
@@ -686,6 +694,7 @@ mod tests {
             flag_ids,
             true,
             5801144784618221668,
+            false,
             false,
         )
         .unwrap();
@@ -887,6 +896,7 @@ mod tests {
             true,
             5801144784618221668,
             true,
+            false,
         )
         .unwrap();
 
@@ -925,6 +935,7 @@ mod tests {
 
         let expect_feature_flags_impl_content = r#"
         package com.android.aconfig.test;
+        import android.os.Build;
         import android.os.flagging.AconfigPackage;
         import android.util.Log;
         /** @hide */
@@ -1076,6 +1087,7 @@ mod tests {
             true,
             5801144784618221668,
             false,
+            false,
         )
         .unwrap();
 
@@ -1198,6 +1210,7 @@ mod tests {
             flag_ids,
             true,
             5801144784618221668,
+            false,
             false,
         )
         .unwrap();
