@@ -204,6 +204,10 @@ ifeq ($(HOST_OS),linux)
   WITH_DEXPREOPT ?= true
 endif
 
+ifneq ($(WITH_DEXPREOPT),true)
+  $(call soong_config_set_bool,PrebuiltGmsCore,ExcludeExportApk,true)
+endif
+
 # ###############################################################
 # Broken build defaults
 # ###############################################################
