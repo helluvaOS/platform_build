@@ -16,6 +16,24 @@
       "message": "No. I wish we add those packages to system_ext. Adding Devin who introduced this in Kati at aosp/2650296.",
       "revId": "f236b32498979a116a468bd162398795f9fffd53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcccbd72_fe07459a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2025-01-21T06:41:15Z",
+      "side": 1,
+      "message": "I agree that it would be better if it can be moved to system_ext.",
+      "parentUuid": "1a5e0828_5a316d4c",
+      "revId": "f236b32498979a116a468bd162398795f9fffd53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
