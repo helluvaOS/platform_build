@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e9ecbb_1c1ff98b",
+        "filename": "core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 4464,
+      "author": {
+        "id": 1898956
+      },
+      "writtenOn": "2025-01-22T11:05:58Z",
+      "side": 1,
+      "message": "\u003e I suppose this change assumes that the provided PRODUCT_PVMFW_{BIN,IMAGE}_PREBUILT was built embedding this AOSP-provided key?\n\nIndeed. However I\u0027ve added the ability to change it if we need it for some reason just in case.\n\n\u003e Should this be documented?\n\nI think having this undocumented should help discourage the use of it.",
+      "parentUuid": "8936293e_f90267b3",
+      "range": {
+        "startLine": 4464,
+        "startChar": 0,
+        "endLine": 4464,
+        "endChar": 30
+      },
+      "revId": "59fa070d07c0ed0df0ff7040669fa8dbfada35e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b83c230_dedfe74b",
