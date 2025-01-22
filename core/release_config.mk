@@ -123,6 +123,21 @@ else
     endif
 endif
 
+ifeq ($(TARGET_RELEASE),)
+    # We allow some internal paths to explicitly set TARGET_RELEASE to the
+    # empty string.  For the most part, 'make' treats unset and empty string as
+    # the same.  But the following line differentiates, and will only assign
+    # if the variable was completely unset.
+    TARGET_RELEASE ?= was_unset
+    ifeq ($(TARGET_RELEASE),was_unset)
+        $(error No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: $(ALL_RELEASE_CONFIGS_FOR_PRODUCT))
+    endif
+    # Instead of leaving this string empty, we want to default to a valid
+    # setting.  Full builds coming through this path is a bug, but in case
+    # of such a bug, we want to at least get consistent, valid results.
+    TARGET_RELEASE = trunk_staging
+endif
+
 ifneq (,$(_use_protobuf))
     # The .textproto files are the canonical source of truth.
     _args := $(foreach map,$(config_map_files), --map $(map) )
@@ -264,21 +279,6 @@ $(foreach r,$(ALL_RELEASE_CONFIGS_FOR_PRODUCT),\
 )))
 
 # Use makefiles
-endif
-
-ifeq ($(TARGET_RELEASE),)
-    # We allow some internal paths to explicitly set TARGET_RELEASE to the
-    # empty string.  For the most part, 'make' treats unset and empty string as
-    # the same.  But the following line differentiates, and will only assign
-    # if the variable was completely unset.
-    TARGET_RELEASE ?= was_unset
-    ifeq ($(TARGET_RELEASE),was_unset)
-        $(error No release config set for target; please set TARGET_RELEASE, or if building on the command line use 'lunch <target>-<release>-<build_type>', where release is one of: $(ALL_RELEASE_CONFIGS_FOR_PRODUCT))
-    endif
-    # Instead of leaving this string empty, we want to default to a valid
-    # setting.  Full builds coming through this path is a bug, but in case
-    # of such a bug, we want to at least get consistent, valid results.
-    TARGET_RELEASE = trunk_staging
 endif
 
 # During pass 1 of product config, using a non-existent release config is not an error.
