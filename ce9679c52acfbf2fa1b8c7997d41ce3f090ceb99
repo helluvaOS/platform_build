@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b85f973_d549f29c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc2b11d_0560755b",
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a4344b_776c5a7d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-22T08:10:26Z",
       "side": 1,
       "message": "Add an explanation of what the SDK check is.",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c082a12_24de6954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a4344b_776c5a7d",
       "range": {
         "startLine": 10,
         "startChar": 54,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "839b8b68_fe236c62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "makes sense, thank you!",
+      "parentUuid": "d80bd5c6_aaf7d44c",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2336bf14_a4ea1028",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-01-22T08:10:26Z",
       "side": 1,
       "message": "what artifact is this?\n\nI\u0027ll likely rename flags.txt -\u003e finalized-flags.txt.",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444a36aa_fbbdd6ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2336bf14_a4ea1028",
       "range": {
         "startLine": 18,
         "startChar": 10,
@@ -106,6 +196,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e2c4f23_d9815bb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65afe2a5_2e64d46e",
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "df7e8440_4ee5cc4d",
         "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
         "patchSetId": 6
@@ -117,6 +225,24 @@
       "writtenOn": "2025-01-22T15:30:07Z",
       "side": 1,
       "message": "Unrelated to this change, I think we should unite new_exported and allow_instrumentation to the same build flag now that both are launched to nextfood. Or remove both.",
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f94029c_7e2de251",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "+1, i would like to remove some of the forking from the codegen especially",
+      "parentUuid": "df7e8440_4ee5cc4d",
       "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -134,6 +260,30 @@
       "writtenOn": "2025-01-22T08:10:26Z",
       "side": 1,
       "message": "Suggest the name `check-api-level` instead; the SDK_INT values are usually referred to as \"API levels\".",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c202520c_d20c3755",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-22T17:17:42Z",
+      "side": 1,
+      "message": "thank you! changed here and elsewhere (build flag,  soong, etc- only kept as sdk in the codegen)",
+      "parentUuid": "285065d4_9da10770",
       "range": {
         "startLine": 100,
         "startChar": 30,
