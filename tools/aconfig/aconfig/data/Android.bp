@@ -1,0 +1,24 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+python_binary_host {
+    name: "process_finalized_flags",
+    srcs: ["process_finalized_flags.py"],
+    libs: ["aconfig_internal_proto_python"],
+    version: {
+        py3: {
+            embedded_launcher: true,
+        },
+    },
+}
+
+//genrule {
+//    name: "finalized_flags_record.pb",
+//    srcs: [
+//      "//prebuilts/sdk",
+//    ],
+//    out: ["finalized_flags_record.pb"],
+//    tools: ["process_finalized_flags"],
+//    cmd: "$(location process_finalized_flags) $(location prebuilts/sdk/) > $(out)",
+//}
