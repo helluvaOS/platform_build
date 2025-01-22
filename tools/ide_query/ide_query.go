@@ -403,6 +403,7 @@ func genFiles(env Env, mod *javaModule) []*pb.GeneratedFile {
 
 		contents, err := os.ReadFile(path.Join(env.RepoDir, p))
 		if err != nil {
+			log.Printf("Failed to read generated file %q: %v", p, err)
 			continue
 		}
 
