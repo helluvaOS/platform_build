@@ -83,6 +83,17 @@ aconfig_value_set {
     ],
 }
 
+python_binary_host {
+    name: "process_finalized_flags",
+    srcs: ["process_finalized_flags.py"],
+    libs: ["libaconfig_python_proto"],
+    version: {
+        py3: {
+            embedded_launcher: true,
+        },
+    },
+}
+
 // integration tests: java
 
 java_aconfig_library {
