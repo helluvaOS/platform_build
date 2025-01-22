@@ -437,6 +437,7 @@ PRODUCT_HOST_PACKAGES += \
     atest \
     bcc \
     bit \
+    check_rust \
     dump.erofs \
     e2fsck \
     fastboot \
