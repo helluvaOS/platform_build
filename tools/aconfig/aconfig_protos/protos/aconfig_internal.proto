@@ -18,7 +18,7 @@
 
 syntax = "proto2";
 
-package android.aconfig_internal;
+// package android.aconfig_internal;
 
 
 // This protobuf defines messages used to store data about flags used to guard
