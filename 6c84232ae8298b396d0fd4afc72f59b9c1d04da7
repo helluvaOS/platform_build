@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8103076c_82992486",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-01-22T05:55:40Z",
+      "side": 1,
+      "message": "Update as ExcludeExtractApk.",
+      "parentUuid": "28269dea_ee96e1bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "6c84232ae8298b396d0fd4afc72f59b9c1d04da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56b4d45_37fffdf6",
