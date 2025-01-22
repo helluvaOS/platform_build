@@ -117,7 +117,7 @@ func main() {
 	var targets []string
 	javaTargetsByFile := findJavaModules(javaFiles, javaModules)
 	for _, t := range javaTargetsByFile {
-		targets = append(targets, t)
+		targets = append(targets, t, t+"-checkbuild")
 	}
 
 	ccTargets, err := getCCTargets(ctx, env, ccFiles)
@@ -296,10 +296,16 @@ func findJavaModules(paths []string, modules map[string]*javaModule) map[string]
 	// A file may be part of multiple modules. To make the result deterministic,
 	// check the modules in sorted order.
 	keys := make([]string, 0, len(modules))
+	var sourcesKeys []string
 	for name := range modules {
+		if strings.HasSuffix(name, "-sources") {
+			sourcesKeys = append(sourcesKeys, name)
+			continue
+		}
 		keys = append(keys, name)
 	}
 	slices.Sort(keys)
+	keys = append(keys, sourcesKeys...)
 	for _, name := range keys {
 		if strings.HasSuffix(name, ".impl") {
 			continue
@@ -403,6 +409,7 @@ func genFiles(env Env, mod *javaModule) []*pb.GeneratedFile {
 
 		contents, err := os.ReadFile(path.Join(env.RepoDir, p))
 		if err != nil {
+			log.Printf("Failed to read generated file %q: %v", p, err)
 			continue
 		}
 
