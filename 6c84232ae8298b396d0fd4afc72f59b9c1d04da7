@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28269dea_ee96e1bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311067
+      },
+      "writtenOn": "2025-01-22T04:34:52Z",
+      "side": 1,
+      "message": "But the variable is ExcludeExportApk. Is it export or extract?",
+      "parentUuid": "41602734_6cd47f37",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "6c84232ae8298b396d0fd4afc72f59b9c1d04da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b56b4d45_37fffdf6",
         "filename": "core/android_soong_config_vars.mk",
         "patchSetId": 2
