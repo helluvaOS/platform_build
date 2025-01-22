@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc2b11d_0560755b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "nit: prefix the commit subject of aconfig changes with \"aconfig: \"",
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a4344b_776c5a7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "Add an explanation of what the SDK check is.",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80bd5c6_aaf7d44c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "I personally wouldn\u0027t mention the upcoming soong change here -- the order in which the CLs land is irrelevant when looking at the git history or the different projects in isolation.",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2336bf14_a4ea1028",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "what artifact is this?\n\nI\u0027ll likely rename flags.txt -\u003e finalized-flags.txt.",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65afe2a5_2e64d46e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "nit: \"atest \u003coptions\u003e\" (ideally the command should be possible to copy-and-paste on the command line, so that someone not familiar with this patch or aconfig in general can run the tests)",
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285065d4_9da10770",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-22T08:10:26Z",
+      "side": 1,
+      "message": "Suggest the name `check-api-level` instead; the SDK_INT values are usually referred to as \"API levels\".",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 39
+      },
+      "revId": "ce9679c52acfbf2fa1b8c7997d41ce3f090ceb99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
