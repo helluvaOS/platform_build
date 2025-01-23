@@ -22,6 +22,30 @@
       },
       "revId": "4d73b70b4c7fb747d9fe2f449337646236cbd61d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47157f20_c263d3e7",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 5444,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-01-23T00:15:45Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "cc5f820e_85036254",
+      "range": {
+        "startLine": 5444,
+        "startChar": 1,
+        "endLine": 5444,
+        "endChar": 77
+      },
+      "revId": "4d73b70b4c7fb747d9fe2f449337646236cbd61d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
