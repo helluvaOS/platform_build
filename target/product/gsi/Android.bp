@@ -101,6 +101,7 @@ android_system_image {
         "Settings",
         "StorageManager",
         "SystemUI",
+        "frameworks-base-overlays",
 
         // telephony packages
         "CarrierConfig",
