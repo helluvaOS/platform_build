@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5484fe77_80992a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010363
+      },
+      "writtenOn": "2025-01-23T15:01:18Z",
+      "side": 1,
+      "message": "Verified that OTA packages are showing up again with this revert.",
+      "revId": "22762105123751b6ca1f42435bae2a0b27ca93a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
