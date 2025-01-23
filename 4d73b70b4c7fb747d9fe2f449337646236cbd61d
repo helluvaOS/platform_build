@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5f820e_85036254",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 5444,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-01-23T00:08:14Z",
+      "side": 1,
+      "message": "No need to do the inital cp to a `.tmp` file. Also I might suggest using `$@` to make the command shorter / easier to read.",
+      "range": {
+        "startLine": 5444,
+        "startChar": 1,
+        "endLine": 5444,
+        "endChar": 77
+      },
+      "revId": "4d73b70b4c7fb747d9fe2f449337646236cbd61d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
