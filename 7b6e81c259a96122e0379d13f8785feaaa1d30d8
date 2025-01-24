@@ -16,6 +16,24 @@
       "message": "Does something else inform devs that they are trying to re-use flags, or is that only discovered by this tool?",
       "revId": "7b6e81c259a96122e0379d13f8785feaaa1d30d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b132f4_429862bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-24T12:10:49Z",
+      "side": 1,
+      "message": "That will be handled by aconfig\u0027s codegen.\n\nI\u0027m actually not sure how the tool will distinguish between @FlaggedApis that were finalized but haven\u0027t had their annotation cleaned up yet, and new APIs re-using a flag.\n\nmarybethfair@, any thoughts on this",
+      "parentUuid": "044fbd20_b0e8c3b4",
+      "revId": "7b6e81c259a96122e0379d13f8785feaaa1d30d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
