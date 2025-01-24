@@ -214,6 +214,13 @@ else
   actual_partition_tag := $(if $(partition_tag),data,system)
 endif
 endif
+
+ifeq ($(LOCAL_IS_UNIT_TEST),true)
+  ifeq ($(LOCAL_IS_HOST_MODULE),true)
+    LOCAL_COMPATIBILITY_SUITE += host-unit-tests
+  endif
+endif
+
 # For test modules that lack a suite tag, set null-suite as the default.
 # We only support adding a default suite to native tests, native benchmarks, and instrumentation tests.
 # This is because they are the only tests we currently auto-generate test configs for.
@@ -236,12 +243,6 @@ ifeq ($(my_module_path),)
         use_testcase_folder := true
       endif
     endif
-  endif
-endif
-
-ifeq ($(LOCAL_IS_UNIT_TEST),true)
-  ifeq ($(LOCAL_IS_HOST_MODULE),true)
-    LOCAL_COMPATIBILITY_SUITE += host-unit-tests
   endif
 endif
 
