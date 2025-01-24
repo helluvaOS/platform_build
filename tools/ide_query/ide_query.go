@@ -116,8 +116,27 @@ func main() {
 
 	var targets []string
 	javaTargetsByFile := findJavaModules(javaFiles, javaModules)
-	for _, t := range javaTargetsByFile {
-		targets = append(targets, t)
+	for _, target := range javaTargetsByFile {
+		// Add target module and dependencies with jars.
+		seen := make(map[string]bool)
+		queue := []string{target}
+		for len(queue) > 0 {
+			t := queue[0]
+			queue = queue[1:]
+			if seen[t] {
+				continue
+			}
+			seen[t] = true
+			m := javaModules[t]
+			if m == nil {
+				log.Printf("Dependency %q of %q not found.", t, target)
+				continue
+			}
+			if len(m.Jars) > 0 {
+				targets = append(targets, m.Jars...)
+			}
+			queue = append(queue, m.Deps...)
+		}
 	}
 
 	ccTargets, err := getCCTargets(ctx, env, ccFiles)
@@ -306,6 +325,10 @@ func findJavaModules(paths []string, modules map[string]*javaModule) map[string]
 		}
 
 		module := modules[name]
+		if len(module.Jars) == 0 {
+			continue
+		}
+
 		for i, p := range paths {
 			if slices.Contains(module.Srcs, p) {
 				ret[p] = name
@@ -317,6 +340,7 @@ func findJavaModules(paths []string, modules map[string]*javaModule) map[string]
 			break
 		}
 	}
+
 	return ret
 }
 
