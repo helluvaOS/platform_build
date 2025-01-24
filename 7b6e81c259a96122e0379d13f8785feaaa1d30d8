@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044fbd20_b0e8c3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1053813
+      },
+      "writtenOn": "2025-01-24T12:05:06Z",
+      "side": 1,
+      "message": "Does something else inform devs that they are trying to re-use flags, or is that only discovered by this tool?",
+      "revId": "7b6e81c259a96122e0379d13f8785feaaa1d30d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
