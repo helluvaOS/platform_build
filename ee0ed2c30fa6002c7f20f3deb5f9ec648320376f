@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a266df_2e28f202",
+        "filename": "tools/ide_query/ide_query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-01-24T22:11:43Z",
+      "side": 1,
+      "message": "Is visiting deps necessary? If so, could you please leave a description for adding this to the queue?",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "ee0ed2c30fa6002c7f20f3deb5f9ec648320376f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
