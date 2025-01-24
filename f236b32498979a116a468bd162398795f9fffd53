@@ -106,6 +106,24 @@
       "parentUuid": "43c8a15f_12917c5c",
       "revId": "f236b32498979a116a468bd162398795f9fffd53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dddaf69_3cc9c4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-01-24T00:37:54Z",
+      "side": 1,
+      "message": "(looks like I forgot to hit reply, so here is my reply, but I think I also +\u0027d the system_ext CL)\n\nPlease see b/117166926 for the historical discussion. Old vendor images with the VNDK should load this library from the VNDK copy of the libraries. In other words, my understanding is that we never implemented fwk-sphals outside of LL-NDK, and this was treated as a VNDK-SP library.\n\nAs for moving it, could we keep it in the same location, file a bug for follow-up? We could look in the details, but to make this project land and switch to Soong based images, I would think we want to make as few changes as possible.",
+      "parentUuid": "e71ceda5_dd09ee0c",
+      "revId": "f236b32498979a116a468bd162398795f9fffd53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
