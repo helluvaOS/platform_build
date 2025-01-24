@@ -34,6 +34,10 @@ PRODUCT_DEVICE := mainline_x86
 
 PRODUCT_BUILD_FROM_SOURCE_STUB := true
 
+# b/388087908: for convenience, some targets here are used on 64-bit 16 KB devices, and this
+# is required for them to work in that configuration.
+PRODUCT_MAX_PAGE_SIZE_SUPPORTED := 16384
+
 # Use sources of mainline modules
 PRODUCT_MODULE_BUILD_FROM_SOURCE := true
 
