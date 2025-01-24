@@ -248,6 +248,9 @@ $(call add_json_list, ProductPrivateSepolicyDirs,        $(PRODUCT_PRIVATE_SEPOL
 
 $(call add_json_list, TargetFSConfigGen,                 $(TARGET_FS_CONFIG_GEN))
 
+$(call add_json_str, BoardPerfsetupScript,               $(BOARD_PERFSETUP_SCRIPT))
+$(call add_json_list, WidevineTestMakeTargets,           $(WIDEVINE_TEST_MAKE_TARGETS))
+
 # Although USE_SOONG_DEFINED_SYSTEM_IMAGE determines whether to use the system image specified by
 # PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE, PRODUCT_SOONG_DEFINED_SYSTEM_IMAGE is still used to compare
 # installed files between make and soong, regardless of the USE_SOONG_DEFINED_SYSTEM_IMAGE setting.
