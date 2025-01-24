@@ -22,6 +22,30 @@
       },
       "revId": "ee0ed2c30fa6002c7f20f3deb5f9ec648320376f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1b67d0_9528e703",
+        "filename": "tools/ide_query/ide_query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2066167
+      },
+      "writtenOn": "2025-01-24T23:42:37Z",
+      "side": 1,
+      "message": "Looks like the initial jar is sufficient.\nThanks!",
+      "parentUuid": "87a266df_2e28f202",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "ee0ed2c30fa6002c7f20f3deb5f9ec648320376f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
