@@ -1,0 +1,611 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c631e436_0c7d0ded",
+        "filename": "tools/aconfig/aconfig/data/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "nit: \"process\" might be a bit too generic when listing all build targets and not having immediate access to this Android.bp file?",
+      "range": {
+        "startLine": 6,
+        "startChar": 11,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43484757_0aacc7f7",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "It would have been really impressive if you added this in 2016 long before we had aconfig. :)",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "310b4bea_45e375cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2017 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1db8dd6_a27c6309",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "Within a given prebuilts/sdk/\u003cversion\u003e/finalized-flags.txt file, a flag is listed at most once.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec67fef6_5b3bab6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  # Within a given prebuilts/sdk/\u003cversion\u003e/finalized-flags.txt file, a flag is\n  # listed at most once.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b58f66_25036b00",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "the file format is\n\n```\ncom.some_package.flag1\ncom.some_package.flag2\ncom.some_other_package.flag1\n```\n\ni.e. no spaces. See aosp/3461782 that changed the format from what it used to be!",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1db4755_90499247",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "      qualified_name \u003d line.strip()\n      if qualified_name:\n        finalized_flags_for_sdk.add(qualified_name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21633052_7fa7b86e",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "api_level to keep consistent with rest of this file",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "911c10d3_ad692390",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  for api_level in sorted(all_flags_with_duplicates.keys()):\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    for flag in all_flags_with_duplicates[api_level]:\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    result_flags[api_level] \u003d flags_for_sdk\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08be5afc_14246256",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "Verify that this will work correctly when we have keys such as \"35, 36.0, 36.1\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f0d4371d_596affed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  for sdk in sorted(all_flags_with_duplicates.keys(), key\u003dint):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76fd6cb_f74f5196",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "nit: I would make result_flags a defaultdict, remove flags_for_sdk and do result_flags[sdk].add(flag) here",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c51a5a1b_aa6fe619",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "import collections\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  result_flags \u003d collections.defaultdict(set)\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "      result_flags[sdk].add(flag)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3c1955_9d514099",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "suggest using the typing lib to add type hints to arguments\n\n(but really I suggest switching to Rust)",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16f4b3ee_ce621a9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "import os\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "from typing import Dict, Set\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "def extract_finalized_flags(flag_file: str) -\u003e Set[str]:\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "def remove_duplicate_flags(all_flags_with_duplicates: Dict[int, Set[str]]) -\u003e Dict[int, Set[str]]:\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "def build_proto(all_flags: Dict[int, Set[str]]) -\u003e aconfig_internal_pb2.FinalizedFlags:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34d8644_f621725e",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "This seems to indicate that the path to one or more finalized-flags.txt should be given, but the script expects the path to the prebuilts/sdk dir",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e871e93_242a2ddf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    sys.exit(\u0027No prebuilts/sdk directory provided.\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9660d497_251801ba",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "Note that while the api dirs are currently integers, future dirs will be \"\u003cint\u003e.\u003cint\u003e\" to support the new major.minor versioning scheme.",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5038a14a_5e64def9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    api_level \u003d int(sdk_dir.rsplit(\u0027/\u0027, 1)[0])\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    all_flags_with_duplicates[api_level] \u003d finalized_flags_for_sdk\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d14f3ab_217cda32",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "finalized-flags",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127119df_68add560",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "The file doesn\u0027t exist for api levels \u003c 35",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c98d7cd2_2c8116fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    if int(api_level) \u003c 35:\n      continue\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6bd47d_fc37c219",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-27T09:44:17Z",
+      "side": 1,
+      "message": "won\u0027t work with major.minor; use the string value as key instead",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c03cb962_a7d2b5c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    api_level \u003d int(sdk_dir.rsplit(\u0027/\u0027, 1)[0])\n"
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    all_flags_with_duplicates[api_level] \u003d finalized_flags_for_sdk\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
