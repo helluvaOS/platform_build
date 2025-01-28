@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb327205_6d71f649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1957215
+      },
+      "writtenOn": "2025-01-28T19:26:24Z",
+      "side": 1,
+      "message": "Can\u0027t run presubmit, until all the other fixes land upstream.    Mostly interested if you\u0027re okay with grabbing the android-java-home from the environment during build.",
+      "revId": "041e78342a46f0f0fe4f5a0499139934adc0f7e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
