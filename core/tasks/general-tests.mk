@@ -28,13 +28,11 @@ general_tests_list_zip := $(PRODUCT_OUT)/general-tests_list.zip
 # Create an artifact to include all test config files in general-tests.
 general_tests_configs_zip := $(PRODUCT_OUT)/general-tests_configs.zip
 
-<<<<<<< PATCH SET (58f8f3 Build file lists for general-tests and device-tests)
 general_tests_files_list := $(PRODUCT_OUT)/general-tests_files
+general_tests_host_files_list := $(PRODUCT_OUT)/general-tests_host_files
+general_tests_target_files_list := $(PRODUCT_OUT)/general-tests_target_files
 
 general_tests_shared_libs_zip := $(PRODUCT_OUT)/general-tests_host-shared-libs.zip
-||||||| BASE
-general_tests_shared_libs_zip := $(PRODUCT_OUT)/general-tests_host-shared-libs.zip
-=======
 # Filter shared entries between general-tests and device-tests's HOST_SHARED_LIBRARY.FILES,
 # to avoid warning about overriding commands.
 my_host_shared_lib_for_general_tests := \
@@ -43,7 +41,12 @@ my_host_shared_lib_for_general_tests := \
 my_general_tests_shared_lib_files := \
   $(filter-out $(COMPATIBILITY.device-tests.HOST_SHARED_LIBRARY.FILES),\
 	 $(COMPATIBILITY.general-tests.HOST_SHARED_LIBRARY.FILES))
+<<<<<<< PATCH SET (c09bf3 Very early test for test_discovery logic for general-tests.z)
+||||||| BASE
+>>>>>>> BASE      (ed49df Merge "aconfig: document the dump --filter and --format argu)
+=======
 >>>>>>> BASE      (e97589 Merge changes from topic "am-82ee14b604194a25ae9e941a47af245)
+>>>>>>> BASE      (a5ef2b Build file lists for general-tests and device-tests)
 
 my_host_shared_lib_for_general_tests += $(call copy-many-files,$(my_general_tests_shared_lib_files))
 
@@ -110,10 +113,12 @@ $(general_tests_zip) : $(COMPATIBILITY.general-tests.FILES) $(my_host_shared_lib
 	$(SOONG_ZIP) -d -o $(PRIVATE_general_tests_list_zip) -C $(PRIVATE_INTERMEDIATES_DIR) -f $(PRIVATE_INTERMEDIATES_DIR)/general-tests_list
 
 $(general_tests_files_list) : PRIVATE_INTERMEDIATES_DIR := $(intermediates_dir)
+$(general_tests_files_list) : PRIVATE_general_tests_host_files_list := $(general_tests_host_files_list)
+$(general_tests_files_list) : PRIVATE_general_tests_target_files_list := $(general_tests_target_files_list)
 $(general_tests_files_list) :
-	echo $(sort $(COMPATIBILITY.general-tests.FILES) $(COMPATIBILITY.device-tests.SOONG_INSTALLED_COMPATIBILITY_SUPPORT_FILES)) | tr " " "\n" > $(PRIVATE_INTERMEDIATES_DIR)/full_list
-	grep $(HOST_OUT_TESTCASES) $(PRIVATE_INTERMEDIATES_DIR)/full_list > $@ || true
-	grep $(TARGET_OUT_TESTCASES) $(PRIVATE_INTERMEDIATES_DIR)/full_list >> $@ || true
+	echo $(sort $(COMPATIBILITY.general-tests.FILES) $(COMPATIBILITY.device-tests.SOONG_INSTALLED_COMPATIBILITY_SUPPORT_FILES)) | tr " " "\n" > $@.full_list
+	grep $(HOST_OUT_TESTCASES) $@.full_list > $(PRIVATE_general_tests_host_files_list) || true
+	grep $(TARGET_OUT_TESTCASES) $@.full_list >> $(PRIVATE_general_tests_target_files_list) || true
 
 general-tests: $(general_tests_zip)
 general-tests-files-list: $(general_tests_files_list)
