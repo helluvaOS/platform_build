@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058053dd_ed19e622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1835071
+      },
+      "writtenOn": "2025-01-29T18:26:51Z",
+      "side": 1,
+      "message": "this needs to be accompanied with changing this at other places where this is being used as well\nhttps://source.corp.google.com/search?q\u003dtrendy_team_camerax\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main",
+      "revId": "47c6bb2fa9f1fb6530859433275fd02d5cac3629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
