@@ -244,7 +244,6 @@ pub fn create_java_lib(
 pub fn create_cpp_lib(
     mut input: Input,
     codegen_mode: CodegenMode,
-    allow_instrumentation: bool,
 ) -> Result<Vec<OutputFile>> {
     // TODO(327420679): Enable export mode for native flag library
     ensure!(
@@ -263,14 +262,12 @@ pub fn create_cpp_lib(
         modified_parsed_flags.into_iter(),
         codegen_mode,
         flag_ids,
-        allow_instrumentation,
     )
 }
 
 pub fn create_rust_lib(
     mut input: Input,
     codegen_mode: CodegenMode,
-    allow_instrumentation: bool,
 ) -> Result<OutputFile> {
     // // TODO(327420679): Enable export mode for native flag library
     ensure!(
@@ -289,7 +286,6 @@ pub fn create_rust_lib(
         flag_ids,
         modified_parsed_flags.into_iter(),
         codegen_mode,
-        allow_instrumentation,
     )
 }
 
