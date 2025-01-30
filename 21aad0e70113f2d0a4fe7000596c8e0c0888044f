@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3b1b14_843489b7",
+        "filename": "tools/aconfig/aconfig/data/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "good point, changed to convert_finalized_flags_to_proto",
+      "parentUuid": "c631e436_0c7d0ded",
+      "range": {
+        "startLine": 6,
+        "startChar": 11,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43484757_0aacc7f7",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762404a8_4b3c515a",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "facepalm",
+      "parentUuid": "43484757_0aacc7f7",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 20
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4669b47_f7c2580b",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "ah cool! changed to a list (i remove dupes below anyway)",
+      "parentUuid": "d1db8dd6_a27c6309",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b58f66_25036b00",
@@ -143,6 +215,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81280796_9a48d214",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b58f66_25036b00",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 0
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -251,6 +347,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c9c9507_0b8f7995",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "thank you for this!!\n\nhow would you feel if below (~line 70) i did:\n\n```\n  for sdk_dir in os.listdir(all_api_info_dir):\n    api_level \u003d sdk_dir.rsplit(\u0027/\u0027, 1)[0]\n\n    if not float(api_level).is_integer():\n      print(\"Can\u0027t handle minor version\", api_level, \"yet.\")\n      continue\n\n    flag_file_path \u003d os.path.join(all_api_info_dir, sdk_dir, \u0027finalized-flags.txt\u0027)\n    finalized_flags_for_sdk \u003d extract_finalized_flags(flag_file_path)\n    all_flags_with_duplicates[int(api_level)] \u003d finalized_flags_for_sdk\n ```\n\nif i\u0027m understanding correctly that each finalized-flags.txt has all flags finalized in a given api level and all preceding versions, then this should be functionally assigning these flags to the next major version?\n\nthen, once major/minor version is ready, i can update this- since i\u0027m not storing this proto anywhere we can change it whenever we want which is nice",
+      "parentUuid": "08be5afc_14246256",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897174ba_adb93a1f",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21633052_7fa7b86e",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c76fd6cb_f74f5196",
         "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
         "patchSetId": 3
@@ -316,6 +460,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370d3d57_9289b182",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "oh cool, thanks!!!\n\nalso after looking at this more removed seen_flags, we can just check the sets within result_flags, there aren\u0027t enough API levels where checking one set vs (# API level) sets will matter",
+      "parentUuid": "c76fd6cb_f74f5196",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 17
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -401,6 +569,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9806429c_6bd45ca0",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "done - and i agree about rust, i wanted to get something working as close to api finalization as i can, and once we have it e2e i\u0027d be happy to convert this (especially before adding the more complex logic here around major/minor)",
+      "parentUuid": "4a3c1955_9d514099",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e34d8644_f621725e",
@@ -438,6 +630,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8abfcc7_514c73b2",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e34d8644_f621725e",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 47
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -489,6 +705,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd38aa4_28fb0ed7",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9660d497_251801ba",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 41
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -557,6 +797,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c18d53b_695d7562",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d14f3ab_217cda32",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92d637b_857d86cc",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127119df_68add560",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce6bd47d_fc37c219",
@@ -604,6 +892,30 @@
           ]
         }
       ],
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb46f82_07d184b7",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-01-30T19:31:00Z",
+      "side": 1,
+      "message": "thank you- see question above about how to handle rn when aconfig_internal.proto has sdk as a single int",
+      "parentUuid": "ce6bd47d_fc37c219",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
       "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
