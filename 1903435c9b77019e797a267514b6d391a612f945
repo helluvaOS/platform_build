@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9328595c_148d8c2c",
+        "filename": "tools/aconfig/aconfig/data/convert_finalized_flags_to_proto.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-31T09:18:35Z",
+      "side": 1,
+      "message": "I would prefer\n\nflag_file_path \u003d ...\nif not os.path.exists(flag_file_path):\n  continue\n  \nsince it doesn\u0027t hard-code 35. Or don\u0027t do any check and just update the FileNotFoundError comment to say \"not finalized yet or looking at a prebuilts/sdk/version before finalized-flags.txt was introduced\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "36a46d98_2d2a9f69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/aconfig/aconfig/data/convert_finalized_flags_to_proto.py",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/aconfig/aconfig/data/convert_finalized_flags_to_proto.py",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "      # Example: SDK not yet finalized so no finalized-flags.txt file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1903435c9b77019e797a267514b6d391a612f945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

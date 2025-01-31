@@ -395,6 +395,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c48eee5_471b0bad",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-31T09:18:35Z",
+      "side": 1,
+      "message": "You want to support minor versions from day one: we\u0027ll finalized Baklava in prebuilts/sdk/36.0; the existing 36 dir will be renamed. (I want a clean slate for new versioning scheme to avoid dirs 36 and 36.1 -- 36.0 and 36.1 make more sense.)\n\n\u003ethen this should be functionally assigning these flags to the next major version?\nI believe so, and with support for minor versions in the dir name, it should continue to work",
+      "parentUuid": "7c9c9507_0b8f7995",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c76fd6cb_f74f5196",
         "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
         "patchSetId": 3
@@ -910,6 +934,30 @@
       "side": 1,
       "message": "thank you- see question above about how to handle rn when aconfig_internal.proto has sdk as a single int",
       "parentUuid": "ce6bd47d_fc37c219",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a64cda_ae889a26",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-01-31T09:18:35Z",
+      "side": 1,
+      "message": "as noted above the Baklava major release dir will be 36.0, not 36, so you want to change from int to string (or pair\u003cint, int\u003e or something)",
+      "parentUuid": "3eb46f82_07d184b7",
       "range": {
         "startLine": 70,
         "startChar": 30,
