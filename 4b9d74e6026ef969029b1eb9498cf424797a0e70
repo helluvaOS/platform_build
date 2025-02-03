@@ -22,6 +22,30 @@
       },
       "revId": "4b9d74e6026ef969029b1eb9498cf424797a0e70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b50b73_a35c1be3",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1964555
+      },
+      "writtenOn": "2025-02-03T11:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b77dd61_a642379a",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "4b9d74e6026ef969029b1eb9498cf424797a0e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
