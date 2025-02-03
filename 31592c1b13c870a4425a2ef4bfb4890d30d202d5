@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5211f681_7b5e6adf",
+        "filename": "core/soong_config.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-02-03T20:47:19Z",
+      "side": 1,
+      "message": "Will this be used by the kati packaging system or the soong packaging system? If it is the former, do we need to export this variable?",
+      "range": {
+        "startLine": 257,
+        "startChar": 22,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "31592c1b13c870a4425a2ef4bfb4890d30d202d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
