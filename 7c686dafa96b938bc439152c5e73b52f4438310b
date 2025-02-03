@@ -16,6 +16,447 @@
       "message": "Kelvin,\nCould you help for the owner vote?",
       "revId": "7c686dafa96b938bc439152c5e73b52f4438310b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acb90a7_81903857",
+        "filename": "tools/releasetools/sign_target_files_apks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-02-03T17:55:13Z",
+      "side": 1,
+      "message": "just pass path to avbtool if that\u0027s all you need, avoid passing a giant opaque dictionary if possible",
+      "range": {
+        "startLine": 406,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69cb08d4_4b630264",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 382,
+                "endChar": 0
+              },
+              "replacement": "def GetMicrodroidVbmetaKey(virt_apex_path, hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 387,
+                "endChar": 0
+              },
+              "replacement": "    hyst: A dictionary containing miscellaneous information, including\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": "        hyst[\u0027avb_avbtool\u0027], \u0027info_image\u0027,\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 636,
+                "startChar": 0,
+                "endLine": 637,
+                "endChar": 0
+              },
+              "replacement": "def RegenerateKernelPartitions(input_tf_zip: zipfile.ZipFile, output_tf_zip: zipfile.ZipFile, hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 648,
+                "startChar": 0,
+                "endLine": 649,
+                "endChar": 0
+              },
+              "replacement": "      \"IMAGES/boot.img\", \"boot.img\", unzip_dir, \"BOOT\", hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 654,
+                "startChar": 0,
+                "endLine": 655,
+                "endChar": 0
+              },
+              "replacement": "  if hyst.get(\"has_dtbo\") \u003d\u003d \"true\":\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 715,
+                "startChar": 0,
+                "endLine": 716,
+                "endChar": 0
+              },
+              "replacement": "def ProcessTargetFiles(input_tf_zip: zipfile.ZipFile, output_tf_zip: zipfile.ZipFile, hyst,\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 730,
+                "startChar": 0,
+                "endLine": 732,
+                "endChar": 0
+              },
+              "replacement": "  ReplaceAvbSigningKeys(hyst)\n  OPTIONS.info_dict \u003d hyst\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 734,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "  if hyst.get(\u0027avb_enable\u0027) \u003d\u003d \u0027true\u0027:\n    RewriteAvbProps(hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 737,
+                "startChar": 0,
+                "endLine": 738,
+                "endChar": 0
+              },
+              "replacement": "  RegenerateKernelPartitions(input_tf_zip, output_tf_zip, hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 795,
+                "startChar": 0,
+                "endLine": 796,
+                "endChar": 0
+              },
+              "replacement": "            hyst[\u0027avb_avbtool\u0027],\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 891,
+                "startChar": 0,
+                "endLine": 892,
+                "endChar": 0
+              },
+              "replacement": "            hyst[\u0027avb_avbtool\u0027], signing_key)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 914,
+                "startChar": 0,
+                "endLine": 915,
+                "endChar": 0
+              },
+              "replacement": "          new_pubkey \u003d GetMicrodroidVbmetaKey(virt_apex_path, hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 917,
+                "startChar": 0,
+                "endLine": 918,
+                "endChar": 0
+              },
+              "replacement": "              hyst[\u0027avb_avbtool\u0027], payload_key)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 961,
+                "startChar": 0,
+                "endLine": 962,
+                "endChar": 0
+              },
+              "replacement": "            hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 975,
+                "startChar": 0,
+                "endLine": 976,
+                "endChar": 0
+              },
+              "replacement": "    ReplaceOtaKeys(input_tf_zip, output_tf_zip, hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 979,
+                "startChar": 0,
+                "endLine": 980,
+                "endChar": 0
+              },
+              "replacement": "  ReplaceMiscInfoTxt(input_tf_zip, output_tf_zip, hyst)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1027,
+                "startChar": 0,
+                "endLine": 1028,
+                "endChar": 0
+              },
+              "replacement": "def ReplaceKeyInAvbHashtreeFooter(image, new_key, new_algorithm, hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1046,
+                "startChar": 0,
+                "endLine": 1047,
+                "endChar": 0
+              },
+              "replacement": "  avbtool \u003d hyst[\u0027avb_avbtool\u0027]\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1221,
+                "startChar": 0,
+                "endLine": 1222,
+                "endChar": 0
+              },
+              "replacement": "def ReplaceOtaKeys(input_tf_zip: zipfile.ZipFile, output_tf_zip, hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1227,
+                "startChar": 0,
+                "endLine": 1228,
+                "endChar": 0
+              },
+              "replacement": "  extra_ota_keys_info \u003d hyst.get(\"extra_ota_keys\")\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1238,
+                "startChar": 0,
+                "endLine": 1239,
+                "endChar": 0
+              },
+              "replacement": "  extra_recovery_keys_info \u003d hyst.get(\"extra_recovery_keys\")\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1262,
+                "startChar": 0,
+                "endLine": 1263,
+                "endChar": 0
+              },
+              "replacement": "    devkey \u003d hyst.get(\"default_system_dev_certificate\",\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1266,
+                "startChar": 0,
+                "endLine": 1267,
+                "endChar": 0
+              },
+              "replacement": "      hyst[\"default_system_dev_certificate\"] \u003d mapped_devkey\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1286,
+                "startChar": 0,
+                "endLine": 1287,
+                "endChar": 0
+              },
+              "replacement": "def ReplaceMiscInfoTxt(input_zip, output_zip, hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1295,
+                "startChar": 0,
+                "endLine": 1296,
+                "endChar": 0
+              },
+              "replacement": "  for key in sorted(hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1297,
+                "startChar": 0,
+                "endLine": 1298,
+                "endChar": 0
+              },
+              "replacement": "      items.append(\u0027%s\u003d%s\u0027 % (key, hyst[key]))\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1301,
+                "startChar": 0,
+                "endLine": 1302,
+                "endChar": 0
+              },
+              "replacement": "def ReplaceAvbSigningKeys(hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1314,
+                "startChar": 0,
+                "endLine": 1316,
+                "endChar": 0
+              },
+              "replacement": "    hyst[\u0027avb_\u0027 + partition + \u0027_algorithm\u0027] \u003d algorithm\n    hyst[\u0027avb_\u0027 + partition + \u0027_key_path\u0027] \u003d key\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1325,
+                "startChar": 0,
+                "endLine": 1326,
+                "endChar": 0
+              },
+              "replacement": "      hyst[args_key] \u003d (hyst.get(args_key, \u0027\u0027) + \u0027 \u0027 + extra_args)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1330,
+                "startChar": 0,
+                "endLine": 1331,
+                "endChar": 0
+              },
+              "replacement": "  for custom_partition in hyst.get(\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1335,
+                "startChar": 0,
+                "endLine": 1336,
+                "endChar": 0
+              },
+              "replacement": "def RewriteAvbProps(hyst):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1338,
+                "startChar": 0,
+                "endLine": 1339,
+                "endChar": 0
+              },
+              "replacement": "    args \u003d hyst.get(args_key)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1358,
+                "startChar": 0,
+                "endLine": 1359,
+                "endChar": 0
+              },
+              "replacement": "      hyst[args_key] \u003d result\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1361,
+                "startChar": 0,
+                "endLine": 1362,
+                "endChar": 0
+              },
+              "replacement": "def BuildKeyMap(hyst, key_mapping_options):\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1364,
+                "startChar": 0,
+                "endLine": 1365,
+                "endChar": 0
+              },
+              "replacement": "      devkey \u003d hyst.get(\"default_system_dev_certificate\",\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1510,
+                "startChar": 0,
+                "endLine": 1511,
+                "endChar": 0
+              },
+              "replacement": "  # Disable various partitions that build based on hyst fields.\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1802,
+                "startChar": 0,
+                "endLine": 1803,
+                "endChar": 0
+              },
+              "replacement": "  hyst \u003d common.LoadInfoDict(input_zip)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1804,
+                "startChar": 0,
+                "endLine": 1805,
+                "endChar": 0
+              },
+              "replacement": "      OPTIONS.package_key \u003d hyst.get(\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1808,
+                "startChar": 0,
+                "endLine": 1809,
+                "endChar": 0
+              },
+              "replacement": "  BuildKeyMap(hyst, key_mapping_options)\n"
+            },
+            {
+              "path": "tools/releasetools/sign_target_files_apks.py",
+              "range": {
+                "startLine": 1829,
+                "startChar": 0,
+                "endLine": 1830,
+                "endChar": 0
+              },
+              "replacement": "  ProcessTargetFiles(input_zip, output_zip, hyst,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7c686dafa96b938bc439152c5e73b52f4438310b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
