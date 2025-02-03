@@ -50,6 +50,30 @@
       ],
       "revId": "1903435c9b77019e797a267514b6d391a612f945",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee83427_6c11b7db",
+        "filename": "tools/aconfig/aconfig/data/convert_finalized_flags_to_proto.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-03T19:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9328595c_148d8c2c",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 83
+      },
+      "revId": "1903435c9b77019e797a267514b6d391a612f945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

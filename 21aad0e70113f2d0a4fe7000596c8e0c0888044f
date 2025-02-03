@@ -417,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b85bcc_fb7e3aed",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-03T19:52:55Z",
+      "side": 1,
+      "message": "cool... have gone with a slightly hacky approach: remove \u0027.0\u0027 from the end if it\u0027s there and then continue with ints\n\ni want to understand how this will go into the proto \u0026 version checks before taking the time to work through it here, and since it\u0027s python quick script updates should be very straightforward",
+      "parentUuid": "4c48eee5_471b0bad",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76fd6cb_f74f5196",
@@ -958,6 +982,30 @@
       "side": 1,
       "message": "as noted above the Baklava major release dir will be 36.0, not 36, so you want to change from int to string (or pair\u003cint, int\u003e or something)",
       "parentUuid": "3eb46f82_07d184b7",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "21aad0e70113f2d0a4fe7000596c8e0c0888044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aafa41_ca5c8f79",
+        "filename": "tools/aconfig/aconfig/data/process_finalized_flags.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-03T19:52:55Z",
+      "side": 1,
+      "message": "see above, thank you!",
+      "parentUuid": "47a64cda_ae889a26",
       "range": {
         "startLine": 70,
         "startChar": 30,
