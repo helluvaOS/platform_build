@@ -22,6 +22,30 @@
       },
       "revId": "31592c1b13c870a4425a2ef4bfb4890d30d202d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819a7c78_c7cc2450",
+        "filename": "core/soong_config.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2025-02-03T21:02:20Z",
+      "side": 1,
+      "message": "It is used by both. When it is set to true, the make notice is disabled and the soong notice is used. I will switch to soong notice product by product, so both make and soong notice will be supported for a while and finally the make one will be removed after I am certain about the change and remove the make one completely.",
+      "parentUuid": "5211f681_7b5e6adf",
+      "range": {
+        "startLine": 257,
+        "startChar": 22,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "31592c1b13c870a4425a2ef4bfb4890d30d202d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
