@@ -291,6 +291,7 @@ PRODUCT_PACKAGES += \
     tombstoned \
     traced \
     traced_probes \
+    traced_relay \
     tradeinmode \
     tune2fs \
     uiautomator \
