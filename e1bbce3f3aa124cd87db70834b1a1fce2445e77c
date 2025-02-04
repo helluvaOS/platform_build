@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79f61c6_e96967fe",
+        "filename": "core/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-02-04T19:40:49Z",
+      "side": 1,
+      "message": "Is `Y` meaningful here? IIUC, the soong generated notice file [does not contain this](https://source.corp.google.com/search?q\u003d%5CbY%5Cb%20f:build%2Fsoong%20case:yes\u0026ct\u003dos\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main)",
+      "range": {
+        "startLine": 1996,
+        "startChar": 5,
+        "endLine": 1996,
+        "endChar": 54
+      },
+      "revId": "e1bbce3f3aa124cd87db70834b1a1fce2445e77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc4830f_0f7f82b0",
+        "filename": "core/os_licensing.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-02-04T19:40:49Z",
+      "side": 1,
+      "message": "Do we need to declare 1p target on the soong generated notice files?",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "e1bbce3f3aa124cd87db70834b1a1fce2445e77c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
