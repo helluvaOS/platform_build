@@ -457,6 +457,30 @@
       ],
       "revId": "7c686dafa96b938bc439152c5e73b52f4438310b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f556b95_df8daf03",
+        "filename": "tools/releasetools/sign_target_files_apks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2025-02-04T06:47:18Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "1acb90a7_81903857",
+      "range": {
+        "startLine": 406,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 17
+      },
+      "revId": "7c686dafa96b938bc439152c5e73b52f4438310b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
