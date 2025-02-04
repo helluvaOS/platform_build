@@ -22,6 +22,30 @@
       },
       "revId": "77d5e01f2f84ac4807aef27a5527256374f64f48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c585144e_31df8df6",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-04T22:15:03Z",
+      "side": 1,
+      "message": "so sorry, that\u0027s exactly what happened - aosp/3474934 to remove",
+      "parentUuid": "d9564b28_370d22d6",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 60
+      },
+      "revId": "77d5e01f2f84ac4807aef27a5527256374f64f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
