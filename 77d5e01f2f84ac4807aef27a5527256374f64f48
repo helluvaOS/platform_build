@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9564b28_370d22d6",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-04T22:07:13Z",
+      "side": 1,
+      "message": "Were these lines added for debugging purposes and not removed? These lines appear in build and seem unnecessary.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 60
+      },
+      "revId": "77d5e01f2f84ac4807aef27a5527256374f64f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
