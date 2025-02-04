@@ -110,6 +110,9 @@ python_binary_host {
     libs: [
         "soong-metrics-proto-py",
     ],
+    dist: {
+        targets: ["droid"],
+    },
 }
 
 python_library_host {
