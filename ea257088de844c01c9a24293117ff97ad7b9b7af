@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70ecfe5_2acb38b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2025-02-05T18:01:44Z",
+      "side": 1,
+      "message": "@joeo@google.com does that look right ?\n\nI am trying to make sure if the base trident image already built the script it would not rebuild in presubmit if not changed.",
+      "revId": "ea257088de844c01c9a24293117ff97ad7b9b7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
