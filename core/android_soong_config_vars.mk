@@ -324,3 +324,6 @@ endif
 # Variables for extra branches
 # TODO(b/383238397): Use bootstrap_go_package to enable extra flags.
 -include vendor/google/build/extra_soong_config_vars.mk
+
+# Add profiling build flag to soong
+$(call soong_config_set,ANDROID,release_profiling_module,$(RELEASE_PROFILING_MODULE))
