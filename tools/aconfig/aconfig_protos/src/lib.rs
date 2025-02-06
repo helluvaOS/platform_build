@@ -31,11 +31,13 @@
 #[cfg(not(feature = "cargo"))]
 mod auto_generated {
     pub use aconfig_rust_proto::aconfig::flag_metadata::Flag_purpose as ProtoFlagPurpose;
+    pub use aconfig_rust_proto::aconfig::parsed_flag::Typed_value as ProtoParsedFlagTypedValue;
     pub use aconfig_rust_proto::aconfig::Flag_declaration as ProtoFlagDeclaration;
     pub use aconfig_rust_proto::aconfig::Flag_declarations as ProtoFlagDeclarations;
     pub use aconfig_rust_proto::aconfig::Flag_metadata as ProtoFlagMetadata;
     pub use aconfig_rust_proto::aconfig::Flag_permission as ProtoFlagPermission;
     pub use aconfig_rust_proto::aconfig::Flag_state as ProtoFlagState;
+    pub use aconfig_rust_proto::aconfig::Flag_type as ProtoFlagType;
     pub use aconfig_rust_proto::aconfig::Flag_value as ProtoFlagValue;
     pub use aconfig_rust_proto::aconfig::Flag_values as ProtoFlagValues;
     pub use aconfig_rust_proto::aconfig::Parsed_flag as ProtoParsedFlag;
@@ -51,11 +53,14 @@ mod auto_generated {
     // Android tool-chain, we allow it
     include!(concat!(env!("OUT_DIR"), "/aconfig_proto/mod.rs"));
     pub use aconfig::flag_metadata::Flag_purpose as ProtoFlagPurpose;
+    pub use aconfig::flag_value::Typed_value as ProtoFlagValueTypedValue;
+    pub use aconfig::parsed_flag::Typed_value as ProtoParsedFlagTypedValue;
     pub use aconfig::Flag_declaration as ProtoFlagDeclaration;
     pub use aconfig::Flag_declarations as ProtoFlagDeclarations;
     pub use aconfig::Flag_metadata as ProtoFlagMetadata;
     pub use aconfig::Flag_permission as ProtoFlagPermission;
     pub use aconfig::Flag_state as ProtoFlagState;
+    pub use aconfig::Flag_type as ProtoFlagType;
     pub use aconfig::Flag_value as ProtoFlagValue;
     pub use aconfig::Flag_values as ProtoFlagValues;
     pub use aconfig::Parsed_flag as ProtoParsedFlag;
@@ -187,7 +192,13 @@ pub mod flag_value {
 
     /// Ensure the proto instance is valid by checking its fields
     pub fn verify_fields(fv: &ProtoFlagValue) -> Result<()> {
-        ensure_required_fields!("flag value", fv, "package", "name", "state", "permission");
+        ensure_required_fields!(
+            "flag value",
+            fv,
+            "package",
+            "name",
+            /*"state",*/ "permission"
+        );
 
         ensure!(
             is_valid_package_ident(fv.package()),
@@ -256,7 +267,7 @@ pub mod tracepoint {
 
     /// Ensure the proto instance is valid by checking its fields
     pub fn verify_fields(tp: &ProtoTracepoint) -> Result<()> {
-        ensure_required_fields!("tracepoint", tp, "source", "state", "permission");
+        ensure_required_fields!("tracepoint", tp, "source", /* "state",*/ "permission");
 
         ensure!(!tp.source().is_empty(), "bad tracepoint: empty source");
 
@@ -278,7 +289,7 @@ pub mod parsed_flag {
             "name",
             "namespace",
             "description",
-            "state",
+            /*"state",*/
             "permission"
         );
 

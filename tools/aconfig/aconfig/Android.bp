@@ -19,6 +19,10 @@ rust_defaults {
         "libserde_json",
         "libtinytemplate",
     ],
+    cfgs: select(release_flag("RELEASE_ALLOW_STRING_FLAGS"), {
+        true: ["allow_string_flags"],
+        default: [],
+    }),
 }
 
 rust_binary_host {
