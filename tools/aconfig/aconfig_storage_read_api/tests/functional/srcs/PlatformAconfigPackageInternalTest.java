@@ -51,7 +51,7 @@ public class PlatformAconfigPackageInternalTest {
         StorageFileProvider fp = StorageFileProvider.getDefaultProvider();
 
         for (parsed_flag flag : flags) {
-            if (flag.permission == Aconfig.READ_ONLY && flag.state == Aconfig.DISABLED) {
+            if (flag.permission == Aconfig.READ_ONLY && flag.getState() == Aconfig.DISABLED) {
                 continue;
             }
             String container = flag.container;
@@ -98,7 +98,7 @@ public class PlatformAconfigPackageInternalTest {
 
         String container = flag.container;
         String packageName = flag.package_;
-        boolean value = flag.state == Aconfig.ENABLED;
+        boolean value = flag.getState() == Aconfig.ENABLED;
 
         PackageTable pTable = fp.getPackageTable(container);
         PackageTable.Node pNode = pTable.get(packageName);

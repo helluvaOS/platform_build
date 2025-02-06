@@ -100,6 +100,8 @@ fn dump_custom_format(flag: &ProtoParsedFlag, format: &str, output: &mut Vec<u8>
         .replace("{description}", flag.description())
         .replace("{bug}", &flag.bug.join(", "))
         .replace("{state}", &format!("{:?}", flag.state()))
+        .replace("{has_state}", &format!("{:?}", flag.has_state()))
+        .replace("{string_value}", &format!("{:?}", flag.string_value()))
         .replace("{state:bool}", &format!("{}", flag.state() == ProtoFlagState::ENABLED))
         .replace("{permission}", &format!("{:?}", flag.permission()))
         .replace("{trace}", &format_trace(&flag.trace))

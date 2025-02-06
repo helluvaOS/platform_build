@@ -48,7 +48,7 @@ public class PlatformAconfigPackageTest {
     public void testPlatformAconfigPackage_StorageFilesCache() throws IOException {
         List<parsed_flag> flags = DeviceProtosTestUtil.loadAndParseFlagProtos();
         for (parsed_flag flag : flags) {
-            if (flag.permission == Aconfig.READ_ONLY && flag.state == Aconfig.DISABLED) {
+            if (flag.permission == Aconfig.READ_ONLY && flag.getState() == Aconfig.DISABLED) {
                 continue;
             }
             String container = flag.container;
@@ -65,7 +65,7 @@ public class PlatformAconfigPackageTest {
         StorageFileProvider fp = StorageFileProvider.getDefaultProvider();
 
         for (parsed_flag flag : flags) {
-            if (flag.permission == Aconfig.READ_ONLY && flag.state == Aconfig.DISABLED) {
+            if (flag.permission == Aconfig.READ_ONLY && flag.getState() == Aconfig.DISABLED) {
                 continue;
             }
             String container = flag.container;
