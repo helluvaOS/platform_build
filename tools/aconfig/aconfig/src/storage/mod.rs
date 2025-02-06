@@ -80,7 +80,7 @@ where
                 || parsed_flag.container == Some("vendor".to_string())
                 || parsed_flag.container == Some("product".to_string()))
                 && parsed_flag.permission == Some(ProtoFlagPermission::READ_ONLY.into())
-                && parsed_flag.state == Some(ProtoFlagState::DISABLED.into())
+                && parsed_flag.state() == ProtoFlagState::DISABLED
             {
                 continue;
             }
