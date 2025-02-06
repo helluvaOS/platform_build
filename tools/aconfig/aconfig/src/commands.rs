@@ -30,7 +30,7 @@ use crate::dump::{DumpFormat, DumpPredicate};
 use crate::storage::generate_storage_file;
 use aconfig_protos::{
     ParsedFlagExt, ProtoFlagMetadata, ProtoFlagPermission, ProtoFlagState, ProtoParsedFlag,
-    ProtoParsedFlags, ProtoTracepoint,
+    ProtoParsedFlags, ProtoTracepoint, ProtoFlagType
 };
 use aconfig_storage_file::sip_hasher13::SipHasher13;
 use aconfig_storage_file::StorageFileType;
@@ -60,7 +60,8 @@ pub struct OutputFile {
     pub contents: Vec<u8>,
 }
 
-pub const DEFAULT_FLAG_STATE: ProtoFlagState = ProtoFlagState::DISABLED;
+pub const DEFAULT_BOOL_STATE: ProtoFlagState = ProtoFlagState::DISABLED;
+pub const DEFAULT_STRING_STATE: &str = "";
 pub const DEFAULT_FLAG_PERMISSION: ProtoFlagPermission = ProtoFlagPermission::READ_WRITE;
 
 pub fn parse_flags(
@@ -114,6 +115,24 @@ pub fn parse_flags(
 
             // create ParsedFlag using FlagDeclaration and default values
             let mut parsed_flag = ProtoParsedFlag::new();
+            parsed_flag.set_type(flag_declaration.type_());
+
+            let mut tracepoint = ProtoTracepoint::new();
+
+            if flag_declaration.type_() == ProtoFlagType::STRING {
+                if cfg!(allow_string_flags) {
+              parsed_flag.set_string_value(DEFAULT_STRING_STATE.to_string());
+              tracepoint.set_string_value(DEFAULT_STRING_STATE.to_string());
+                } else {
+                    bail!("string aconfig flags are not supported");
+                }
+            } else {
+              parsed_flag.set_state(DEFAULT_BOOL_STATE);
+              tracepoint.set_state(DEFAULT_BOOL_STATE);
+            }
+
+
+
             if let Some(c) = container {
                 parsed_flag.set_container(c.to_string());
             }
@@ -122,7 +141,6 @@ pub fn parse_flags(
             parsed_flag.set_namespace(flag_declaration.take_namespace());
             parsed_flag.set_description(flag_declaration.take_description());
             parsed_flag.bug.append(&mut flag_declaration.bug);
-            parsed_flag.set_state(DEFAULT_FLAG_STATE);
             let flag_permission = if flag_declaration.is_fixed_read_only() {
                 ProtoFlagPermission::READ_ONLY
             } else {
@@ -131,9 +149,7 @@ pub fn parse_flags(
             parsed_flag.set_permission(flag_permission);
             parsed_flag.set_is_fixed_read_only(flag_declaration.is_fixed_read_only());
             parsed_flag.set_is_exported(flag_declaration.is_exported());
-            let mut tracepoint = ProtoTracepoint::new();
             tracepoint.set_source(input.source.clone());
-            tracepoint.set_state(DEFAULT_FLAG_STATE);
             tracepoint.set_permission(flag_permission);
             parsed_flag.trace.push(tracepoint);
 
@@ -480,9 +496,9 @@ pub fn should_include_flag(pf: &ProtoParsedFlag) -> bool {
         || pf.container == Some("system".to_string())
         || pf.container == Some("product".to_string());
 
-    let disabled_ro = pf.state == Some(ProtoFlagState::DISABLED.into())
+    let disabled_ro = pf.state() == ProtoFlagState::DISABLED
         && pf.permission == Some(ProtoFlagPermission::READ_ONLY.into());
-
+    
     !should_filter_container || !disabled_ro
 }
 
@@ -571,7 +587,7 @@ mod tests {
                 continue;
             }
             let first = pf.trace.first().unwrap();
-            assert_eq!(DEFAULT_FLAG_STATE, first.state());
+            assert_eq!(DEFAULT_BOOL_STATE, first.state());
             assert_eq!(DEFAULT_FLAG_PERMISSION, first.permission());
 
             let last = pf.trace.last().unwrap();
