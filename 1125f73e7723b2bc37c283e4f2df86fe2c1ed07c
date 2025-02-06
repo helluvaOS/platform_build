@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c46f8f_2a96739d",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-02-06T23:40:48Z",
+      "side": 1,
+      "message": "nit: WDYT about doing this in the build cmd (e.g. [here](https://source.corp.google.com/h/googleplex-android/platform/build/soong/+/89fad0f3d544ac2ca3aadec5e9e79c86f2e912c3:filesystem/fsverity_metadata.go;l\u003d88;bpv\u003d1;bpt\u003d0;drc\u003d19fbb07dabf3a0a0836e6c4b36fd5584a2d1957b)), instead of inside the tool?",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 32
+      },
+      "revId": "1125f73e7723b2bc37c283e4f2df86fe2c1ed07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
