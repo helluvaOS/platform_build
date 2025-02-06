@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5287a302_205c9f9d",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2025-02-06T16:48:14Z",
+      "side": 1,
+      "message": "nit: Prefer to make this check general and not specific to symlink. Move to L232 and update to exit message?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 47
+      },
+      "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d66d6a_2561cda7",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2025-02-06T16:48:14Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add a check to make sure it does exist and is a file",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
