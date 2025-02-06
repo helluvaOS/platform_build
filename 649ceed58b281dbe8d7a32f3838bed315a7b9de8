@@ -93,6 +93,30 @@
       },
       "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570364f8_8d0abe50",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2025-02-06T18:22:38Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "6ff475e1_1d6809fc",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
