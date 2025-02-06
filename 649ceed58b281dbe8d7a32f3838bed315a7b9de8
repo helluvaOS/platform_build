@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4090a615_40ceb9b0",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-06T18:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5287a302_205c9f9d",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 47
+      },
+      "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d66d6a_2561cda7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-06T16:48:14Z",
       "side": 1,
       "message": "nit: Let\u0027s add a check to make sure it does exist and is a file",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "649ceed58b281dbe8d7a32f3838bed315a7b9de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff475e1_1d6809fc",
+        "filename": "tools/releasetools/fsverity_metadata_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-06T18:16:25Z",
+      "side": 1,
+      "message": "Well in this case I can\u0027t do that. I\u0027m trying to make it so all the files can be built independently, so the file behind the symlink might not have been built yet, or might be in a different location than the symlink is pointing to.\n\nIn the manifest case it\u0027s possible to do that because 1) the manifest depends on all the files, so we know they\u0027re all built 2) I\u0027m going to send a followup cl that allows specifying the on-device relative path for each file individually, so that they don\u0027t have to have the same folder structure as on the device.",
+      "parentUuid": "d3d66d6a_2561cda7",
       "range": {
         "startLine": 238,
         "startChar": 4,
