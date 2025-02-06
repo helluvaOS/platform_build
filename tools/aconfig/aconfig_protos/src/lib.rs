@@ -38,6 +38,8 @@ mod auto_generated {
     pub use aconfig_rust_proto::aconfig::Flag_state as ProtoFlagState;
     pub use aconfig_rust_proto::aconfig::Flag_value as ProtoFlagValue;
     pub use aconfig_rust_proto::aconfig::Flag_values as ProtoFlagValues;
+    pub use aconfig_rust_proto::aconfig::Flag_type as ProtoFlagType;
+    pub use aconfig_rust_proto::aconfig::parsed_flag::Typed_value as ProtoParsedFlagTypedValue;
     pub use aconfig_rust_proto::aconfig::Parsed_flag as ProtoParsedFlag;
     pub use aconfig_rust_proto::aconfig::Parsed_flags as ProtoParsedFlags;
     pub use aconfig_rust_proto::aconfig::Tracepoint as ProtoTracepoint;
@@ -58,6 +60,9 @@ mod auto_generated {
     pub use aconfig::Flag_state as ProtoFlagState;
     pub use aconfig::Flag_value as ProtoFlagValue;
     pub use aconfig::Flag_values as ProtoFlagValues;
+    pub use aconfig::Flag_type as ProtoFlagType;
+    pub use aconfig::flag_value::Typed_value as ProtoFlagValueTypedValue;
+    pub use aconfig::parsed_flag::Typed_value as ProtoParsedFlagTypedValue;
     pub use aconfig::Parsed_flag as ProtoParsedFlag;
     pub use aconfig::Parsed_flags as ProtoParsedFlags;
     pub use aconfig::Tracepoint as ProtoTracepoint;
@@ -187,7 +192,7 @@ pub mod flag_value {
 
     /// Ensure the proto instance is valid by checking its fields
     pub fn verify_fields(fv: &ProtoFlagValue) -> Result<()> {
-        ensure_required_fields!("flag value", fv, "package", "name", "state", "permission");
+        ensure_required_fields!("flag value", fv, "package", "name", /*"state",*/ "permission");
 
         ensure!(
             is_valid_package_ident(fv.package()),
@@ -256,7 +261,7 @@ pub mod tracepoint {
 
     /// Ensure the proto instance is valid by checking its fields
     pub fn verify_fields(tp: &ProtoTracepoint) -> Result<()> {
-        ensure_required_fields!("tracepoint", tp, "source", "state", "permission");
+        ensure_required_fields!("tracepoint", tp, "source",/* "state",*/ "permission");
 
         ensure!(!tp.source().is_empty(), "bad tracepoint: empty source");
 
@@ -278,7 +283,7 @@ pub mod parsed_flag {
             "name",
             "namespace",
             "description",
-            "state",
+            /*"state",*/
             "permission"
         );
 

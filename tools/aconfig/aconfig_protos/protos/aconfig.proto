@@ -67,6 +67,11 @@ enum flag_permission {
   READ_WRITE = 2;
 }
 
+enum flag_type {
+  BOOL = 1;
+  STRING = 2;
+}
+
 // aconfig input messages: flag declarations and values
 
 message flag_declaration {
@@ -95,6 +100,9 @@ message flag_declaration {
 
   // Additional information about the flag, including its purpose and form factors (optional)
   optional flag_metadata metadata = 7;
+
+  // The datatype of the flag. If unset, the type is boolean.
+  optional flag_type type = 8;
 };
 
 // Optional metadata about the flag, such as its purpose and its intended form factors.
@@ -133,7 +141,11 @@ message flag_value {
   // See # name for format detail
   optional string name = 2;
 
-  optional flag_state state = 3;
+  oneof typed_value {
+    flag_state state = 3;
+    string string_value = 5;
+  }
+
   optional flag_permission permission = 4;
 };
 
@@ -146,8 +158,11 @@ message flag_values {
 message tracepoint {
   // path to declaration or value file relative to $TOP
   optional string source = 1;
-  optional flag_state state = 2;
   optional flag_permission permission = 3;
+  oneof typed_value {
+    flag_state state = 2;
+    string string_value = 4;
+  }
 }
 
 message parsed_flag {
@@ -169,7 +184,11 @@ message parsed_flag {
   // Single bug id related to the flag (required)
   repeated string bug = 5;
 
-  optional flag_state state = 6;
+  oneof typed_value {
+    flag_state state = 6;
+    string string_value = 14;
+  }
+
   optional flag_permission permission = 7;
   repeated tracepoint trace = 8;
 
@@ -188,6 +207,9 @@ message parsed_flag {
 
   // Additional information about the flag, including its purpose and form factors (optional)
   optional flag_metadata metadata = 12;
+
+  // The datatype of the flag. Optional; if unset, the flag is boolean.
+  optional flag_type type = 13;
 }
 
 message parsed_flags {

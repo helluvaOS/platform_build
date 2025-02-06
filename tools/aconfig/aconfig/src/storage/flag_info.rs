@@ -41,7 +41,7 @@ pub fn create_flag_info(
     if container == "system" || container == "vendor" || container == "product" {
         for package in filtered_packages.iter_mut() {
             package.boolean_flags.retain(|b| {
-                !(b.state == Some(ProtoFlagState::DISABLED.into())
+                !(b.state() == ProtoFlagState::DISABLED
                     && b.permission == Some(ProtoFlagPermission::READ_ONLY.into()))
             });
         }

@@ -41,3 +41,11 @@ flag {
     purpose: PURPOSE_BUGFIX
   }
 }
+
+flag {
+  name: "example_string"
+  namespace: "hello"
+  bug: "122512"
+  description: "Hello, world"
+  type: STRING
+}
