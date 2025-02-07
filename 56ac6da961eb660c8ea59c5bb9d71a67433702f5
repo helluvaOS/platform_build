@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4aa1e4_ecf818dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-07T23:20:05Z",
+      "side": 1,
+      "message": "@paulduffin@google.com Do you believe that [this line](https://cs.android.com/android/platform/superproject/+/android15-qpr1-release:packages/services/Car/car-lib/Android.bp;l\u003d372;drc\u003dbadc3c3af05d806c2568eccfe89354f2d25a5ed9) should also be updated to using `jar-to-jdiff` command?",
+      "revId": "56ac6da961eb660c8ea59c5bb9d71a67433702f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
