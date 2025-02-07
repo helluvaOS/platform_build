@@ -16,6 +16,23 @@
       "message": "Using \"^ElfHeader\" is another possibility, but I don\u0027t think either of those outputs are supposed to be stable?\n\nllvm-readelf -h $file | grep \"^ELF Header\" might be better as it mimics the \"standard\" GNU readelf output in case of ELF files and I think LLVM probably wants to preserve this case, but it still _works_ (0 status code) even in case of PE binaries.\n\nAny idea how this could be improved?\ncheck_elf_file.py might be expanded with a --check flag that runs the Checker() and then returns 0 right after that?",
       "revId": "8623157e7bb0ae5d6450ed7fef614a655cd60218",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9c3f1e_3c1fc02d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1014807
+      },
+      "writtenOn": "2025-02-07T20:24:23Z",
+      "side": 1,
+      "message": "LGTM.  (p.s CR+1 is the only vote I can give.)",
+      "revId": "8623157e7bb0ae5d6450ed7fef614a655cd60218",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
