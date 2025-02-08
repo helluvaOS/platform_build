@@ -142,6 +142,9 @@ ifneq (,$(_use_protobuf))
     $(if $(filter-out 0,$(.SHELLSTATUS)),$(error release-config failed to run))
     ifneq (,$(_final_product_config_pass))
         # Save the final version of the config.
+        ifneq (,$(_flags_varmk))
+          $(call dist-for-goals,general-tests, $(_flags_varmk):l146_$(date +%s))
+        endif
         $(shell if ! cmp --quiet $(_flags_varmk) $(_flags_file); then cp $(_flags_varmk) $(_flags_file); fi)
         # This will also set ALL_RELEASE_CONFIGS_FOR_PRODUCT and _used_files for us.
         $(eval include $(_flags_file))
@@ -150,6 +153,9 @@ ifneq (,$(_use_protobuf))
             $(error Release config ${TARGET_RELEASE} is disallowed for build.  Please use one of: $(ALL_RELEASE_CONFIGS_FOR_PRODUCT))
         endif
     else
+        ifneq (,$(_flags_varmk))
+          $(call dist-for-goals,general-tests, $(_flags_varmk):l157_$(date +%s))
+        endif
         # This is the first pass of product config.
         $(eval include $(_flags_varmk))
     endif
