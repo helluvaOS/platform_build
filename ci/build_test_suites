@@ -15,5 +15,26 @@
 # limitations under the License.
 set -euo pipefail
 
+echo "--- start ---"
+ls -l ./out/soong/release-config/release_config-${TARGET_PRODUCT}-trunk_staging.vars
 build/soong/soong_ui.bash --make-mode build_test_suites
+echo "--- end build_test_suites build ---"
+
+cp ./out/soong/release-config/release_config-${TARGET_PRODUCT}-trunk_staging.vars $DIST_DIR/before_release_config-${TARGET_PRODUCT}-trunk_staging.vars
+echo "Current release config file"
+ls -l ./out/soong/release-config/release_config-${TARGET_PRODUCT}-trunk_staging.vars
+echo "variable print before"
+cp ./out/soong/soong.${TARGET_PRODUCT}.variables $DIST_DIR/variable_print_before.vars
+echo "extra variable print before"
+cp ./out/soong/soong.${TARGET_PRODUCT}.extra.variables $DIST_DIR/extra_variable_print_before.vars
+
 $(build/soong/soong_ui.bash --dumpvar-mode HOST_OUT)/bin/build_test_suites $@
+
+echo "--- AT THE END ---"
+cp ./out/soong/release-config/release_config-${TARGET_PRODUCT}-trunk_staging.vars $DIST_DIR/after_release_config-${TARGET_PRODUCT}-trunk_staging.vars
+echo "Current release config file"
+ls -l ./out/soong/release-config/release_config-${TARGET_PRODUCT}-trunk_staging.vars
+echo "variable print after"
+cp ./out/soong/soong.${TARGET_PRODUCT}.variables $DIST_DIR/variable_print_after.vars
+echo "extra variable print after"
+cp ./out/soong/soong.${TARGET_PRODUCT}.extra.variables $DIST_DIR/extra_variable_print_after.vars
