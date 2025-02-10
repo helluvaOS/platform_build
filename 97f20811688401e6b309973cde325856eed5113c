@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0a3b9e_fd6bb088",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-10T23:22:07Z",
+      "side": 1,
+      "message": "Don\u0027t use `$(shell)`, that forces every incremental build to rerun this command to see if the output has changed.  Since this is only used inside the rules you can do this in the rules instead, e.g. `for line in $$(cut -f 1 frameworks/layoutlib/overlay_codenames.txt)`.\n\nAlso you need to be careful when using global variables like this, especially with generic names like `CODENAMES`.  Rules like the one here for layoutlib-res.zip look like they should be evaluated in line with the variables here, but they are actually evaluated at the end after parsing all Makefiles.  That means if anything else uses `CODENAMES :\u003d` then your rule will pick up whatever value was assigned last.  To avoid that you should generally use rule-local variables to capture the value immediately:\n```\n$(LAYOUTLIB_RES)/layoutlib-res.zip: PRIVATE_CODENAMES :\u003d $(CODENAMES)\n$(LAYOUTLIB_RES)/layoutlib-res.zip: $(SOONG_ZIP) $(HOST_OUT_EXECUTABLES)/aapt2 $(LAYOUTLIB_RES_FILES) $(EMULATED_OVERLAYS_FILES) frameworks/layoutlib/overlay_codenames.txt\n\t...\n\tfor line in $(PRIVATE_CODENAMES);\n```",
+      "revId": "97f20811688401e6b309973cde325856eed5113c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
