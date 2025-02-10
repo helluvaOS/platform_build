@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f3f9b1_ed96a1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2025-02-10T06:00:47Z",
+      "side": 1,
+      "message": "Hi, PTAL. This is a reland of 2 reverted changes on internal main branch.",
+      "revId": "8a1a1858ce8f1e20dd2588c4b71b0eaca703435d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
