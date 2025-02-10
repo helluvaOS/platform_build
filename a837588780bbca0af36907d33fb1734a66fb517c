@@ -22,6 +22,30 @@
       },
       "revId": "a837588780bbca0af36907d33fb1734a66fb517c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1c191c_068fd1b3",
+        "filename": "core/main.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-10T18:11:50Z",
+      "side": 0,
+      "message": "Agreed, although I believe that copying them to `$(TARGET_OUT_COMMON_INTERMEDIATES)/*-api.xml` could have been problematic with genrules.",
+      "parentUuid": "64c801d3_93e677d4",
+      "range": {
+        "startLine": 1670,
+        "startChar": 1,
+        "endLine": 1686,
+        "endChar": 13
+      },
+      "revId": "a837588780bbca0af36907d33fb1734a66fb517c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
