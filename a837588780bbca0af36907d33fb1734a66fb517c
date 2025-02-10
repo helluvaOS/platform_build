@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c801d3_93e677d4",
+        "filename": "core/main.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2025-02-10T10:12:00Z",
+      "side": 0,
+      "message": "Couldn\u0027t this have just been converted to `genrule`s?",
+      "range": {
+        "startLine": 1670,
+        "startChar": 1,
+        "endLine": 1686,
+        "endChar": 13
+      },
+      "revId": "a837588780bbca0af36907d33fb1734a66fb517c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
