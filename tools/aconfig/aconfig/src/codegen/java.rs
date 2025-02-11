@@ -24,6 +24,9 @@ use crate::codegen;
 use crate::codegen::CodegenMode;
 use crate::commands::{should_include_flag, OutputFile};
 use aconfig_protos::{ProtoFlagPermission, ProtoFlagState, ProtoParsedFlag};
+#[allow(unused_imports)]
+use convert_finalized_flags::read_files_to_map_using_env;
+use convert_finalized_flags::FinalizedFlag;
 use std::collections::HashMap;
 
 // Arguments to configure codegen for generate_java_code.
@@ -44,9 +47,22 @@ pub fn generate_java_code<I>(
 where
     I: Iterator<Item = ProtoParsedFlag>,
 {
+    println!("check api level = {}", config.check_api_level);
+    let finalized_flags: HashMap<i32, Vec<FinalizedFlag>> = if config.check_api_level {
+        load_finalized_flags().unwrap_or_default()
+    } else {
+        HashMap::new()
+    };
+
     let flag_elements: Vec<FlagElement> = parsed_flags_iter
         .map(|pf| {
-            create_flag_element(package, &pf, config.flag_ids.clone(), config.check_api_level)
+            create_flag_element(
+                package,
+                &pf,
+                config.flag_ids.clone(),
+                config.check_api_level,
+                &finalized_flags,
+            )
         })
         .collect();
     let namespace_flags = gen_flags_by_namespace(&flag_elements);
@@ -167,6 +183,7 @@ fn create_flag_element(
     pf: &ProtoParsedFlag,
     flag_offsets: HashMap<String, u16>,
     check_api_level: bool,
+    finalized_flags: &HashMap<i32, Vec<FinalizedFlag>>,
 ) -> FlagElement {
     let device_config_flag = codegen::create_device_config_ident(package, pf.name())
         .expect("values checked at flag parse time");
@@ -188,6 +205,17 @@ fn create_flag_element(
         }
     };
 
+    // TODO() - Once API flag fully rolled out, remove check_api_level and make
+    // these immutable. Cannot do if check_api_level && if let Some(f)..., see
+    // https://github.com/rust-lang/rust/issues/53667.
+    let mut finalized_sdk_present: bool = false;
+    let mut finalized_sdk_value: i32 = 0;
+    if check_api_level && !finalized_flags.is_empty() {
+        let finalized_sdk = get_finalized_sdk_level(package, pf, finalized_flags);
+        finalized_sdk_present = finalized_sdk.is_some();
+        finalized_sdk_value = finalized_sdk.unwrap_or(0);
+    }
+
     FlagElement {
         container: pf.container().to_string(),
         default_value: pf.state() == ProtoFlagState::ENABLED,
@@ -199,8 +227,8 @@ fn create_flag_element(
         is_read_write: pf.permission() == ProtoFlagPermission::READ_WRITE,
         method_name: format_java_method_name(pf.name()),
         properties: format_property_name(pf.namespace()),
-        finalized_sdk_present: check_api_level,
-        finalized_sdk_value: i32::MAX, // TODO: b/378936061 - Read value from artifact.
+        finalized_sdk_present,
+        finalized_sdk_value,
     }
 }
 
@@ -280,6 +308,41 @@ fn add_feature_flags_impl_template(
         }
     };
     Ok(())
+}
+
+fn get_finalized_sdk_level(
+    package: &str,
+    pf: &ProtoParsedFlag,
+    finalized_flags: &HashMap<i32, Vec<FinalizedFlag>>,
+) -> Option<i32> {
+    for (api_level, flags_for_level) in finalized_flags {
+        let all_finalized: Vec<&FinalizedFlag> = flags_for_level
+            .iter()
+            .filter(|flag| flag.flag_name == pf.name() && flag.package_name == package)
+            .collect();
+
+        if !all_finalized.is_empty() {
+            println!("FINALIZED FLAG: {}", pf.name());
+            return Some(*api_level);
+        }
+    }
+    None
+}
+
+pub fn load_finalized_flags() -> Result<HashMap<i32, Vec<FinalizedFlag>>> {
+    #[cfg(feature = "cargo")]
+    {
+        println!("Cargo feature is enabled!");
+        return read_files_to_map_using_env();
+    }
+
+    #[cfg(not(feature = "cargo"))]
+    {
+        println!("Cargo feature is disabled!");
+        let json_str = include_str!(concat!(env!("OUT_DIR"), "/finalized_flags_record.json"));
+        let map: HashMap<i32, Vec<FinalizedFlag>> = serde_json::from_str(json_str)?;
+        Ok(map)
+    }
 }
 
 #[cfg(test)]

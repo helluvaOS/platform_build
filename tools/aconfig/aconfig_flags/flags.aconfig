@@ -41,3 +41,11 @@ flag {
     purpose: PURPOSE_BUGFIX
   }
 }
+
+  flag {
+    name: "marybeths_test_exported_flag"
+    namespace: "core_exportiments_team_internal"
+    bug: "123"
+    description: "do not submit, for testing"
+    is_exported: true
+  }

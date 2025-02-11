@@ -54,21 +54,29 @@ def build_proto(all_flags: Set):
       finalized_flags.finalized_flag.append(finalized_flag)
   return finalized_flags
 
+# Args: list of prebuilts/sdk/<level>/finalized-flags.txt.
 if __name__ == '__main__':
   if len(sys.argv) == 1:
-    sys.exit('No prebuilts/sdk directory provided.')
-  all_api_info_dir = sys.argv[1]
+    sys.exit('No finalized-flags files provided.')
+
+  all_flag_files = sys.argv[1:]
 
   all_flags_with_duplicates = {}
-  for sdk_dir in os.listdir(all_api_info_dir):
-    api_level = sdk_dir.rsplit('/', 1)[0].rstrip('0').rstrip('.')
+  for flag_file_path in all_flag_files:
+    flag_file_path_split = flag_file_path.rsplit('/', 2)
 
-    # No support for minor versions yet. This also removes non-numeric dirs.
+    # Validity check, args should only be the finalized flags files.
+    if not flag_file_path_split[2] == 'finalized-flags.txt':
+      continue
+
+    api_level = flag_file_path_split[1]
+
+    # No support for minor versions yet. This also removes non-numeric dirs if
+    # mistakenly present.
     # Update once floats are acceptable.
     if not api_level.isdigit():
       continue
 
-    flag_file_path = os.path.join(all_api_info_dir, sdk_dir, 'finalized-flags.txt')
     try:
       with open(flag_file_path, 'r') as f:
         finalized_flags_for_sdk = extract_finalized_flags(f)
