@@ -22,6 +22,30 @@
       },
       "revId": "c34642acc7d6b75d71d888d231a39f52e8b1690e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb27ee95_aa8abb9d",
+        "filename": "target/board/generic_arm64/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2025-02-11T16:30:33Z",
+      "side": 1,
+      "message": "+1.\n\nYou might want to just wait for me to update the product on your branch, i can do it after validating it on a dev branch.\n\nSubmitting a CL here won\u0027t be faster, because you will need it to merge into your release branch which will take a day as well.",
+      "parentUuid": "0594a3ff_bd0d8f72",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "c34642acc7d6b75d71d888d231a39f52e8b1690e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
