@@ -36,6 +36,7 @@ aconfig_declarations {
     package: "com.android.aconfig.flags",
     container: "system",
     srcs: ["flags.aconfig"],
+    exportable: true,
 }
 
 rust_aconfig_library {
@@ -58,4 +59,10 @@ cc_aconfig_library {
 java_aconfig_library {
     name: "aconfig_flags_java",
     aconfig_declarations: "aconfig_flags",
+}
+
+java_aconfig_library {
+    name: "aconfig_flags_java_exported",
+    aconfig_declarations: "aconfig_flags",
+    mode: "exported",
 }
