@@ -10,7 +10,13 @@ import android.os.flagging.AconfigPackageInternal;
 {{ -endif }} {#- end of is_platform_container#}
 import android.util.Log;
 {{ -endif }} {#- end of runtime_lookup_required#}
+{{ -if single_export_file }}
+{{ -if library_exported }}
+@Deprecated {#- PREFER ExportedFlags #}
+{{ -endif }}
+{{ -else }}
 /** @hide */
+{{ -endif }}
 public final class FeatureFlagsImpl implements FeatureFlags \{
 {{ -if runtime_lookup_required }}
     private static final String TAG = "FeatureFlagsImpl";
