@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d41e2d9_d1145789",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-11T22:04:45Z",
+      "side": 1,
+      "message": "if you have this as FeatureFlagsImpl.exported.java.template, will the file still be named ExportedFlags.java?\n\ni realize i\u0027ve been suggesting we split things out :) but i\u0027m worried with this if i make a change to the exported template i will have to make it in two places, whereas the diff between these template should be very small (just the class name IIUC). wdyt?",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 69
+      },
+      "revId": "d87b1560230d43b6a212aa10c4552100bcde7592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
