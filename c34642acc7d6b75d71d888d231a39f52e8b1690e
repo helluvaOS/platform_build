@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0594a3ff_bd0d8f72",
+        "filename": "target/board/generic_arm64/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-11T07:29:18Z",
+      "side": 1,
+      "message": "This isn\u0027t a command line goal, it\u0027s the name of the build in CI, which isn\u0027t passed into the platform build at all.  You could add `gts` here, but anything you add here also has to be added to [`PARSE_TIME_MAKE_GOALS`](https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/ninja_config.mk;l\u003d13;drc\u003d1fbf3363b1ecc65d83a598d039d54bca11bebd4c) to allowlist it to be passed into Kati and affect this line.\n\nAlternatively, jdesprez@ is changing the product for test_suites_arm64 builds to generic_arm64_plus_armv7, which will also fix this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "c34642acc7d6b75d71d888d231a39f52e8b1690e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
