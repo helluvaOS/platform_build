@@ -433,6 +433,7 @@ android_filesystem_defaults {
     name: "system_image_defaults",
     partition_name: "system",
     base_dir: "system",
+    stem: "system.img",
     dirs: generic_rootdirs,
     symlinks: generic_symlinks,
     file_contexts: ":plat_file_contexts",
