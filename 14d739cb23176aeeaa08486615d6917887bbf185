@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6100d883_f1ca5ac7",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-11T16:14:44Z",
+      "side": 1,
+      "message": "This shouldn\u0027t use `$(shell)` either.",
+      "range": {
+        "startLine": 125,
+        "startChar": 50,
+        "endLine": 125,
+        "endChar": 110
+      },
+      "revId": "14d739cb23176aeeaa08486615d6917887bbf185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
