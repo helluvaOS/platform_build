@@ -46,6 +46,30 @@
       },
       "revId": "c34642acc7d6b75d71d888d231a39f52e8b1690e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6210af05_d2a8cbdb",
+        "filename": "target/board/generic_arm64/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2025-02-11T18:10:14Z",
+      "side": 1,
+      "message": "I don\u0027t know what the right call is... I think GTS 13_r1 has already branched, not sure *where* *how* it will be built... looks like right now we\u0027re dice rolling on whether things will work.\n\nI think I\u0027ve updated this CL as requested, not sure whether we should merge / cherrypick or cherrypick JD\u0027s changes.\n\nEither way, I don\u0027t want to deal with busted GTS it took days upon days of debugging.",
+      "parentUuid": "cb27ee95_aa8abb9d",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "c34642acc7d6b75d71d888d231a39f52e8b1690e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
