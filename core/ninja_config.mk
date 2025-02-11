@@ -24,6 +24,7 @@ PARSE_TIME_MAKE_GOALS := \
 	dicttool_aosp \
 	docs \
 	eng \
+	gts \
 	oem_image \
 	online-system-api-sdk-docs \
 	product-graph \
