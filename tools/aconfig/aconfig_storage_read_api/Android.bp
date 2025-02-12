@@ -20,6 +20,9 @@ rust_library {
     name: "libaconfig_storage_read_api",
     crate_name: "aconfig_storage_read_api",
     host_supported: true,
+    ramdisk_available: true,
+    vendor_ramdisk_available: true,
+    recovery_available: true,
     defaults: ["aconfig_storage_read_api.defaults"],
     apex_available: [
         "//apex_available:platform",
@@ -68,6 +71,9 @@ rust_ffi_static {
     host_supported: true,
     vendor_available: true,
     product_available: true,
+    ramdisk_available: true,
+    vendor_ramdisk_available: true,
+    recovery_available: true,
     defaults: ["aconfig_storage_read_api.defaults"],
     apex_available: [
         "//apex_available:platform",
@@ -93,6 +99,9 @@ cc_library {
     host_supported: true,
     vendor_available: true,
     product_available: true,
+    ramdisk_available: true,
+    vendor_ramdisk_available: true,
+    recovery_available: true,
     apex_available: [
         "//apex_available:platform",
         "//apex_available:anyapex",
