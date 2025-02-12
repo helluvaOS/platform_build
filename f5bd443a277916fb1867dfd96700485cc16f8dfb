@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84f1b20_530ffd91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2025-02-12T23:17:15Z",
+      "side": 1,
+      "message": "Will wait until the internal CL ag/31719959 lands before submitting",
+      "revId": "f5bd443a277916fb1867dfd96700485cc16f8dfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
