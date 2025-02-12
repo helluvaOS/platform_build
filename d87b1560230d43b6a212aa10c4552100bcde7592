@@ -22,6 +22,30 @@
       },
       "revId": "d87b1560230d43b6a212aa10c4552100bcde7592",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f8ad41_d508ab01",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2025-02-12T15:26:22Z",
+      "side": 1,
+      "message": "it is a little bit different from  FeatureFlagsImpl.exported.java.template, it is kind of the mix the Flags, and FeatureFlags.\n\nYeah, that is the previous reason that put everything together would be easy to do the upudate. We can still put these two together, but it will introduce these if else again.",
+      "parentUuid": "1d41e2d9_d1145789",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 69
+      },
+      "revId": "d87b1560230d43b6a212aa10c4552100bcde7592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
