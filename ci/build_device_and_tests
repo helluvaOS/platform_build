@@ -13,7 +13,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-set -euo pipefail
+set -eo pipefail
+if [[ -z "${BUILD_CONTEXT}" ]] || [[ -z "${DIST_DIR}" ]]; then
+  build/soong/soong_ui.bash --make-mode $@
+  exit $?
+fi
+
+set -u
 
 build/soong/soong_ui.bash --make-mode build_test_suites
 $(build/soong/soong_ui.bash --dumpvar-mode HOST_OUT)/bin/build_test_suites --device-build $@
