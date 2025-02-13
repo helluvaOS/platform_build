@@ -13,6 +13,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+if [[ -z "${BUILD_CONTEXT}" ]] || [[ -z "${DIST_DIR}" ]]; then
+  build/soong/soong_ui.bash --make-mode $@
+  exit $?
+fi
+
 set -euo pipefail
 
 build/soong/soong_ui.bash --make-mode build_test_suites
