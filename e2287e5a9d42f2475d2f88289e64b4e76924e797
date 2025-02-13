@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5e8a71_d2e348fd",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1981530
+      },
+      "writtenOn": "2025-02-13T21:24:49Z",
+      "side": 1,
+      "message": "Can we use `?` instead of unwrapping here?",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca25fe88_3388d7b3",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1981530
+      },
+      "writtenOn": "2025-02-13T21:24:49Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f61a69b_0a6b0c12",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1981530
+      },
+      "writtenOn": "2025-02-13T21:24:49Z",
+      "side": 1,
+      "message": "nit: you can also define the CLI as a type like this: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:packages/modules/ConfigInfrastructure/aflags/src/main.rs;l\u003d168, which is a little more readable IMO",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502adc1a_93fea88d",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1981530
+      },
+      "writtenOn": "2025-02-13T21:24:49Z",
+      "side": 1,
+      "message": "Same as above--? instead of unwrap?",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
