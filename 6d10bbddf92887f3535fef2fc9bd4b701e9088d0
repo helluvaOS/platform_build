@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8da4d94_90dffbe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2025-02-13T19:50:21Z",
+      "side": 1,
+      "message": "ack to remove from dashboard :(",
+      "revId": "6d10bbddf92887f3535fef2fc9bd4b701e9088d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b2eb89b_0cda4b12",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-11-01T19:56:23Z",
       "side": 1,
       "message": "nit: `${ANDROID_BUILD_BANNER}`",
+      "range": {
+        "startLine": 1883,
+        "startChar": 12,
+        "endLine": 1883,
+        "endChar": 33
+      },
+      "revId": "6d10bbddf92887f3535fef2fc9bd4b701e9088d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd39aac6_71c873f0",
+        "filename": "envsetup.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2025-02-13T19:50:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5b2eb89b_0cda4b12",
       "range": {
         "startLine": 1883,
         "startChar": 12,
