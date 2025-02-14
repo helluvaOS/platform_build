@@ -96,6 +96,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "577f30c9_0edabae7",
+        "filename": "orchestrator/core/inner_tree.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3655450
+      },
+      "writtenOn": "2025-02-14T16:25:22Z",
+      "side": 1,
+      "message": "```suggestion\n    \"\"\"Trees are identified uniquely by their root and the TARGET_PRODUCT they will use to build.\n```",
+      "revId": "bf0a64284dac7faa747c15866616aec83164d764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcdc9889_9981fea5",
@@ -157,6 +174,30 @@
       "side": 1,
       "message": "discussed offline -- the main point is that this lets us have multiple inner trees with the same first element.",
       "parentUuid": "ebd982d2_4e83f43c",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "bf0a64284dac7faa747c15866616aec83164d764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b2eb6c_6101c3df",
+        "filename": "orchestrator/core/inner_tree.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3655450
+      },
+      "writtenOn": "2025-02-14T16:25:22Z",
+      "side": 1,
+      "message": "```suggestion\n        if isinstance(root, list):\n            self.melds \u003d root[1:]\n            root \u003d root[0]\n        else:\n            self.melds \u003d []\n```",
+      "parentUuid": "01b94b84_a5cc346f",
       "range": {
         "startLine": 33,
         "startChar": 8,
