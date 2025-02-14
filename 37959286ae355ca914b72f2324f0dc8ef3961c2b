@@ -16,6 +16,288 @@
       "message": "Please have a first pass, I am adding unit tests in background.",
       "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dc37e1_3e853267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "Looks good, but lacks tests. There\u0027s lots of room for unit tests here.",
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0eb3b69_ab61f88d",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/ClassDependenciesVisitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "Line length.",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7414c91_3d5a0ec5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/ClassDependenciesVisitor.java",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "    public static ClassDependencyData analyze(String className, ClassReader reader,\n            ClassRelevancyFilter filter) {\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/ClassDependenciesVisitor.java",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "        return new ClassDependencyData(\n                Utils.buildPackageAppendedClassSource(className, visitor.getSource()), className,\n                visitor.getClassTypes(), visitor.isDependencyToAll(), visitor.getConstantsDefined(),\n                visitor.getInlinedUsages());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201846d5_48ddbfb9",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/ClassRelevancyFilter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "mAllowedClassNames",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0eff5262_4dd74cc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/ClassRelevancyFilter.java",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    private final Set\u003cString\u003e mAllowedClassNames;\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/ClassRelevancyFilter.java",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    public ClassRelevancyFilter(Set\u003cString\u003e allowedClassNames) {\n        this.mAllowedClassNames \u003d allowedClassNames;\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/ClassRelevancyFilter.java",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "        return mAllowedClassNames.contains(className);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba7d4b2_877c35ed",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "Put a semi-colon at the end of the regex for comleteness\u0027 sake.",
+      "range": {
+        "startLine": 34,
+        "startChar": 85,
+        "endLine": 34,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecb3897f_36f0a258",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    private static final String PACKAGE_REGEX \u003d \"^package\\\\s+([a-zA-Z_][a-zA-Z0-9_.]*);\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3121f2b_4098f2d6",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "This is actually `constructPackagePrependedFileName`. I would just call it \"constructFqFileName\", for \"fully qualified\", here and elsewhere.",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b63a38dd_bf7e5f6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "                            .add(new JavaSourceData(file, constructFqFileName(file)));\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    private static String constructFqFileName(String filePath) {\n        String fqFileName \u003d null;\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "                    fqFileName \u003d matcher.group(1) + \".\" + javaFileName;\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "        assert fqFileName !\u003d null;\n        return fqFileName;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc79841_e0775726",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/Main.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1387509
+      },
+      "writtenOn": "2025-02-14T19:43:21Z",
+      "side": 1,
+      "message": "Show help if _any_ of the arguments are \"--help\".\n\nOtherwise, the user will be presented with an \"Unkown argument\" error which is weird.",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f146498_d4d3ad5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/Main.java",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "        for (String arg : args) {\n            if (\"--help\".equals(arg)) {\n                showUsage();\n                System.exit(0); // Indicate successful exit after showing help\n            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37959286ae355ca914b72f2324f0dc8ef3961c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
