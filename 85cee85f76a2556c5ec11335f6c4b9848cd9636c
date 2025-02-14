@@ -52,6 +52,24 @@
       "parentUuid": "18ac87bb_3234a5b6",
       "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43801228_cc0f0815",
+        "filename": "ci/build_device_and_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2025-02-14T17:35:37Z",
+      "side": 1,
+      "message": "We can move the DIST_DIR handling to the bwyn script directly (@lucafarsi) if that feels cleaner.\n\nBUILD_CONTEXT is a differentiator of presubmit. this isn\u0027t something user can recreate today. And we don\u0027t want bwyn impacting postsubmit so we have to fallback back to the normal command line.\n\u003d\u003e the script should be inop in postsubmit, which isn\u0027t the case today due to the sub-build of build_test_suite. That\u0027s the main piece we want to avoid here, I am not sure if there is a better way you can see ?",
+      "parentUuid": "bedccf41_ad9013af",
+      "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
