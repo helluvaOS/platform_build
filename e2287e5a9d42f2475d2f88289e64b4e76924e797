@@ -1,6 +1,293 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ba675a_cade959a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Didn\u0027t review lib.rs in depth, happy to do that in a future PS.\n\nVoting a very gentle CR-1 for now -- not supporting minor versions would be a blocker for the work I\u0027ll do starting next week.",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f140a8be_823b424a",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "I would prefer if the hashmap was passed in to the java code gen, and main.rs to be responsible for reading it. They way I see it, main.rs is responsible for IO; the rest of the code should be passed take in-memory data; this keeps the IO to a single file, and makes the rest of the code easier to test (easier to pass in data from unit tests).",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceeb8699_ae949c1a",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Open question: is the template system still pulling its weight, or would it be cleaner to replace the template files and lib with hand-written rust code? (In a separate CL)",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 57
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc44526_596914f6",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "You should be able to use build.rs to generate the json file to include; OUT_DIR should \"just work\"?",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493d047d_72bbb93f",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "rust_library_host",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7024f395_0f87a457",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Why specify this for a build time tool?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5aa3f90_31a7698e",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5adabc9_ef752926",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "see comment about build.rs; would be nice to not have this hack",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db61193_0bdad374",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Guard with feature(cargo) to not even compile this in non-cargo builds.\n\nBut ideally move this to build.rs",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3cb894_14c02d43",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Can\u0027t it handle non-zero fractional values? That would block my work on minor SDK versions.",
+      "range": {
+        "startLine": 122,
+        "startChar": 73,
+        "endLine": 122,
+        "endChar": 79
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870bb7b8_1530613c",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "convert_sdk_version_to_int?",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b454f1_a7cbdcf1",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "not necessarily an int, can be int.int",
+      "range": {
+        "startLine": 142,
+        "startChar": 28,
+        "endLine": 142,
+        "endChar": 31
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd9b827_6b4f2683",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "I\u0027d really want support for this today, or my work will be blocked.",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 78
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5e8a71_d2e348fd",
@@ -37,6 +324,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "503ed0a5_e1e9a845",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4de220e_7c2c72c6",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "Is this really pointing to a dir? I thought it was the exact path to a finalized-flags.txt file.",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f61a69b_0a6b0c12",
         "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
         "patchSetId": 7
@@ -48,6 +381,29 @@
       "writtenOn": "2025-02-13T21:24:49Z",
       "side": 1,
       "message": "nit: you can also define the CLI as a type like this: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:packages/modules/ConfigInfrastructure/aflags/src/main.rs;l\u003d168, which is a little more readable IMO",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f860e4_59a24679",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-14T12:19:36Z",
+      "side": 1,
+      "message": "I\u0027m not too happy about `--flag-files-dir one two three`, I would rather have `--flag-files-dir one --flag-files-dir two --flag-files-dir three`: that\u0027s less surprising when reading the command line options, and consistent with how the rest of aconfig works for options that can be specified more than once.",
+      "range": {
+        "startLine": 33,
+        "startChar": 82,
+        "endLine": 33,
+        "endChar": 95
+      },
       "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
