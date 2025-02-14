@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14a392e3_432837ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-14T20:17:27Z",
+      "side": 1,
+      "message": "hey, thanks for taking a look!\n\ndo you mind looking at the behavior in test_read_flags_fractions_round_up (in lib.rs)? based on our discussion in https://android-review.git.corp.google.com/c/platform/build/+/3460047/comment/08be5afc_14246256/, i thought this was alright and will not block your work. if we only support the major versions now, any flags included in 36.1 will not have SDK checks, but once they\u0027re in 37.0 (assuming iiuc that each finalized-flags.txt is a superset in that it includes all flags finialized in that level + the prior levels)\n\ni\u0027m happy to add support for minor versions, but as that\u0027s not in use yet i would like to get this support ready for flags finalized in 36\n\nfeel free to reach out in chat or set up time if i\u0027ve misunderstood - i definitely don\u0027t want to block your work!",
+      "parentUuid": "66ba675a_cade959a",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f140a8be_823b424a",
         "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
         "patchSetId": 7
