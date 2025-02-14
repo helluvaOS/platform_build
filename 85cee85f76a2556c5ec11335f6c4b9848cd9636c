@@ -70,6 +70,24 @@
       "parentUuid": "bedccf41_ad9013af",
       "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69cf00e_1896d11f",
+        "filename": "ci/build_device_and_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2025-02-14T21:33:47Z",
+      "side": 1,
+      "message": "We can default DIST_DIR to `out/dist`, but yes the issue still remains with differentiating between pre/postsubmit. I can replace this with checking to see if there\u0027s a BUILD_ID env var and going off that instead (based on whether it\u0027s a presubmit build ID or not). This would still keep local behavior consistent with postsubmit. Note that we can\u0027t be consistent with both since the behavior for each will be different.",
+      "parentUuid": "43801228_cc0f0815",
+      "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
