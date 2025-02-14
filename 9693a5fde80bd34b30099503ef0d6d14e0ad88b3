@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a262cc89_e207377e",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-14T17:56:22Z",
+      "side": 1,
+      "message": "This just adds the number of words to the command line. So you\u0027ll still have incrementality bugs if a file is removed and a different file is added.\n\nYou should probably just add `INTERNAL_VENDOR_KERNEL_RAMDISK_FILES` in its entirety to the command line. If it\u0027s too long, you could do one entry per colon command, or use `$(shell)` to hash it.",
+      "revId": "9693a5fde80bd34b30099503ef0d6d14e0ad88b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
