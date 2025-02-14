@@ -16,6 +16,24 @@
       "message": "I would not recommend making this change. It will be extremely confusing to users to be getting subtly different behavior than what they were expecting because they didn\u0027t have the right setup.\n\nI recommend erroring out if the requirements aren\u0027t met.",
       "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ac87bb_3234a5b6",
+        "filename": "ci/build_device_and_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2025-02-14T05:28:29Z",
+      "side": 1,
+      "message": "The problem is more the copy-paste effect. People tend to copy the busytown command line which don\u0027t contain DIST_DIR so it would error out, but locally we shouldn\u0027t force user to setup a DIST_DIR, it makes not sense.\n\nBuild_Context is a presubmit only thing today. We want to erase BWYN from postsubmit. As we have seen through all my analysis is that the two steps build from BWYN can negatively impact some builds, we do not want to impact postsubmit builds, so we want them to currently behave that way.\n\nIf that helps to clarify we can encode some of that in comment, let us know.",
+      "parentUuid": "5177677c_747cf47a",
+      "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
