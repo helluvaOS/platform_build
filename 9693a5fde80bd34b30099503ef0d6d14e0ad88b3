@@ -16,6 +16,24 @@
       "message": "This just adds the number of words to the command line. So you\u0027ll still have incrementality bugs if a file is removed and a different file is added.\n\nYou should probably just add `INTERNAL_VENDOR_KERNEL_RAMDISK_FILES` in its entirety to the command line. If it\u0027s too long, you could do one entry per colon command, or use `$(shell)` to hash it.",
       "revId": "9693a5fde80bd34b30099503ef0d6d14e0ad88b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b1890e_a4599e34",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2025-02-14T23:44:26Z",
+      "side": 1,
+      "message": "\u003e So you\u0027ll still have incrementality bugs if a file is removed and a different file is added.\n\nRight. This will fail only when the same number of \"unchanged\" files are added, which I thought is of very low chance.\n\nMy first attempt was `$(hide) echo $(INTERNAL_VENDOR_KERNEL_RAMDISK_FILES) \u003e /dev/null`. But it looks like build.ninja gets larger, which I wanted to avoid. (/dev/null is to avoid build.log spamming)\n\nWhat do you think? Would `echo` be okay?",
+      "parentUuid": "a262cc89_e207377e",
+      "revId": "9693a5fde80bd34b30099503ef0d6d14e0ad88b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
