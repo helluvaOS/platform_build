@@ -34,6 +34,24 @@
       "parentUuid": "5177677c_747cf47a",
       "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedccf41_ad9013af",
+        "filename": "ci/build_device_and_tests",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-14T17:11:23Z",
+      "side": 1,
+      "message": "Yeah, copy+pasting from busytown is exactly why I think this should not have a special case. If I copy+paste from busytown it\u0027s because I\u0027m trying to reproduce some CI behavior. If the script changes the behavior locally that gets in my way. Even if it\u0027s impossible to recreate these variables locally, I would want the script to tell me that so that I quickly know that I won\u0027t be able to reproduce the issue locally.\n\nI don\u0027t know anything about `BUILD_CONTEXT`, but in all other builds at least `DIST_DIR` defaults to `out/dist` if it\u0027s not set, so that shouldn\u0027t be a problem. Users do have to know to delete the `DIST_DIR\u003d%dist_dir%` from busytown but that should be fairly obvious.",
+      "parentUuid": "18ac87bb_3234a5b6",
+      "revId": "85cee85f76a2556c5ec11335f6c4b9848cd9636c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
