@@ -104,4 +104,4 @@
 # The lite proto runtime uses reflection to access fields based on the names in
 # the schema, keep all the fields. Wildcard is used to apply the rule to classes
 # that have been renamed with jarjar.
--keepclassmembers class * extends **.protobuf.MessageLite { <fields>; }
+-shrinkunusedprotofields
