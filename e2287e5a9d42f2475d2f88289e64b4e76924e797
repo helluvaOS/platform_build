@@ -342,6 +342,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a7c3a2b_e41f4dc4",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-17T14:58:49Z",
+      "side": 1,
+      "message": "Not sure what would happen if e.g. a mainline module, developed around the SDK_INT 38 timeframe, calls an API that was introduced in 35.1 and installed on 35.0. Presumably the generated code would say the call can only be made on 36 and above, which would be an error.\n\nI vote for adding support for minor versions in this CL and side step any possibility of errors like the one above.\n\nNote that we are likely to name the directories prebuilts/sdk/36, 36.1, 37, 37.1, ... i.e. no .0 for the major version. (This is different from what I was aiming for before; but it\u0027s the path of least resistance atm and we need full speed ahead.)",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "503ed0a5_e1e9a845",
         "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
         "patchSetId": 7
