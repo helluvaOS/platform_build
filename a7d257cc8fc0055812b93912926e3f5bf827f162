@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb20df38_8edcd317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128729
+      },
+      "writtenOn": "2025-02-17T04:02:17Z",
+      "side": 1,
+      "message": "This patch blocks Android15 release, so force merge it.",
+      "revId": "a7d257cc8fc0055812b93912926e3f5bf827f162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
