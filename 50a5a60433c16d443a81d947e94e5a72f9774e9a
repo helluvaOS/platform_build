@@ -16,6 +16,24 @@
       "message": "TARGET_RELEASE is a required flag now.  We discussed this a lot internally when we did trunk stable, and came to the conclusion that there is no good default.  The problem with setting trunk_staging as a default is that it hides problems on release builds where it matters most, since trunk_staging is not a good value for releases. And since there are multiple releases possible to build from main at any time, there also isn\u0027t a good value to use if the default were to be the next release or something.  Internally, we have an alias for \"next\" to be whatever *we* are going to ship next, so we don\u0027t have to reconfigure CI every three months. But your \"next\" and our \"next\" wouldn\u0027t be the same probably.",
       "revId": "50a5a60433c16d443a81d947e94e5a72f9774e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c29afdd_c5068ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893050
+      },
+      "writtenOn": "2025-02-17T02:52:27Z",
+      "side": 1,
+      "message": "Can you provide a formal patch to solve the lunch failure issue",
+      "parentUuid": "32e36c48_f007b792",
+      "revId": "50a5a60433c16d443a81d947e94e5a72f9774e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
