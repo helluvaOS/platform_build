@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453389f4_5f95caf5",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-18T22:16:31Z",
+      "side": 1,
+      "message": "This will always set the variable to false / the empty string. You need to explicitly write out \"true\" in one of the ifneq\u0027s branches.",
+      "range": {
+        "startLine": 330,
+        "startChar": 61,
+        "endLine": 330,
+        "endChar": 66
+      },
+      "revId": "de9de0ebaabc5fa1b558ac13724775d701b6f13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4fc87a_95477c14",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-18T22:16:31Z",
+      "side": 1,
+      "message": "Typo, it\u0027s \"widevine\" not \"wildvine\".",
+      "range": {
+        "startLine": 330,
+        "startChar": 38,
+        "endLine": 330,
+        "endChar": 58
+      },
+      "revId": "de9de0ebaabc5fa1b558ac13724775d701b6f13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
