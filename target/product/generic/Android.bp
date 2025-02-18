@@ -689,6 +689,7 @@ system_image_defaults {
         "wifi.rc", // base_system
         "wificond", // base_system
         "wm", // base_system
+        "hello-world-service-test", // base_system??
     ] + select(release_flag("RELEASE_PLATFORM_VERSION_CODENAME"), {
         "REL": [],
         default: [

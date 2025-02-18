@@ -303,6 +303,7 @@ PRODUCT_PACKAGES += \
     wificond \
     wifi.rc \
     wm \
+    hello-world-service-test \
 
 # When we release crashrecovery module
 ifeq ($(RELEASE_CRASHRECOVERY_MODULE),true)
