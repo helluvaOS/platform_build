@@ -45,6 +45,54 @@
       },
       "revId": "de9de0ebaabc5fa1b558ac13724775d701b6f13f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a68e90_816c8489",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2025-02-18T23:29:30Z",
+      "side": 1,
+      "message": "Thanks for the clarification. Done.",
+      "parentUuid": "453389f4_5f95caf5",
+      "range": {
+        "startLine": 330,
+        "startChar": 61,
+        "endLine": 330,
+        "endChar": 66
+      },
+      "revId": "de9de0ebaabc5fa1b558ac13724775d701b6f13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad00f24_9f7de1eb",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2025-02-18T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4fc87a_95477c14",
+      "range": {
+        "startLine": 330,
+        "startChar": 38,
+        "endLine": 330,
+        "endChar": 58
+      },
+      "revId": "de9de0ebaabc5fa1b558ac13724775d701b6f13f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
