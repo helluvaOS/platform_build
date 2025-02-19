@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d2db2d_048d6c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "resolved offline, OK to proceed given it should not block and there is a build flag to shut it off if it does",
+      "parentUuid": "14a392e3_432837ff",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f140a8be_823b424a",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "I would prefer if the hashmap was passed in to the java code gen, and main.rs to be responsible for reading it. They way I see it, main.rs is responsible for IO; the rest of the code should be passed take in-memory data; this keeps the IO to a single file, and makes the rest of the code easier to test (easier to pass in data from unit tests).",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fa080b_2afcd3e9",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "wow yeah, this is much better, thanks!",
+      "parentUuid": "f140a8be_823b424a",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d0a6cc_747187bb",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "yeah, i wouldn\u0027t mind having this conversation... i did split up the biggest templates after we spoke on my doc (aosp/3462442) which at least to me has made things easier to read, but definitely being able to have Option\u003ci32\u003e would be nice",
+      "parentUuid": "ceeb8699_ae949c1a",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 57
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc44526_596914f6",
@@ -95,6 +161,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "You should be able to use build.rs to generate the json file to include; OUT_DIR should \"just work\"?",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd5d973_40880eb1",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "very nice, thank you!",
+      "parentUuid": "6bc44526_596914f6",
       "range": {
         "startLine": 326,
         "startChar": 4,
@@ -128,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04e0638_5897d406",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493d047d_72bbb93f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7024f395_0f87a457",
@@ -141,6 +255,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "Why specify this for a build time tool?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f80fac9_7e31682c",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7024f395_0f87a457",
       "range": {
         "startLine": 30,
         "startChar": 4,
@@ -174,6 +312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f138082a_aafdd275",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa3f90_31a7698e",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5adabc9_ef752926",
@@ -191,6 +353,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af0e8c0_413650e6",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "agree, thank you! done",
+      "parentUuid": "d5adabc9_ef752926",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5db61193_0bdad374",
@@ -204,6 +384,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "Guard with feature(cargo) to not even compile this in non-cargo builds.\n\nBut ideally move this to build.rs",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71799618_4a07b5af",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5db61193_0bdad374",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -237,6 +441,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c09941_51192d68",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "discussed offline and we have agreed on a path forward\n\nupdated the comment for this fn so it\u0027s clear that it returns error for non-zero fractional values",
+      "parentUuid": "db3cb894_14c02d43",
+      "range": {
+        "startLine": 122,
+        "startChar": 73,
+        "endLine": 122,
+        "endChar": 79
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "870bb7b8_1530613c",
@@ -250,6 +478,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "convert_sdk_version_to_int?",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b423d1ce_731402da",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870bb7b8_1530613c",
       "range": {
         "startLine": 123,
         "startChar": 3,
@@ -283,6 +535,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc88f5d_c7a85b25",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b454f1_a7cbdcf1",
+      "range": {
+        "startLine": 142,
+        "startChar": 28,
+        "endLine": 142,
+        "endChar": 31
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd9b827_6b4f2683",
@@ -296,6 +572,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "I\u0027d really want support for this today, or my work will be blocked.",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 78
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfbb8bb_2077971c",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "discussed offline how to make this not block Mårten\u0027s work",
+      "parentUuid": "7cd9b827_6b4f2683",
       "range": {
         "startLine": 156,
         "startChar": 11,
@@ -323,6 +623,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b1cf88_78f0ff8b",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "oh, good call, yes",
+      "parentUuid": "5c5e8a71_d2e348fd",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca25fe88_3388d7b3",
@@ -342,6 +660,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5255512d_96d8d8cd",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "ok, this one is an option not a result... i feel like i encounter this a lot, is there a better way to handle converting it? (changed from unwrap to ok_or + ?)",
+      "parentUuid": "ca25fe88_3388d7b3",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a7c3a2b_e41f4dc4",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 7
@@ -353,6 +689,24 @@
       "writtenOn": "2025-02-17T14:58:49Z",
       "side": 1,
       "message": "Not sure what would happen if e.g. a mainline module, developed around the SDK_INT 38 timeframe, calls an API that was introduced in 35.1 and installed on 35.0. Presumably the generated code would say the call can only be made on 36 and above, which would be an error.\n\nI vote for adding support for minor versions in this CL and side step any possibility of errors like the one above.\n\nNote that we are likely to name the directories prebuilts/sdk/36, 36.1, 37, 37.1, ... i.e. no .0 for the major version. (This is different from what I was aiming for before; but it\u0027s the path of least resistance atm and we need full speed ahead.)",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1222894e_7066ef3d",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "discussed offline, ok to proceed\n\nfor the note, thanks for letting me know! the earlier test cases have no .0 and confirm this still works",
+      "parentUuid": "6a7c3a2b_e41f4dc4",
       "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -380,6 +734,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d516936_74a7766d",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503ed0a5_e1e9a845",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4de220e_7c2c72c6",
@@ -393,6 +771,30 @@
       "writtenOn": "2025-02-14T12:19:36Z",
       "side": 1,
       "message": "Is this really pointing to a dir? I thought it was the exact path to a finalized-flags.txt file.",
+      "range": {
+        "startLine": 29,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6f054f_65863432",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "true, done!",
+      "parentUuid": "a4de220e_7c2c72c6",
       "range": {
         "startLine": 29,
         "startChar": 45,
@@ -443,6 +845,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc591c6_a24ed9e5",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f860e4_59a24679",
+      "range": {
+        "startLine": 33,
+        "startChar": 82,
+        "endLine": 33,
+        "endChar": 95
+      },
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff823a1_d2f5324d",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "oh, nice! done",
+      "parentUuid": "6f61a69b_0a6b0c12",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502adc1a_93fea88d",
@@ -456,6 +900,24 @@
       "writtenOn": "2025-02-13T21:24:49Z",
       "side": 1,
       "message": "Same as above--? instead of unwrap?",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e92283d_1a2c6cd2",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502adc1a_93fea88d",
       "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
