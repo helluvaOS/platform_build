@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd06346_0c277437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "I\u0027m missing build.rs and the updated java template to handle finalized_sdk_value, did you not git add them?",
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec16979_26f286bf",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "Add a new type (https://doc.rust-lang.org/rust-by-example/generics/new_types.html) \n[or, less preferred, a type alias (https://doc.rust-lang.org/reference/items/type-aliases.html)] for the HashMap\u003c...\u003e, and at least an alias for the i32 key.\n\nOne of the strengths of new types or aliases is improved code readability X weeks after you landed the CL.",
+      "range": {
+        "startLine": 353,
+        "startChar": 40,
+        "endLine": 353,
+        "endChar": 75
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2692c075_0a9a6c2e",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "I would prefer an explicit error that aborts the build: fail hard and fast. The \"...or_default\" part means the current implementation can fail to read the list of finalized flags, and *silently* continue as if nothing was wrong, leading to a painful do debug bug.",
+      "range": {
+        "startLine": 397,
+        "startChar": 39,
+        "endLine": 397,
+        "endChar": 56
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87fac5a_cc973f72",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "nit: I would prefer not omit the \"unexpected\" part; the error will eventually be printed as \"Error: \u003cyour message\u003e\" so the unexpected part is superflous.\n\nSame below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 57,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785137c5_36ba55eb",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "the list of qualified flag names that have been finalized\n\nor\n\na list of qualified flag names\n\n?",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

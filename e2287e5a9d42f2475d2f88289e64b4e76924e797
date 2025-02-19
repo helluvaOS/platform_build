@@ -678,6 +678,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dc037ee_80902505",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-19T08:49:51Z",
+      "side": 1,
+      "message": "I don\u0027t know of any better alternative than `ok_or(anyhow!(...))`; we want to bail on a None value, so converting to Error and unwrapping via `?` is OK by me.\n\nIf we wanted to silently continue on None, we could have done something like\n\n```\nif let Some(package_name) \u003d flag.pop() {\n  // use the unwrapped package_name data\n}\n```",
+      "parentUuid": "5255512d_96d8d8cd",
+      "revId": "e2287e5a9d42f2475d2f88289e64b4e76924e797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a7c3a2b_e41f4dc4",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 7
