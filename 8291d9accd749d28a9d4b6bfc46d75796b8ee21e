@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bb687a_4436d131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327199
+      },
+      "writtenOn": "2025-02-19T07:15:44Z",
+      "side": 1,
+      "message": "LGTM. It could we interesting to run an experiment with `-convertchecknotnull class * { ** checkNotNull(...); }` to see if we\u0027ve missed something.",
+      "revId": "8291d9accd749d28a9d4b6bfc46d75796b8ee21e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d80c8d7_60f36ad6",
+        "filename": "core/proguard/checknotnull.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1327199
+      },
+      "writtenOn": "2025-02-19T07:15:44Z",
+      "side": 1,
+      "message": "Note that all occurrences of `**, ...` could just be `...`.",
+      "range": {
+        "startLine": 6,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "8291d9accd749d28a9d4b6bfc46d75796b8ee21e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68ee2dd_4db37b71",
+        "filename": "core/proguard/checknotnull.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1327199
+      },
+      "writtenOn": "2025-02-19T07:15:44Z",
+      "side": 1,
+      "message": "I think we can safely remove this rule.\n\nR8 does not accept DEX input and we normally do not allow core library desugaring (`j$`) when compiling to class files, i.e., the input to R8 should never contain `j$.util.Objects`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "8291d9accd749d28a9d4b6bfc46d75796b8ee21e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
