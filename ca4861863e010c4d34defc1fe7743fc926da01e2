@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b1824f_41461e93",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T22:38:23Z",
+      "side": 1,
+      "message": "ok yes, this is much better! thank you! i was able to make a lot of the operations methods on the type instead which feels cleaner (but maybe that is my love for java talking, haha)",
+      "parentUuid": "4ec16979_26f286bf",
+      "range": {
+        "startLine": 353,
+        "startChar": 40,
+        "endLine": 353,
+        "endChar": 75
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2692c075_0a9a6c2e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-19T08:49:51Z",
       "side": 1,
       "message": "I would prefer an explicit error that aborts the build: fail hard and fast. The \"...or_default\" part means the current implementation can fail to read the list of finalized flags, and *silently* continue as if nothing was wrong, leading to a painful do debug bug.",
+      "range": {
+        "startLine": 397,
+        "startChar": 39,
+        "endLine": 397,
+        "endChar": 56
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff3da06_5fbb8be4",
+        "filename": "tools/aconfig/aconfig/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T22:38:23Z",
+      "side": 1,
+      "message": "fair enough. i wasn\u0027t sure if we wanted to enforce that anywhere this runs, we need the finalized flags, but better to be strict now and we can cross that bridge if we get to it. done!",
+      "parentUuid": "2692c075_0a9a6c2e",
       "range": {
         "startLine": 397,
         "startChar": 39,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fdef5d_1a4bc526",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87fac5a_cc973f72",
+      "range": {
+        "startLine": 95,
+        "startChar": 57,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785137c5_36ba55eb",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-19T08:49:51Z",
       "side": 1,
       "message": "the list of qualified flag names that have been finalized\n\nor\n\na list of qualified flag names\n\n?",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "ca4861863e010c4d34defc1fe7743fc926da01e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdec479d_b1dfd07b",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-19T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785137c5_36ba55eb",
       "range": {
         "startLine": 30,
         "startChar": 20,
