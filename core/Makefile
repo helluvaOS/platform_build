@@ -7960,6 +7960,17 @@ IMAGES := $(INSTALLED_BOOTIMAGE_TARGET) \
 	$(INSTALLED_USERDATAIMAGE_TARGET)
 
 # -----------------------------------------------------------------
+# Desktop generated firmware filesystem.
+TARGET_PRODUCT_FW_IMAGE := $(TARGET_PRODUCT)-firmware.img
+GENERATED_FW_IMAGE := $(PRODUCT_OUT)/product/etc/$(TARGET_PRODUCT_FW_IMAGE)
+
+generated_fw_image_found := $(strip $(foreach pp,$(PRODUCT_PACKAGES),$(if $(TARGET_PRODUCT_FW_IMAGE),$(pp))))
+
+ifneq (,$(strip $(generated_fw_image_found)))
+$(call dist-for-goals,dist_files,$(GENERATED_FW_IMAGE))
+endif
+
+# -----------------------------------------------------------------
 # Desktop pack image hook.
 ifneq (,$(strip $(PACK_DESKTOP_FILESYSTEM_IMAGES)))
 PACK_IMAGE_TARGET := $(PRODUCT_OUT)/android-desktop_image.bin
