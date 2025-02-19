@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6f1b1f_d327f01a",
+        "filename": "core/proguard/checknotnull.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-19T19:59:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1d80c8d7_60f36ad6",
+      "range": {
+        "startLine": 6,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "8291d9accd749d28a9d4b6bfc46d75796b8ee21e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68ee2dd_4db37b71",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-19T07:15:44Z",
       "side": 1,
       "message": "I think we can safely remove this rule.\n\nR8 does not accept DEX input and we normally do not allow core library desugaring (`j$`) when compiling to class files, i.e., the input to R8 should never contain `j$.util.Objects`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "8291d9accd749d28a9d4b6bfc46d75796b8ee21e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6537af8_be1c8a3b",
+        "filename": "core/proguard/checknotnull.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-19T19:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68ee2dd_4db37b71",
       "range": {
         "startLine": 14,
         "startChar": 0,
