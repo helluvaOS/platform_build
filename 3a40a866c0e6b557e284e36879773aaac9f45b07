@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b7e005_024a1367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-20T09:06:53Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t compile with cargo:\n\n```\n$ cd build/tools/aconfig \u0026\u0026 cargo c\n[...]\nerror: environment variable `OUT_DIR` not defined at compile time\n   --\u003e aconfig/src/main.rs:353:41\n    |\n353 |     let json_str \u003d include_str!(concat!(env!(\"OUT_DIR\"), \"/finalized_flags_record.json\"));\n    |                                         ^^^^^^^^^^^^^^^\n    |\n    \u003d help: Cargo sets build script variables at run time. Use `std::env::var(\"OUT_DIR\")` instead\n    \u003d note: this error originates in the macro `env` (in Nightly builds, run with -Z macro-backtrace for more info)\n[...]\nerror: could not compile `aconfig` (bin \"aconfig\") due to 1 previous error\n```\n\nCode LGTM; still wondering about the missing updates to build.rs.\n\nVoting a cautious CR+1 that assumes you\u0027ll fix the compile error before merging.",
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1eb67f0_1e8ad0ea",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-20T09:06:53Z",
+      "side": 1,
+      "message": "I think the following is more idiomatic Rust (but I\u0027m really not a Rust expert):\n\n```\nfinalized_sdk_value \u003d finalized_sdk.map(|f| f.0).unwrap_or_default();\n```\n\n(`map` on an `Option` will only be called if the value is `Some`)",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49b1e8e_10b43b55",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-20T09:06:53Z",
+      "side": 1,
+      "message": "Rust has let-else which is perfect for these kind of \"if the value isn\u0027t \u003cpattern\u003e, continue/break/return\" constructs. See https://doc.rust-lang.org/rust-by-example/flow_control/let_else.html\n\nSuggest you write this as\n\n```\nlet Ok(api_level) \u003d sdk_version_to_int(api_level_string) else {\n  continue;\n};\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d192a44f_244d2449",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-02-20T09:06:53Z",
+      "side": 1,
+      "message": "Why do the tests return Result? No return value, and not hitting any failing assert, is sufficient to pass the test.",
+      "range": {
+        "startLine": 378,
+        "startChar": 41,
+        "endLine": 378,
+        "endChar": 55
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
