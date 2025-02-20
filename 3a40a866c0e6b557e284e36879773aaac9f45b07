@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c509087_ba181268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-20T15:35:45Z",
+      "side": 1,
+      "message": "sorry, i did not see your top-level comment before! yes, i forgot to git add build.rs... it\u0027s there now, thank you for catching this!!",
+      "parentUuid": "e7b7e005_024a1367",
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1eb67f0_1e8ad0ea",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-20T09:06:53Z",
       "side": 1,
       "message": "I think the following is more idiomatic Rust (but I\u0027m really not a Rust expert):\n\n```\nfinalized_sdk_value \u003d finalized_sdk.map(|f| f.0).unwrap_or_default();\n```\n\n(`map` on an `Option` will only be called if the value is `Some`)",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eace4a_ee848fb1",
+        "filename": "tools/aconfig/aconfig/src/codegen/java.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-20T15:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1eb67f0_1e8ad0ea",
       "range": {
         "startLine": 217,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16917286_2b0c0f5d",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-20T15:35:45Z",
+      "side": 1,
+      "message": "nice! this works if i move the i32 -\u003e ApiLevel conversion into sdk_version_to_int, which i\u0027ve done as it\u0027s cleaner (and renamed accordingly)",
+      "parentUuid": "a49b1e8e_10b43b55",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d192a44f_244d2449",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-02-20T09:06:53Z",
       "side": 1,
       "message": "Why do the tests return Result? No return value, and not hitting any failing assert, is sufficient to pass the test.",
+      "range": {
+        "startLine": 378,
+        "startChar": 41,
+        "endLine": 378,
+        "endChar": 55
+      },
+      "revId": "3a40a866c0e6b557e284e36879773aaac9f45b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d690e8a0_00fcd056",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-20T15:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d192a44f_244d2449",
       "range": {
         "startLine": 378,
         "startChar": 41,

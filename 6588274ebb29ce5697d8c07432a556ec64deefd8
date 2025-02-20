@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bfaa94_62a4af9f",
+        "filename": "tools/aconfig/aconfig/build.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-20T15:35:45Z",
+      "side": 1,
+      "message": "is there a way to do this for the finalized-flags.txt files without doing the logic above? (i\u0027m assuming not...)",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "6588274ebb29ce5697d8c07432a556ec64deefd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
