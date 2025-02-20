@@ -50,6 +50,24 @@
       "message": "Can you expand in the comment why this is necessary before submitting or in a followup CL. It seems like there\u0027s a bunch of context here that\u0027s missing.",
       "revId": "b405e18c68f5c9fe4f83a46e2b933be41ae429a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a28ded_892987a6",
+        "filename": "core/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 7963,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-02-20T01:11:25Z",
+      "side": 1,
+      "message": "Done\n\nAdded some details about the desktop / lab usage Joe",
+      "parentUuid": "f4f1f688_ff787054",
+      "revId": "b405e18c68f5c9fe4f83a46e2b933be41ae429a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
