@@ -16,6 +16,29 @@
       "message": "Hi Reviewers,\n\nPTAL at this CL for adding a new trendy team.",
       "revId": "786422021a08707f737f3d2118b2aa8de6cc59d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a42443_bfd3df12",
+        "filename": "teams/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1305591
+      },
+      "writtenOn": "2025-02-20T09:13:44Z",
+      "side": 1,
+      "message": "any reason why this doesn\u0027t apply to your team? consider putting the team definition closer to your codebase.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "786422021a08707f737f3d2118b2aa8de6cc59d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
