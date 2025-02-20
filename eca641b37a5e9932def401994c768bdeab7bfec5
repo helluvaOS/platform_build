@@ -50,6 +50,23 @@
       "message": "Adding another owner. Thanks!",
       "revId": "eca641b37a5e9932def401994c768bdeab7bfec5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d2369b_af0fd484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115178
+      },
+      "writtenOn": "2025-02-20T14:24:28Z",
+      "side": 1,
+      "message": "Friendly ping for owners review",
+      "revId": "eca641b37a5e9932def401994c768bdeab7bfec5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
