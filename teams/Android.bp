@@ -4409,5 +4409,12 @@ team {
     trendy_team_id: "6463689697099776",
 }
 
+team {
+    name: "trendy_team_desktop_serviceability",
+
+    // go/trendy/manage/engineers/4630910416027648
+    trendy_team_id: "4630910416027648",
+}
+
 // DON'T ADD NEW RULES HERE. For more details refer to
 // go/new-android-ownership-model
