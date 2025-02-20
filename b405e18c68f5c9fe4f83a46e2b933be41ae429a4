@@ -33,6 +33,23 @@
       "message": "Urgency due to b/396436019",
       "revId": "b405e18c68f5c9fe4f83a46e2b933be41ae429a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f1f688_ff787054",
+        "filename": "core/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 7963,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-02-20T01:05:45Z",
+      "side": 1,
+      "message": "Can you expand in the comment why this is necessary before submitting or in a followup CL. It seems like there\u0027s a bunch of context here that\u0027s missing.",
+      "revId": "b405e18c68f5c9fe4f83a46e2b933be41ae429a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
