@@ -22,6 +22,30 @@
       },
       "revId": "71bff6a6a19a91138a47b6ef3f6848248e55012b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5dddbd8_bcdd1910",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-02-21T23:08:11Z",
+      "side": 1,
+      "message": "Yeah, I noticed quite a few lambdas were impacted https://paste.googleplex.com/5145380378116096",
+      "parentUuid": "a460fe2c_656acfaa",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "71bff6a6a19a91138a47b6ef3f6848248e55012b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
