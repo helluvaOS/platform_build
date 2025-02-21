@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5a8e68_746dcaaa",
+        "filename": "tools/aconfig/aconfig/build.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-21T14:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd862967_c1de6193",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "63abf6fdcb91ca26ee3b91f95211e6f2cc6aa8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3a509c_c5915602",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-20T16:46:09Z",
       "side": 1,
       "message": "it\u0027s perfectly valid to `unwrap` or `expect` in test code -- in tests we *want* the code to crash on error",
+      "range": {
+        "startLine": 343,
+        "startChar": 52,
+        "endLine": 343,
+        "endChar": 54
+      },
+      "revId": "63abf6fdcb91ca26ee3b91f95211e6f2cc6aa8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019f4cf6_5044d833",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-02-21T14:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3a509c_c5915602",
       "range": {
         "startLine": 343,
         "startChar": 52,
