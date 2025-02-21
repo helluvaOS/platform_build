@@ -7984,6 +7984,25 @@ $(call dist-for-goals,dist_files,$(GENERATED_FW_IMAGE))
 endif
 
 # -----------------------------------------------------------------
+# Desktop generated installer artifacts/scripts.
+installer_package_enabled := $(strip $(foreach pp,$(PRODUCT_PACKAGES),\
+	$(if $(findstring installer,$(pp)),"found")))
+
+ifneq (,$(installer_package_enabled))
+
+INSTALLER_PARTITION_SCRIPTS := $(wildcard $(PRODUCT_OUT)/vendor/bin/partition-*.sh)
+ifneq ($(INSTALLER_PARTITION_SCRIPTS),)
+$(call dist-for-goals,dist_files,$(INSTALLER_PARTITION_SCRIPTS))
+endif # INSTALLER_PARTITION_SCRIPTS
+
+INSTALLER_BINS := $(wildcard $(PRODUCT_OUT)/vendor/bin/*-install)
+ifneq ($(INSTALLER_BINS),)
+$(call dist-for-goals,dist_files,$(INSTALLER_BINS))
+endif # INSTALLER_BINS
+
+endif # installer_package_enabled
+
+# -----------------------------------------------------------------
 # Desktop pack image hook.
 ifneq (,$(strip $(PACK_DESKTOP_FILESYSTEM_IMAGES)))
 PACK_IMAGE_TARGET := $(PRODUCT_OUT)/android-desktop_image.bin
