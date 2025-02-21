@@ -39,6 +39,30 @@
       },
       "revId": "786422021a08707f737f3d2118b2aa8de6cc59d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3de76ad_45a089c2",
+        "filename": "teams/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3491503
+      },
+      "writtenOn": "2025-02-21T02:06:22Z",
+      "side": 1,
+      "message": "Hi Dario,\n\nThanks for the tips! I wasn\u0027t able to find many examples of team definition *not* in this file, so was hesitant to do so initially. Let me add it closer to our codebase then.\n\nThanks again!",
+      "parentUuid": "60a42443_bfd3df12",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "786422021a08707f737f3d2118b2aa8de6cc59d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
