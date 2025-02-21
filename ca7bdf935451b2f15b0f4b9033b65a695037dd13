@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368c46ca_c0f11aa1",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-21T01:12:44Z",
+      "side": 1,
+      "message": "This is reading files that it doesn\u0027t have a dependency on.  Since it is getting the list of files from another file it can\u0027t know the list of files to depend on ahead of time, so the only way to make this work reliably is to have the rule emit a deps file listing all the files it read.  You can see an example of how the test_mappings.zip rule specifies a daeps file here: https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/tasks/test_mapping.mk;l\u003d27;drc\u003d01475b41fbac6755a269d13e5ba9261acdecab1d.\n\nAlternatively, I think you could make this rule depend on the `_layoutlib_device_overlay_files` list, which will be a superset of the files you read?",
+      "revId": "ca7bdf935451b2f15b0f4b9033b65a695037dd13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a11e3f_4ccbe99f",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-21T01:12:44Z",
+      "side": 1,
+      "message": "`$(file)` isn\u0027t much better than `$(shell)` here, it\u0027s still relying on arbitrary files during analysis, which isn\u0027t something that will be supported when this eventually moves to Soong.  What prevents reading the file inside the rule and doing the loop in bash?",
+      "revId": "ca7bdf935451b2f15b0f4b9033b65a695037dd13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
