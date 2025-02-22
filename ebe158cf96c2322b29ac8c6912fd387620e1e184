@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baa74343_e2e446a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-22T01:15:55Z",
+      "side": 1,
+      "message": "After this CL all 3 are removed though, not just `com.android.art.testing` and `com.android.art.debug`:\n```\n$ /google/bin/releases/android-build-soong-dev/compare_target_files/compare_target_files --bid P90753511 --artifact \"*-symbols-*.zip\" | grep art_exec\n - out/target/product/vsoc_arm64_only/symbols/apex/com.android.art.debug/bin/art_exec (296952 bytes)\n - out/target/product/vsoc_arm64_only/symbols/apex/com.android.art.testing/bin/art_exec (296952 bytes)\n - out/target/product/vsoc_arm64_only/symbols/apex/com.google.android.art/bin/art_exec (296952 bytes)\n - out/target/product/vsoc_arm64_only/symbols/apex/com.google.android.go.art/bin/art_exec (296952 bytes)\n```",
+      "parentUuid": "3a0d2ae0_bb18ee47",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
