@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6247f9ad_95837284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-22T00:56:12Z",
+      "side": 1,
+      "message": "I compared the contents with:\n`/google/bin/releases/android-build-soong-dev/compare_target_files/compare_target_files --bid P90753511 --artifact \"*-symbols-*.zip\"`",
+      "parentUuid": "32a12090_e8148a37",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
