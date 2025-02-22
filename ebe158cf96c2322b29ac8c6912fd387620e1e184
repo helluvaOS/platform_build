@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d3cf56_7b09eb43",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7265,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-22T00:14:50Z",
+      "side": 1,
+      "message": "Could you clear all these variables after building the zip? This will require copying some of them to `PRIVATE_` variables on the rule.",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ef9d2e_06ff7cab",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7269,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-22T00:14:50Z",
+      "side": 1,
+      "message": "Nit: a pattern I like to simplify this stuff is to make the list files next to the output file, like using `$@.symbols_list` and `$@.mapping_list`. And you can remove them both before and after the main command so they don\u0027t stick around in the out dir. This would remove the need for any mkdir command, as ninja already creates folders leading up to `$@`.",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d718f08d_15183a97",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7270,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-22T00:14:50Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
