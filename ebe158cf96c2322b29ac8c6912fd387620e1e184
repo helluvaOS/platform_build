@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a0d2ae0_bb18ee47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-22T01:05:08Z",
+      "side": 1,
+      "message": "```\n$ shasum out/target/product/vsoc_x86_64/symbols/apex/com.android.art/bin/art_exec out/target/product/vsoc_x86_64/symbols/apex/com.android.art.testing/bin/art_exec out/target/product/vsoc_x86_64/symbols/apex/com.android.art.debug/bin/art_exec\na3779ae3fd0c87b6504db9dc4efa4b4e45450f21  out/target/product/vsoc_x86_64/symbols/apex/com.android.art/bin/art_exec\na3779ae3fd0c87b6504db9dc4efa4b4e45450f21  out/target/product/vsoc_x86_64/symbols/apex/com.android.art.testing/bin/art_exec\na3779ae3fd0c87b6504db9dc4efa4b4e45450f21  out/target/product/vsoc_x86_64/symbols/apex/com.android.art.debug/bin/art_exec\n```\n\nThese three entries for example are all duplicates but are included in the disted symbols.zip file. I believe this is unintentional, as `com.android.art.testing` or `com.android.art.debug` are not installed, but are being included in the zip file because all three modules emit identical `LOCAL_SOONG_UNSTRIPPED_BINARY` entries.",
+      "parentUuid": "6247f9ad_95837284",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2025-02-22T00:14:50Z",
       "side": 1,
       "message": "Could you clear all these variables after building the zip? This will require copying some of them to `PRIVATE_` variables on the rule.",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9df381c_998320bd",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7265,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-22T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d3cf56_7b09eb43",
       "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -70,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aeda139_1c6ccbb3",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7269,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-22T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ef9d2e_06ff7cab",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d718f08d_15183a97",
@@ -83,6 +137,24 @@
       "writtenOn": "2025-02-22T00:14:50Z",
       "side": 1,
       "message": "Unused",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c9bff2_ea8c12f6",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7270,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-22T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d718f08d_15183a97",
       "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
