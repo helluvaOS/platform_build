@@ -34,6 +34,24 @@
       "parentUuid": "4008baad_2d64281e",
       "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d78c51e_b11037db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-02-24T22:13:02Z",
+      "side": 1,
+      "message": "Friendly ping for owner\u0027s approval here~",
+      "parentUuid": "51f68710_b3dee3fc",
+      "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
