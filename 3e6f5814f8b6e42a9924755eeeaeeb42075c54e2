@@ -87,6 +87,24 @@
       "parentUuid": "54684e71_4b24a7ac",
       "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f035ea_17118d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-02-24T23:25:16Z",
+      "side": 1,
+      "message": "It seems to be scanning PRODUCT_PACKAGES for any random module where the name happens to have the substring \"installer\" and then doing a bunch of wildcards.   Just make a module that lists the files you want, and include those in PRODUCT_PACKAGES.",
+      "parentUuid": "39bb14eb_9acbca23",
+      "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
