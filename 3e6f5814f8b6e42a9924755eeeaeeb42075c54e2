@@ -105,6 +105,24 @@
       "parentUuid": "39bb14eb_9acbca23",
       "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a237600_f6224161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-02-24T23:54:46Z",
+      "side": 1,
+      "message": "Ref: go/desktop-common\n\nWe do `PRODUCT_PACKAGES +\u003d installer` atm\nIncluding it as part of PRODUCT_PACKAGES doesn\u0027t seem to have place the scripts and it\u0027s required depencies into the dist?",
+      "parentUuid": "29f035ea_17118d0a",
+      "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
