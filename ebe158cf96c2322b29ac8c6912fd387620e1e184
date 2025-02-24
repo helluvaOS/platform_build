@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cd9533e_24a5785c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-24T22:15:31Z",
+      "side": 1,
+      "message": "Thanks for looking into this, Colin. However from the command you have posted it seems like the `art_exec ` symbol files of 4 apexes that are removed are:\n- `com.android.art.`**`debug`**\n- `com.android.art.`**`testing`**\n- `com.`**`google`**`.android.art`\n- `com.`**`google`**`.android.`**`go`**`.art`\n\nAnd the symbol file `out/target/product/vsoc_x86_64/symbols/apex/com.android.art/bin/art_exec` of the installed module `com.android.art` still remains in the zip file.",
+      "parentUuid": "b96a38e8_875f4b50",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
