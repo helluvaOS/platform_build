@@ -69,6 +69,24 @@
       "message": "Can these be soong modules instead?",
       "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bb14eb_9acbca23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-02-24T22:46:32Z",
+      "side": 1,
+      "message": "Hello Joe,\n\nFor soong modules, how do we go about testing it locally?\nAs of now, it\u0027s based off product packages and their output + upload here.\n\nDoes soong module make this process easier?\n\nThank you",
+      "parentUuid": "54684e71_4b24a7ac",
+      "revId": "3e6f5814f8b6e42a9924755eeeaeeb42075c54e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
