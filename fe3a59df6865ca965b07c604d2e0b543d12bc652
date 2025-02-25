@@ -117,6 +117,30 @@
       },
       "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd51729_d4e9242b",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2025-02-25T06:50:57Z",
+      "side": 1,
+      "message": "It was moved from handheld_system.mk to handheld_system_ext.mk. These two are also included in gsi targets.",
+      "parentUuid": "3dc5e8f3_0540b02d",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
