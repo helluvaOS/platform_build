@@ -93,6 +93,30 @@
       },
       "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a1957c_271b5dd4",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2025-02-25T06:50:26Z",
+      "side": 1,
+      "message": "android_gsi is for gsi_* targets and aosp_system_image is for aosp_* targets whose system images are supersets of gsi_* targets. If we need gsi_* targets to have this package, we need to move this to android_gsi_defaults.",
+      "parentUuid": "3dc5e8f3_0540b02d",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
