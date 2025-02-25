@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e45f29f_c0489ed8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-02-25T00:25:00Z",
+      "side": 1,
+      "message": "nit: I would say \u0027remove flag since it\u0027s enabled everywhere\u0027 because the current text is ambiguous - it may also mean you are enabling the feature.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "80c9e4a2cf3ab0265acd30a3b4ad03f5e48f85c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
