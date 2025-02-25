@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b9f34e9_43a74c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-02-25T22:51:29Z",
+      "side": 1,
+      "message": "Just to be more correct I\u0027ve downloaded the symbols.zip file of the latest patchset presubmit run (`P90879787`) and its base build (`13112695`), and compared the entries in the zip files.\n\nI did not observe any entries missing in `vendor/`, but did observe entries missing in `testcases/`, `data/benchmarktest` and `data/nativetest`. From what I can tell, all these entries are copied to `$PRODUCT_OUT/symbols` as the modules are built as part of the test suites. However, as this change modifies the build rule so that only the symbols of the installed modules are included in the zip file, those of the modules that are not installed on the device but are dependencies of the test suites are not included.\n\nThis makes me question: what are the criteria for modules included in the symbols.zip file? I\u0027ve created this change as I thought the current intention is that only those of the installed modules should be included, as symbols.zip currently creates dependency on `INTERNAL_ALLIMAGES_FILES`, i.e. all images that are installed. However the existence of these extraneous entries makes me question the criteria of the modules that should be included in the symbols.zip file.\n\n@ccross@android.com @iankaz@google.com would you have any ideas about what the criteria should be?\n\nsidenote: some missing entries in non-`*test` directories (e.g. `out/target/product/vsoc_x86_64/symbols/system_ext/priv-app/ThemePicker/ThemePicker.apk/lib/x86_64/librenderscript-toolkit.so`) were caused from this change not properly handling the symbols of the jni libs. This should be handled in the latest patchset (patchset 7).",
+      "parentUuid": "88ec22f7_e5e4822d",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
