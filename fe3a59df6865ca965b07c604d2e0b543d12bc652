@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7198c4_36c6f0c5",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2025-02-25T06:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6376a720_0b83dd37",
+      "range": {
+        "startLine": 214,
+        "startChar": 18,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0521d96_80cbac64",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-25T06:43:02Z",
       "side": 1,
       "message": "can you check that this isn\u0027t included to gsi_* targets?",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc5e8f3_0540b02d",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2025-02-25T06:48:51Z",
+      "side": 1,
+      "message": "RELEASE_AVATAR_PICKER_APP is enabled from all trunk_staging, ap3a, and some more release flags builds, despite of GSI target or not.",
+      "parentUuid": "f0521d96_80cbac64",
       "range": {
         "startLine": 216,
         "startChar": 21,
