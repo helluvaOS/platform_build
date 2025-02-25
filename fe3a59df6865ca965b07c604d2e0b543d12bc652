@@ -22,6 +22,29 @@
       },
       "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0521d96_80cbac64",
+        "filename": "target/product/gsi/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2025-02-25T06:43:02Z",
+      "side": 1,
+      "message": "can you check that this isn\u0027t included to gsi_* targets?",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "fe3a59df6865ca965b07c604d2e0b543d12bc652",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
