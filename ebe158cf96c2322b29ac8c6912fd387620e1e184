@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88ec22f7_e5e4822d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-02-25T01:06:54Z",
+      "side": 1,
+      "message": "You\u0027re right, that explains the files under `/apex`, but what about the rest of the files in `/data/nativetest` and `testcases/`?  There\u0027s also 4 files removed from `vendor/`.",
+      "parentUuid": "1cd9533e_24a5785c",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
