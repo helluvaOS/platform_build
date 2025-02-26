@@ -330,3 +330,11 @@ endif
 ifneq ($(filter arm x86 true,$(TARGET_ARCH) $(TARGET_2ND_ARCH) $(TARGET_ENABLE_MEDIADRM_64)),)
   $(call soong_config_set_bool,ci_tests,uses_widevine_tests, true)
 endif
+ifneq ($(filter gce_x86, $(TARGET_DEVICE)),)
+  $(call soong_config_set_bool,ci_tests,uses_gce_tests, true)
+endif
+ifneq ($(TARGET_BOARD_AUTO),true)
+ifneq ($(filter msmnile sm8150,$(TARGET_BOARD_PLATFORM)),)
+  $(call soong_config_set_bool,ci_tests,uses_gabc_test, true)
+endif
+endif
