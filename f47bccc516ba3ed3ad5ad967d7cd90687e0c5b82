@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e45f799_d4a83acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1885365
+      },
+      "writtenOn": "2025-02-26T19:39:29Z",
+      "side": 1,
+      "message": "This should not need to be reverted, only the bionic change should be reverted",
+      "revId": "f47bccc516ba3ed3ad5ad967d7cd90687e0c5b82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
