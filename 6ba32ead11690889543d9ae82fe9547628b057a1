@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7876df17_6b475007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2025-02-26T14:52:06Z",
+      "side": 1,
+      "message": "See https://android-review.git.corp.google.com/c/platform/build/release/+/3501339/comments/ecb4acd4_b66c39ff",
+      "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
