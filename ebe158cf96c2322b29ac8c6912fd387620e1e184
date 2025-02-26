@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5542c083_ec4cde03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307230
+      },
+      "writtenOn": "2025-02-26T13:32:21Z",
+      "side": 1,
+      "message": "The original intent here is to map every binary with an ELF id in a build (see the symbols_map proto) to what is in symbols.zip\n\nThe original goal wasn\u0027t concerned with if it was used in the build, as our goal was to capture every binary ELF in releases (primarily for mainline, but later for other reasons as well) to ensure StackServer had the symbols when they weren\u0027t available via the build fingerprint (or there wasn\u0027t a build fingerprint) for symbolizing traces.\n\nIf it\u0027s feasible, would the following work:\n1) Enumerate what is installed\n2) Remove any duplicates of what is installed\n3) Add any symbols not installed, but only a single entry (no duplicates here either)\n\nMy concern is if we reduce coverage and any of the symbols in the trace are from test* then we just won\u0027t be able to symbolize that b/c we\u0027d be missing those dependent symbols.\n\nRemoving duplicates as long as we don\u0027t drop any and potentially reduce coverage to save time zipping / etc SGTM.\n\nOnce a build exists, backfilling (we tried it) is not practical hence the level of  caution I\u0027m recommending.",
+      "parentUuid": "2b9f34e9_43a74c9a",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
