@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91aa63de_736b95d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-02-26T22:08:17Z",
+      "side": 1,
+      "message": "\"duplicates\" here is a misnomer IMO.\n\nThe real issues is that this rule depends on `INTERNAL_ALLIMAGES_FILES`, which is \"all installed files\", but then zips everything in `TARGET_OUT_UNSTRIPPED` and the `elf_symbol_mapping` directories. Those directories are not hermetic, they\u0027re populated while building other modules, so building `INTERNAL_ALLIMAGES_FILES` will add a bunch of stuff to the directory, but if you also do manual `m foo` builds it will add more stuff to the directories that will then be included in a later build of symbols.zip even if they wouldn\u0027t have been on a clean build.\n\nBecause they work in this non-hermetic way, it\u0027s not clear what goes into the symbols zip. Certainly symbols from all installed modules go in, but also any symbols from dependencies of those installed modules, even if those dependencies are not installed on device themselves.\n\nWe could make it hermetic by either including only installed files (this cl) or explicitly including all symbol files in the whole build tree. I think the latter is what Ian is proposing in step 3.",
+      "parentUuid": "5542c083_ec4cde03",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
