@@ -16,6 +16,23 @@
       "message": "See https://android-review.git.corp.google.com/c/platform/build/release/+/3501339/comments/ecb4acd4_b66c39ff",
       "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02db343d_05ca26dc",
+        "filename": "target/product/build_variables.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-02-27T19:55:32Z",
+      "side": 1,
+      "message": "I feel like I commented this somewhere else, but now I can\u0027t find the comment. Can you use go/soong-selects instead of soong config variables? If you can it\u0027s going to be a lot more ergonomic.",
+      "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
