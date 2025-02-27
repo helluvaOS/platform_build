@@ -34,6 +34,24 @@
       "parentUuid": "6a3a8e51_9607334b",
       "revId": "98741f907868b791e466d0070067195fd9a7ae57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c55144_a09d8349",
+        "filename": "core/packaging/flags.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2025-02-27T21:14:31Z",
+      "side": 1,
+      "message": "I have fixed all the system_ext containers and this CL is now ready for submit.",
+      "parentUuid": "27bee8fd_88c3066d",
+      "revId": "98741f907868b791e466d0070067195fd9a7ae57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
