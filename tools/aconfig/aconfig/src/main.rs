@@ -385,6 +385,10 @@ fn main() -> Result<()> {
         Some(("create-java-lib", sub_matches)) => {
             let cache = open_single_file(sub_matches, "cache")?;
             let mode = get_required_arg::<CodegenMode>(sub_matches, "mode")?;
+            if mode == &CodegenMode::Exported {
+              let input = open_single_file(sub_matches, "cache")?;
+              commands::dump_parsed_flags_qualified_name_only(input);
+            }
             let allow_instrumentation =
                 get_required_arg::<bool>(sub_matches, "allow-instrumentation")?;
             let new_exported = get_required_arg::<bool>(sub_matches, "new-exported")?;

@@ -355,6 +355,17 @@ pub fn dump_parsed_flags(
     )
 }
 
+pub fn dump_parsed_flags_qualified_name_only(
+  mut input: Input
+) {
+  let parsed_flags = input.try_parse_flags();
+  for flag in parsed_flags.unwrap().parsed_flag {
+    if flag.is_exported() {
+      println!("EXPORTED_FLAG: {}.{}", flag.package(), flag.name());
+    }
+  }
+}
+
 fn find_unique_package(parsed_flags: &[ProtoParsedFlag]) -> Option<&str> {
     let package = parsed_flags.first().map(|pf| pf.package())?;
     if parsed_flags.iter().any(|pf| pf.package() != package) {
