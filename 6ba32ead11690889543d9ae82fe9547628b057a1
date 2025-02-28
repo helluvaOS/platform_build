@@ -33,6 +33,24 @@
       "message": "I feel like I commented this somewhere else, but now I can\u0027t find the comment. Can you use go/soong-selects instead of soong config variables? If you can it\u0027s going to be a lot more ergonomic.",
       "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fa58ac_f58ddae2",
+        "filename": "target/product/build_variables.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1743321
+      },
+      "writtenOn": "2025-02-28T14:25:03Z",
+      "side": 1,
+      "message": "Oh, I was not aware of go/soong-select (http://shortn/_QMXgG6ZOFb does not mention it AFAICT). Is the ergonomicity problem only for whoever ends up using RELEASE_ENABLE_TOT_CRONET or for the build system people?\n\nIf it\u0027s just about ergonomicity on our end, I don\u0027t mind paying that price (I\u0027ve already written the code to handle soong config variables).\n\nIf there are hidden costs on other people then it\u0027s different. Having said that, I would really like to first land thing as they are then move to go/soong-select (I have a non-trivial amount of CL that would need to be refactored)",
+      "parentUuid": "02db343d_05ca26dc",
+      "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
