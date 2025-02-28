@@ -51,6 +51,24 @@
       "parentUuid": "02db343d_05ca26dc",
       "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ea8083_34afe72a",
+        "filename": "target/product/build_variables.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-02-28T19:26:46Z",
+      "side": 1,
+      "message": "No real problems. We\u0027ll probably do a large scale change at some point eventually to go convert all of the soong_config_variables to select, but it\u0027s not a priority now.",
+      "parentUuid": "a7fa58ac_f58ddae2",
+      "revId": "6ba32ead11690889543d9ae82fe9547628b057a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
