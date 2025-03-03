@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e53bbfa_8e32bb0c",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1064724
+      },
+      "writtenOn": "2025-03-03T15:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368c46ca_c0f11aa1",
+      "revId": "ca7bdf935451b2f15b0f4b9033b65a695037dd13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a11e3f_4ccbe99f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-21T01:12:44Z",
       "side": 1,
       "message": "`$(file)` isn\u0027t much better than `$(shell)` here, it\u0027s still relying on arbitrary files during analysis, which isn\u0027t something that will be supported when this eventually moves to Soong.  What prevents reading the file inside the rule and doing the loop in bash?",
+      "revId": "ca7bdf935451b2f15b0f4b9033b65a695037dd13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c33aeb6_53540382",
+        "filename": "core/layoutlib_data.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1064724
+      },
+      "writtenOn": "2025-03-03T15:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a11e3f_4ccbe99f",
       "revId": "ca7bdf935451b2f15b0f4b9033b65a695037dd13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
