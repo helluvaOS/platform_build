@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4c14dfb_dd776294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3788520
+      },
+      "writtenOn": "2025-03-04T07:52:39Z",
+      "side": 1,
+      "message": "Scenario:\n- Build without --force-full-image.\n- Flash super_empty.img\n- Go to/end up in recovery.\n- Sideload ota.zip.\n- update_engine is failing.\n\nThe same goes for fastbootd.",
+      "parentUuid": "f4814681_f9919bf5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "a5bd2dea9a3001d06417be6b82e945d01e0b9b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b1f9074_53fa2b12",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
