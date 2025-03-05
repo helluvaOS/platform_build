@@ -46,6 +46,30 @@
       },
       "revId": "a2dfd12a9c1b94b7f747b4c577bfd0cad48d0787",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf940238_7b5f66f2",
+        "filename": "tools/aconfig/aconfig/templates/Flags.java.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-05T22:04:54Z",
+      "side": 1,
+      "message": "ended up doing that here as i think that was the actual problem, that importing android.os.Build doesn\u0027t work for internal (bc of ART).\n\nso, reverted the change in fake_device_config/Android.bp and this just does the template fix\n\nthanks so much for all of the help!!",
+      "parentUuid": "66a7b456_cd6aa880",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "a2dfd12a9c1b94b7f747b4c577bfd0cad48d0787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
