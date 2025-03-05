@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0f7af97_0c5b93a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-03-05T06:52:29Z",
+      "side": 1,
+      "message": "I think the only solution here is to fix b/233126866 to track symbols in each test suite separately.",
+      "parentUuid": "9a5f85e2_b03bfad8",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
