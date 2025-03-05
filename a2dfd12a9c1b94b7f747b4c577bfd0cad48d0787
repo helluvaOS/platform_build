@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb09f64_a121f6c0",
+        "filename": "tools/aconfig/aconfig/templates/Flags.java.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2025-03-05T16:11:01Z",
+      "side": 1,
+      "message": "I think here need to add library_exported check",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "a2dfd12a9c1b94b7f747b4c577bfd0cad48d0787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
