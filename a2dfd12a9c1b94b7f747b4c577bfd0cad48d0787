@@ -22,6 +22,30 @@
       },
       "revId": "a2dfd12a9c1b94b7f747b4c577bfd0cad48d0787",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a7b456_cd6aa880",
+        "filename": "tools/aconfig/aconfig/templates/Flags.java.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-05T21:15:12Z",
+      "side": 1,
+      "message": "100%, i think that was the issue at first, that i didn\u0027t have the check here but i did on the import statement. just to debug the build issue i removed the library exported check from the import statement, but i\u0027m still seeing a build issue... let me do a separate change to fix this",
+      "parentUuid": "cfb09f64_a121f6c0",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "a2dfd12a9c1b94b7f747b4c577bfd0cad48d0787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
