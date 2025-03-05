@@ -181,6 +181,7 @@ $(strip $(eval _allt := $(sort $(foreach goal,$(_all_dist_goal_output_pairs),$(c
 $(foreach target,$(_allt), \
   $(eval _goals := $(sort $(foreach dg,$(filter %:$(target),$(_all_dist_goal_output_pairs)),$(call word-colon,1,$(dg))))) \
   $(eval _srcs := $(sort $(foreach sdp,$(filter %:$(target),$(_all_dist_src_dst_pairs)),$(call word-colon,1,$(sdp))))) \
+  $(if $(filter build.prop,$(target)),$(warning $(target) sources: $(_srcs))) \
   $(eval $(call _dist-target-license-metadata-rule,out/dist/$(target),$(_mdir)/out/dist/$(target).meta_lic,$(_srcs))) \
   $(eval _f := $(_idir)/$(target).shareprojects) \
   $(eval _n := $(_tdir)/$(target).txt) \
