@@ -26,7 +26,7 @@ java_library {
 java_library {
     name: "aconfig_storage_stub",
     srcs: [
-        "src/android/os/flagging/**/*.java",
+        "src/android/os/**/*.java",
     ],
     sdk_version: "core_current",
     host_supported: true,
@@ -36,7 +36,7 @@ java_library {
 java_library {
     name: "aconfig_storage_stub_none",
     srcs: [
-        "src/android/os/flagging/**/*.java",
+        "src/android/os/**/*.java",
     ],
     sdk_version: "none",
     system_modules: "core-all-system-modules",
