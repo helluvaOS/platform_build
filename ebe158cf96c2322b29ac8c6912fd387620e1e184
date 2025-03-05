@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96cc8bb1_8d5ccc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-03-05T02:11:53Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I found the middleground between the two options in the latest patchset: include the symbols files of the installed modules (without duplicates) and those of the dependencies of all test suites defined in the tree. This option makes the symbols.zip hermetic, but with the caveat that the symbols.zip now contains the dependencies of test suites that may not be specified on the command line.",
+      "parentUuid": "f61fd677_e13a54be",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
