@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5f85e2_b03bfad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-03-05T06:50:09Z",
+      "side": 1,
+      "message": "That\u0027s going to significantly increase build time by forcing every test in the tree to build.  That\u0027s pretty close to turning every build into a checkbuild.",
+      "parentUuid": "96cc8bb1_8d5ccc38",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3cf56_7b09eb43",
         "filename": "core/Makefile",
         "patchSetId": 3
