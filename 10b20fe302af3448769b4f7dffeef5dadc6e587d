@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541a6c95_bd9dfb77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1885365
+      },
+      "writtenOn": "2025-03-05T23:05:18Z",
+      "side": 1,
+      "message": "the licenses vote should be overridden: it\u0027s mad at me just because I mentioned \"license\" in the CL body",
+      "revId": "10b20fe302af3448769b4f7dffeef5dadc6e587d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
