@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb0febe_bbca2511",
+        "filename": "tools/dependency_mapper/proto/dependency.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2025-03-06T19:42:44Z",
+      "side": 1,
+      "message": "`required` is strongly deprecated.",
+      "fixSuggestions": [
+        {
+          "fixId": "4f344ece_8286f43e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/proto/dependency.proto",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  optional string file_path \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "628c27331b34472d4bce5f87ddbe831284edd27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b09e59_6c4bc16a",
+        "filename": "tools/dependency_mapper/proto/dependency.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2025-03-06T19:42:44Z",
+      "side": 1,
+      "message": "Pure bikeshedding, but I would find this clearer if it was named `generated_classes`.  I don\u0027t really care either way.",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "628c27331b34472d4bce5f87ddbe831284edd27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
