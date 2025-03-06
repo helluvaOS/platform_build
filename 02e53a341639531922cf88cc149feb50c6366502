@@ -33,6 +33,64 @@
       "message": "If you\u0027re not building the product image, there should already be no product modules in `_proguard_dict_zip_modules`. `product-installed-modules` should give you the minimal set of modules that are actually installed.\n\nCould you explain what you\u0027re seeing that\u0027s causing these filters to have an effect?",
       "revId": "02e53a341639531922cf88cc149feb50c6366502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2339c069_daeeb865",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7321,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-06T18:31:17Z",
+      "side": 1,
+      "message": "Nevermind, I see now that that\u0027s actually not the case. `product-installed-modules` doesn\u0027t actually know what partition the modules are installed on. I think this is ok then, and probably makes it more accurate with soong-only builds.",
+      "parentUuid": "0d1c714b_15a02ec4",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2e7a94_7ec2bdd1",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7380,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-06T18:31:17Z",
+      "side": 1,
+      "message": "```suggestion\n$(if $(filter-out $(filter_out_proguard_dict_zip_modules),$(call module-installed-files,$(1))),$(1))\n```",
+      "range": {
+        "startLine": 7375,
+        "startChar": 0,
+        "endLine": 7380,
+        "endChar": 1
+      },
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95854e5_f5f5b421",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7384,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-06T18:31:17Z",
+      "side": 1,
+      "message": "We should probably only do this if `TARGET_BUILD_UNBUNDLED` is false, as unbundled builds may not have partitions but do want to get the proguard files of their apps.",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
