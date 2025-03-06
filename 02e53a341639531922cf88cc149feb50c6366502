@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98953334_a19fc301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-03-06T02:38:06Z",
+      "side": 1,
+      "message": "I would like to reduce the build time of vendor build by filtering out unnecessary modules included by proguard dict and usage generation. Full build and sdk build will not be affected by this change.",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
