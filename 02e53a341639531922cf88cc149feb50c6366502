@@ -16,6 +16,23 @@
       "message": "I would like to reduce the build time of vendor build by filtering out unnecessary modules included by proguard dict and usage generation. Full build and sdk build will not be affected by this change.",
       "revId": "02e53a341639531922cf88cc149feb50c6366502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1c714b_15a02ec4",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7321,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-06T18:17:46Z",
+      "side": 1,
+      "message": "If you\u0027re not building the product image, there should already be no product modules in `_proguard_dict_zip_modules`. `product-installed-modules` should give you the minimal set of modules that are actually installed.\n\nCould you explain what you\u0027re seeing that\u0027s causing these filters to have an effect?",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
