@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce172805_5261a1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965132
+      },
+      "writtenOn": "2025-03-06T09:31:16Z",
+      "side": 1,
+      "message": "FYI: I manually tested 2 builds flipping the build flag at build/release/flag_values/trunk_staging/RELEASE_MEMORY_MANAGEMENT_DAEMON.textproto",
+      "revId": "51daf75678ba69803d29441c4d42561a9ec08986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
