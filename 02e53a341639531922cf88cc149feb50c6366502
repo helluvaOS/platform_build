@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e274ad_fb5680e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-03-07T01:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98953334_a19fc301",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d1c714b_15a02ec4",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac979bc_589f047a",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7380,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-03-07T01:10:25Z",
+      "side": 1,
+      "message": "Thank you for suggesting to get the same results with a much more concise function. I will update the contents in the next patch.",
+      "parentUuid": "3b2e7a94_7ec2bdd1",
+      "range": {
+        "startLine": 7375,
+        "startChar": 0,
+        "endLine": 7380,
+        "endChar": 1
+      },
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95854e5_f5f5b421",
@@ -89,6 +131,24 @@
       "writtenOn": "2025-03-06T18:31:17Z",
       "side": 1,
       "message": "We should probably only do this if `TARGET_BUILD_UNBUNDLED` is false, as unbundled builds may not have partitions but do want to get the proguard files of their apps.",
+      "revId": "02e53a341639531922cf88cc149feb50c6366502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c294ee_563fd443",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7384,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-03-07T01:10:25Z",
+      "side": 1,
+      "message": "Your point is correct. I will correct it as your comment.",
+      "parentUuid": "e95854e5_f5f5b421",
       "revId": "02e53a341639531922cf88cc149feb50c6366502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
