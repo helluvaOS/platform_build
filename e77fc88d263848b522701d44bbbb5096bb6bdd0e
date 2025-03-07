@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb47974_3371ff50",
+        "filename": "core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-07T00:54:45Z",
+      "side": 1,
+      "message": "Shoudl this use `all_apkcerts_packages` instead of `PACKAGES`?",
+      "revId": "e77fc88d263848b522701d44bbbb5096bb6bdd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
