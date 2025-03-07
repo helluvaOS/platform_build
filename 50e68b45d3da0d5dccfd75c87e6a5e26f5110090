@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca13575d_e76c02f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882770
+      },
+      "writtenOn": "2025-03-07T12:51:59Z",
+      "side": 1,
+      "message": "1, build/tools/aconfig/aflags is being deprecated, all calls are routed to aflags binary under packages/modules/ConfigInfrastructure, there is another aflags implementation there.\n\n2, why we need this though, don\u0027t we have setprop command for that?",
+      "revId": "50e68b45d3da0d5dccfd75c87e6a5e26f5110090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
