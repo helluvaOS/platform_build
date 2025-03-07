@@ -19,8 +19,9 @@
 use std::env;
 use std::process::{Command as OsCommand, Stdio};
 
-use anyhow::{anyhow, ensure, Result};
+use anyhow::{anyhow, ensure, Context, Result};
 use clap::Parser;
+use rustutils::system_properties;
 
 mod device_config_source;
 use device_config_source::DeviceConfigSource;
@@ -173,6 +174,14 @@ enum Command {
         container: Option<String>,
     },
 
+    /// Copy the aconfig flag value to system property.
+    CopyToSysprop {
+        /// <package>.<flag_name>
+        qualified_name: String,
+        /// The system property name to copy to
+        sysprop_name: String,
+    },
+
     /// Enable an aconfig flag on this device, on the next boot.
     Enable {
         /// <package>.<flag_name>
@@ -249,6 +258,40 @@ fn set_flag(qualified_name: &str, value: &str) -> Result<()> {
     DeviceConfigSource::override_flag(&flag.namespace, qualified_name, value)?;
 
     Ok(())
+}
+
+fn get_flag(source_type: FlagSourceType, qualified_name: &str) -> Result<Option<FlagValue>> {
+    let flags_unfiltered = match source_type {
+        FlagSourceType::DeviceConfig => DeviceConfigSource::list_flags()?,
+        FlagSourceType::AconfigStorage => AconfigStorageSource::list_flags()?,
+    };
+
+    Ok(flags_unfiltered.iter().find(|f| f.qualified_name() == qualified_name).map(|f| f.value))
+}
+
+fn copy_flag_to_sysprop(
+    source_type: FlagSourceType,
+    qualified_name: &str,
+    sysprop_name: &str,
+) -> Result<()> {
+    let flag_value = match get_flag(source_type, qualified_name) {
+        Ok(Some(flag_value)) => flag_value,
+        Ok(None) => {
+            eprintln!("flag '{qualified_name}' not found");
+            FlagValue::Disabled
+        }
+        Err(e) => {
+            eprintln!("failed to get flag '{qualified_name}': {e:?}");
+            FlagValue::Disabled
+        }
+    };
+
+    let sysprop_value = match flag_value {
+        FlagValue::Enabled => "true",
+        FlagValue::Disabled => "false",
+    };
+
+    system_properties::write(sysprop_name, sysprop_value).context("set system property")
 }
 
 fn list(source_type: FlagSourceType, container: Option<String>) -> Result<String> {
@@ -344,6 +387,14 @@ fn main() -> Result<()> {
             } else {
                 list(FlagSourceType::DeviceConfig, container).map(Some)
             }
+        }
+        Command::CopyToSysprop { qualified_name, sysprop_name } => {
+            let source_type = if aconfig_flags::auto_generated::enable_only_new_storage() {
+                FlagSourceType::AconfigStorage
+            } else {
+                FlagSourceType::DeviceConfig
+            };
+            copy_flag_to_sysprop(source_type, &qualified_name, &sysprop_name).map(|_| None)
         }
         Command::Enable { qualified_name } => set_flag(&qualified_name, "true").map(|_| None),
         Command::Disable { qualified_name } => set_flag(&qualified_name, "false").map(|_| None),
