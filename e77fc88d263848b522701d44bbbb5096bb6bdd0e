@@ -16,6 +16,24 @@
       "message": "Shoudl this use `all_apkcerts_packages` instead of `PACKAGES`?",
       "revId": "e77fc88d263848b522701d44bbbb5096bb6bdd0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db2cdea_c64c02c1",
+        "filename": "core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-07T01:12:51Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "8bb47974_3371ff50",
+      "revId": "e77fc88d263848b522701d44bbbb5096bb6bdd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
