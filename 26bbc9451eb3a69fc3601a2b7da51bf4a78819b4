@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c1970b_a39386f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064724
+      },
+      "writtenOn": "2025-03-07T12:56:31Z",
+      "side": 1,
+      "message": "@ccross@android.com friendly ping",
+      "revId": "26bbc9451eb3a69fc3601a2b7da51bf4a78819b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
