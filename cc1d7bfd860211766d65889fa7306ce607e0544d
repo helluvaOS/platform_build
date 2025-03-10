@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa7cb2a_15b05be4",
+        "filename": "core/main.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2025-03-10T22:14:56Z",
+      "side": 1,
+      "message": "Are you sure we want emulator-isms in build?",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 48
+      },
+      "revId": "cc1d7bfd860211766d65889fa7306ce607e0544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
