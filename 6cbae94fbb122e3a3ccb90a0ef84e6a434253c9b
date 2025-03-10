@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a8c5e9_1c67f6a4",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6282,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-10T20:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6391f101_69898521",
+      "range": {
+        "startLine": 6282,
+        "startChar": 40,
+        "endLine": 6282,
+        "endChar": 47
+      },
+      "revId": "6cbae94fbb122e3a3ccb90a0ef84e6a434253c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042ae77b_b254e203",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-10T17:24:53Z",
       "side": 1,
       "message": "Do you want to sort this one too?",
+      "revId": "6cbae94fbb122e3a3ccb90a0ef84e6a434253c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d788d67_86dc5789",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6288,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-10T20:51:16Z",
+      "side": 1,
+      "message": "These values originate from handwritten board config vars ([e.g. cuttlefish](https://cs.android.com/android/_/android/device/google/cuttlefish/+/a1176f409b05bcc88479abd419fff946b5f7c93f:shared/BoardConfig.mk;l\u003d346-350;drc\u003dead2942f9d33cb16e87df0b4e9a3c28011bd5e26;bpv\u003d1;bpt\u003d0)). I am not sure if order is meaningful here, but since these lines are identical between make and soong without the sort, I think we should keep the existing behavior.",
+      "parentUuid": "042ae77b_b254e203",
       "revId": "6cbae94fbb122e3a3ccb90a0ef84e6a434253c9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
