@@ -1,0 +1,212 @@
+soong_config_module_type {
+    name: "otatools_dep_bins_genrule_defaults",
+    module_type: "genrule_defaults",
+    config_namespace: "otatools",
+    bool_variables: [
+        "use_vendor_google_tools",
+        "use_bootable_deprecated_ota_applypatch",
+    ],
+    properties: [
+        "tools",
+    ],
+}
+
+otatools_dep_bins_genrule_defaults {
+    name: "otatools_dep_bins_tools_defaults",
+    soong_config_variables: {
+        use_vendor_google_tools: {
+            tools: ["build_mixed_kernels_ramdisk_host"],
+        },
+        use_bootable_deprecated_ota_applypatch: {
+            tools: [
+                "imgdiff",
+                "update_host_simulator",
+            ],
+        },
+    },
+}
+
+genrule {
+    name: "otatools_packages_dep_bins",
+    defaults: ["otatools_dep_bins_tools_defaults"],
+    tools: [
+        // Binary from INTERNAL_OTATOOLS_MODULES_WITH_DEPS
+        "aapt2",
+        "add_img_to_target_files",
+        "apex_compression_tool",
+        "apexd_host",
+        "apexer",
+        "append2simg",
+        "blk_alloc_to_base_fs",
+        "brillo_update_payload",
+        "brotli",
+        "bsdiff",
+        "build_image",
+        "build_super_image",
+        "build_verity_metadata",
+        "build_verity_tree",
+        "care_map_generator",
+        "check_ota_package_signature",
+        "check_target_files_signatures",
+        "check_target_files_vintf",
+        "checkvintf",
+        "create_brick_ota",
+        "deapexer",
+        "debugfs_static",
+        "delta_generator",
+        "e2fsck",
+        "e2fsdroid",
+        "fc_sort",
+        "fec",
+        "fs_config",
+        "fsck.erofs",
+        "fsck.f2fs",
+        "generate_verity_key",
+        "host_init_verifier",
+        "img2simg",
+        "img_from_target_files",
+        "initrd_bootconfig",
+        "lpmake",
+        "lpunpack",
+        "lz4",
+        "make_f2fs",
+        "make_f2fs_casefold",
+        "merge_ota",
+        "merge_target_files",
+        "merge_zips",
+        "//device/generic/goldfish:mk_combined_img",
+        "mkbootfs",
+        "mkbootimg",
+        "mke2fs",
+        "mkf2fsuserimg",
+        "mkfs.erofs",
+        "mksquashfs",
+        "mksquashfsimage",
+        "mkuserimg_mke2fs",
+        "ota_extractor",
+        "ota_from_target_files",
+        "repack_bootimg",
+        "resize2fs",
+        "secilc",
+        "sefcontext_compile",
+        "sgdisk",
+        "shflags",
+        "sign_apex",
+        "sign_target_files_apks",
+        "sign_virt_apex",
+        "simg2img",
+        "sload_f2fs",
+        "soong_zip",
+        "toybox",
+        "tune2fs",
+        "unpack_bootimg",
+        "update_device",
+        "validate_target_files",
+        "verity_verifier",
+        "zip2zip",
+        "zipalign",
+        "zucchini",
+    ],
+    cmd: "mkdir -p $(genDir)/bin && " +
+        "cp $(location aapt2) $(genDir)/bin && " +
+        "cp $(location add_img_to_target_files) $(genDir)/bin && " +
+        "cp $(location apex_compression_tool) $(genDir)/bin && " +
+        "cp $(location apexd_host) $(genDir)/bin && " +
+        "cp $(location apexer) $(genDir)/bin && " +
+        "cp $(location append2simg) $(genDir)/bin && " +
+        "cp $(location blk_alloc_to_base_fs) $(genDir)/bin && " +
+        "cp $(location brillo_update_payload) $(genDir)/bin && " +
+        "cp $(location brotli) $(genDir)/bin && " +
+        "cp $(location bsdiff) $(genDir)/bin && " +
+        "cp $(location build_image) $(genDir)/bin && " +
+        "cp $(location build_super_image) $(genDir)/bin && " +
+        "cp $(location build_verity_metadata) $(genDir)/bin && " +
+        "cp $(location build_verity_tree) $(genDir)/bin && " +
+        "cp $(location care_map_generator) $(genDir)/bin && " +
+        "cp $(location check_ota_package_signature) $(genDir)/bin && " +
+        "cp $(location check_target_files_signatures) $(genDir)/bin && " +
+        "cp $(location check_target_files_vintf) $(genDir)/bin && " +
+        "cp $(location checkvintf) $(genDir)/bin && " +
+        "cp $(location create_brick_ota) $(genDir)/bin && " +
+        "cp $(location deapexer) $(genDir)/bin && " +
+        "cp $(location debugfs_static) $(genDir)/bin && " +
+        "cp $(location delta_generator) $(genDir)/bin && " +
+        "cp $(location e2fsck) $(genDir)/bin && " +
+        "cp $(location e2fsdroid) $(genDir)/bin && " +
+        "cp $(location fc_sort) $(genDir)/bin && " +
+        "cp $(location fec) $(genDir)/bin && " +
+        "cp $(location fs_config) $(genDir)/bin && " +
+        "cp $(location fsck.erofs) $(genDir)/bin && " +
+        "cp $(location fsck.f2fs) $(genDir)/bin && " +
+        "cp $(location generate_verity_key) $(genDir)/bin && " +
+        "cp $(location host_init_verifier) $(genDir)/bin && " +
+        "cp $(location img2simg) $(genDir)/bin && " +
+        "cp $(location img_from_target_files) $(genDir)/bin && " +
+        "cp $(location initrd_bootconfig) $(genDir)/bin && " +
+        "cp $(location lpmake) $(genDir)/bin && " +
+        "cp $(location lpunpack) $(genDir)/bin && " +
+        "cp $(location lz4) $(genDir)/bin && " +
+        "cp $(location make_f2fs) $(genDir)/bin && " +
+        "cp $(location make_f2fs_casefold) $(genDir)/bin && " +
+        "cp $(location merge_ota) $(genDir)/bin && " +
+        "cp $(location merge_target_files) $(genDir)/bin && " +
+        "cp $(location merge_zips) $(genDir)/bin && " +
+        "cp $(location //device/generic/goldfish:mk_combined_img) $(genDir)/bin && " +
+        "cp $(location mkbootfs) $(genDir)/bin && " +
+        "cp $(location mkbootimg) $(genDir)/bin && " +
+        "cp $(location mke2fs) $(genDir)/bin && " +
+        "cp $(location mkf2fsuserimg) $(genDir)/bin && " +
+        "cp $(location mkfs.erofs) $(genDir)/bin && " +
+        "cp $(location mksquashfs) $(genDir)/bin && " +
+        "cp $(location mksquashfsimage) $(genDir)/bin && " +
+        "cp $(location mkuserimg_mke2fs) $(genDir)/bin && " +
+        "cp $(location ota_extractor) $(genDir)/bin && " +
+        "cp $(location ota_from_target_files) $(genDir)/bin && " +
+        "cp $(location repack_bootimg) $(genDir)/bin && " +
+        "cp $(location resize2fs) $(genDir)/bin && " +
+        "cp $(location secilc) $(genDir)/bin && " +
+        "cp $(location sefcontext_compile) $(genDir)/bin && " +
+        "cp $(location sgdisk) $(genDir)/bin && " +
+        "cp $(location shflags) $(genDir)/bin && " +
+        "cp $(location sign_apex) $(genDir)/bin && " +
+        "cp $(location sign_target_files_apks) $(genDir)/bin && " +
+        "cp $(location sign_virt_apex) $(genDir)/bin && " +
+        "cp $(location simg2img) $(genDir)/bin && " +
+        "cp $(location sload_f2fs) $(genDir)/bin && " +
+        "cp $(location soong_zip) $(genDir)/bin && " +
+        "cp $(location toybox) $(genDir)/bin && " +
+        "cp $(location tune2fs) $(genDir)/bin && " +
+        "cp $(location unpack_bootimg) $(genDir)/bin && " +
+        "cp $(location update_device) $(genDir)/bin && " +
+        "cp $(location validate_target_files) $(genDir)/bin && " +
+        "cp $(location verity_verifier) $(genDir)/bin && " +
+        "cp $(location zip2zip) $(genDir)/bin && " +
+        "cp $(location zipalign) $(genDir)/bin && " +
+        "cp $(location zucchini) $(genDir)/bin && " +
+        select(soong_config_variable("otatools", "use_vendor_google_tools"), {
+            true: "cp $(location build_mixed_kernels_ramdisk_host) $(genDir)/bin && ",
+            default: "",
+	}) + select(soong_config_variable("otatools", "use_bootable_deprecated_ota_applypatch"), {
+            true: "cp $(location imgdiff) $(location update_host_simulator) $(genDir)/bin && ",
+            default: "",
+        }) +
+        "$(location soong_zip) -o $(out) -C $(genDir) -D $(genDir)/bin",
+    out: ["otatools_packages_dep_bins.zip"],
+}
+
+java_genrule_host {
+    name: "otatools_package",
+    tools: ["merge_zips"],
+    compile_multilib: "first",
+    cmd: "$(location merge_zips) $(out) $(in)",
+    srcs: [
+        ":otatools_packages_dep_bins",
+    ],
+    // TODO: Rename as "otatools.zip" when the rest files are ready.
+    out: ["otatools_temp.zip"],
+    dist: {
+        targets: [
+            "otatools-package-temp",
+        ],
+    },
+}
