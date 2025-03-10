@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d151a7e_34cacc79",
+        "filename": "shell_utils.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-10T17:39:38Z",
+      "side": 1,
+      "message": "nit: Since we are using `mkdir -p`, I think this conditional should not be necessary?",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "1f18351c27e8eba8b435619e0354a441e712581c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
