@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c762c162_680e4556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-03-10T07:07:49Z",
+      "side": 1,
+      "message": "The presubmit fail issue is waiting b/401993599.",
+      "revId": "2363b38bf4148b89208feee45e5bbffaadb40125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
