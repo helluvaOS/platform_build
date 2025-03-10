@@ -22,6 +22,30 @@
       },
       "revId": "cc1d7bfd860211766d65889fa7306ce607e0544d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e5ed59_2ba34870",
+        "filename": "core/main.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2025-03-10T22:24:37Z",
+      "side": 1,
+      "message": "Finally we will also take a look at emu_img_zip.mk and convert it to Android.bp, it looks like some packaging logic the team is working on or has converted to Soong. For now we just make sure all Android.mk are cleaned for later changes.",
+      "parentUuid": "9fa7cb2a_15b05be4",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 48
+      },
+      "revId": "cc1d7bfd860211766d65889fa7306ce607e0544d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
