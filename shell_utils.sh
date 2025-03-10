@@ -99,6 +99,11 @@ function setup_cog_symlink() {
 
   # return early if out dir is already a symlink
   if [[ -L "$out_dir" ]]; then
+    destination=$(readlink "$out_dir")
+    if [[ ! -e "$destination" ]]; then
+      # out is a symlink but the destination does not exist. Create it.
+      mkdir -p "$destination"
+    fi
     return 0
   fi
 
