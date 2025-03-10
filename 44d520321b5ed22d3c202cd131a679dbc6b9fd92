@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6090c077_14115007",
+        "filename": "core/soong_config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-10T23:50:53Z",
+      "side": 1,
+      "message": "Name this consistently with the make variable, `BuildingSuperEmptyImage`. There\u0027s both `PRODUCT_BUILD_SUPER_EMPTY_IMAGE` and `BUILDING_SUPER_EMPTY_IMAGE`, if we start mixing up the names it will get confusing.",
+      "range": {
+        "startLine": 470,
+        "startChar": 24,
+        "endLine": 470,
+        "endChar": 55
+      },
+      "revId": "44d520321b5ed22d3c202cd131a679dbc6b9fd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
