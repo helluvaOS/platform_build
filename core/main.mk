@@ -275,7 +275,8 @@ FULL_BUILD := true
 subdir_makefiles := \
     $(SOONG_OUT_DIR)/installs-$(TARGET_PRODUCT)$(COVERAGE_SUFFIX).mk \
     $(SOONG_ANDROID_MK) \
-    build/make/target/board/android-info.mk
+    build/make/target/board/android-info.mk \
+    device/generic/goldfish/tasks/emu_img_zip.mk
 
 # Android.mk files are only used on Linux builds, Mac only supports Android.bp
 ifeq ($(HOST_OS),linux)
