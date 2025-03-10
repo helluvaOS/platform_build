@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6391f101_69898521",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6282,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-10T17:24:53Z",
+      "side": 1,
+      "message": "`$(sort)` also inherently does stripping, you can remove this `$(strip)`.",
+      "range": {
+        "startLine": 6282,
+        "startChar": 40,
+        "endLine": 6282,
+        "endChar": 47
+      },
+      "revId": "6cbae94fbb122e3a3ccb90a0ef84e6a434253c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042ae77b_b254e203",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6288,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-10T17:24:53Z",
+      "side": 1,
+      "message": "Do you want to sort this one too?",
+      "revId": "6cbae94fbb122e3a3ccb90a0ef84e6a434253c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
