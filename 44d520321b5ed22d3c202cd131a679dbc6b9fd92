@@ -22,6 +22,30 @@
       },
       "revId": "44d520321b5ed22d3c202cd131a679dbc6b9fd92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d83f8b_463d4666",
+        "filename": "core/soong_config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-11T17:41:18Z",
+      "side": 1,
+      "message": "Agreed, I have renamed it to `BuildingSuperEmptyImage`",
+      "parentUuid": "6090c077_14115007",
+      "range": {
+        "startLine": 470,
+        "startChar": 24,
+        "endLine": 470,
+        "endChar": 55
+      },
+      "revId": "44d520321b5ed22d3c202cd131a679dbc6b9fd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
