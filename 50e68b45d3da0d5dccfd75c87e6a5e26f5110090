@@ -16,6 +16,24 @@
       "message": "1, build/tools/aconfig/aflags is being deprecated, all calls are routed to aflags binary under packages/modules/ConfigInfrastructure, there is another aflags implementation there.\n\n2, why we need this though, don\u0027t we have setprop command for that?",
       "revId": "50e68b45d3da0d5dccfd75c87e6a5e26f5110090",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e317524b_4b2c53d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965132
+      },
+      "writtenOn": "2025-03-11T01:24:25Z",
+      "side": 1,
+      "message": "\u003e build/tools/aconfig/aflags is being deprecated\n\nThanks for the info!\n\n\u003e why we need this though, don\u0027t we have setprop command for that?\n\n`mmd --set-property` is mmd specific. But it had a problem when mmd is not included in the image. This was the original motivation for adding a generic command which copied a AConfig flag to a system property, but now I submitted a workaround aosp/3529956. So I don\u0027t need `aflags copy-to-sysprop` anymore.\n\nAlso, I realize that `aflag` command won\u0027t be a good place to have the function.\nI think we should have a dedicated single command executable for copying a AConfig flag to a system property as I explained at https://android-review.git.corp.google.com/c/platform/packages/modules/ConfigInfrastructure/+/3528435/comments/ad913dd8_cbb940c2",
+      "parentUuid": "ca13575d_e76c02f3",
+      "revId": "50e68b45d3da0d5dccfd75c87e6a5e26f5110090",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
