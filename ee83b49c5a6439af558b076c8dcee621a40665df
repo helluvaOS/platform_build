@@ -88,6 +88,24 @@
       "parentUuid": "b87c48ba_bfc0cc52",
       "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4eaf669_8b3a075d",
+        "filename": "tools/releasetools/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-03-12T06:20:33Z",
+      "side": 1,
+      "message": "If using filegroup to get all the files, we still need one genrule to zip all of them. I don\u0027t see the big benefit of it.",
+      "parentUuid": "9afc7d1f_49e4857c",
+      "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
