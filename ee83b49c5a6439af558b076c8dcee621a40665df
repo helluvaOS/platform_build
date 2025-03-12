@@ -70,6 +70,24 @@
       "parentUuid": "b87c48ba_bfc0cc52",
       "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afc7d1f_49e4857c",
+        "filename": "tools/releasetools/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2025-03-12T06:10:09Z",
+      "side": 1,
+      "message": "My bad, somehow I ignored -prune and thought .pyc will be included. Actually the first thought when I saw this module is why not use filegroup to get all the files in releasetools/, it looks quite feasible.",
+      "parentUuid": "b87c48ba_bfc0cc52",
+      "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
