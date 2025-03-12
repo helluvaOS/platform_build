@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae77f06_0dcc363c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2025-03-12T16:46:38Z",
+      "side": 1,
+      "message": "The change should be safe (reasoning in http://b/402596487#comment7 ).",
+      "revId": "cee029d70aefe56adf9a57f785951ad2ffeefce0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
