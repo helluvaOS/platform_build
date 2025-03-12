@@ -51,6 +51,24 @@
       "parentUuid": "f4a40cc4_d4d9ce14",
       "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f1ef96_7c047cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2025-03-12T17:54:31Z",
+      "side": 1,
+      "message": "Yes, but core/main.mk won\u0027t like that, see [here](https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/main.mk;l\u003d1093?q\u003dmaybe-print-list-and-error\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain)\n\nOn our side we see\nbuild/make/core/main.mk:1116: warning:  device/osom/ingot/lineage_ingot.mk includes non-existent modules in PRODUCT_PACKAGES\nOffending entries:\nvendor_manifest.xml\n\nIt will abort the build unless we turn ALLOW_MISSING_DEPENDENCIES on, and we don\u0027t want that as it\u0027ll actually hide real breakages.",
+      "parentUuid": "d9c157f5_2aa42c85",
+      "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
