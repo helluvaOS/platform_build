@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a96e5b_2c3dde02",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7988,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2025-03-12T17:11:37Z",
+      "side": 1,
+      "message": "This feels like something that could be done in (or close to) the package definition.\n\nIf not, can we use something a bit less generic? Maybe something like `desktop-kernel-installer`?",
+      "range": {
+        "startLine": 7988,
+        "startChar": 21,
+        "endLine": 7988,
+        "endChar": 30
+      },
+      "revId": "1048e134eab635ff7779a0d0430b9909d22fac58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
