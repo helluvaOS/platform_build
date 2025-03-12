@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfdbba9_a1a8834b",
+        "filename": "tools/releasetools/merge/merge_compatibility_checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2025-03-12T17:03:06Z",
+      "side": 1,
+      "message": "filter is a python keyword. rename to something else",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99934486_1ec6c792",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/releasetools/merge/merge_compatibility_checks.py",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    partitions_to_check \u003d set()\n"
+            },
+            {
+              "path": "tools/releasetools/merge/merge_compatibility_checks.py",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "      partitions_to_check \u003d {\"vendor\", \"odm\"}\n"
+            },
+            {
+              "path": "tools/releasetools/merge/merge_compatibility_checks.py",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "          partition_map\u003d{p: partition_map[p] for p in partitions_to_check})\n"
+            },
+            {
+              "path": "tools/releasetools/merge/merge_compatibility_checks.py",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "        partition_map\u003d{p: partition_map[p] for p in partition_map.keys() - partitions_to_check})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1df67cea11bffd7bfaa63075d68e426bfd4d1aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
