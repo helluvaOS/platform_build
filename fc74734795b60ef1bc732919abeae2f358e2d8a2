@@ -33,6 +33,24 @@
       "message": "I\u0027m unsure what the issue is here. In non-soong-only build, `vendor_manifest.xml` will [not generate any Androidmk entries](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/vintf_data.go;l\u003d164;drc\u003d89fe1f8397808cd4a5d73d2b569c4f7d36d2eb8e) when `DEVICE_MANIFEST_FILE` is [not set](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/vintf_data.go;l\u003d122;drc\u003d89fe1f8397808cd4a5d73d2b569c4f7d36d2eb8e). Would you be able to elaborate the issue?",
       "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c157f5_2aa42c85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-03-12T17:49:08Z",
+      "side": 1,
+      "message": "Marking unresolved.",
+      "parentUuid": "f4a40cc4_d4d9ce14",
+      "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
