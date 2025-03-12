@@ -34,6 +34,24 @@
       "parentUuid": "f2235513_ecbcfe62",
       "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87c48ba_bfc0cc52",
+        "filename": "tools/releasetools/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-03-12T05:46:16Z",
+      "side": 1,
+      "message": "It\u0027s from https://cs.android.com/android/platform/superproject/main/+/main:build/make/core/Makefile;l\u003d5811;\n\nWe can remove the search for \"*.pyc\". But it has the releasetools folder in otstools.zip with other files. This module is still needed.\n\nThe command can be `find build/make/tools/releasetools \\( -type f -o -type l \\) -print`",
+      "parentUuid": "f2235513_ecbcfe62",
+      "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
