@@ -52,6 +52,24 @@
       "parentUuid": "f2235513_ecbcfe62",
       "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da684381_37c514cd",
+        "filename": "tools/releasetools/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-03-12T06:02:04Z",
+      "side": 1,
+      "message": "The command \"find build/make/tools/releasetools -name \u0027*.pyc\u0027 -prune\" is not to zip the pyc files. Keep it is more safe.",
+      "parentUuid": "b87c48ba_bfc0cc52",
+      "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
