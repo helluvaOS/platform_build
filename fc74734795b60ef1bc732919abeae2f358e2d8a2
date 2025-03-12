@@ -69,6 +69,24 @@
       "parentUuid": "d9c157f5_2aa42c85",
       "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275200b8_dcd9e682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-03-12T18:00:49Z",
+      "side": 1,
+      "message": "Ah I see, thanks for the clarification. In that case would https://r.android.com/3540279 resolve the issue?",
+      "parentUuid": "f6f1ef96_7c047cc7",
+      "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
