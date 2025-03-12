@@ -106,6 +106,24 @@
       "parentUuid": "9afc7d1f_49e4857c",
       "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c30999_3de61f61",
+        "filename": "tools/releasetools/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2025-03-12T06:33:39Z",
+      "side": 1,
+      "message": "I just remembered what have been done in conversion in pts or other test suites which is more readable and explicit without unused files in srcs. Anyway both are ok to me as long as it works as expected.",
+      "parentUuid": "b4eaf669_8b3a075d",
+      "revId": "ee83b49c5a6439af558b076c8dcee621a40665df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
