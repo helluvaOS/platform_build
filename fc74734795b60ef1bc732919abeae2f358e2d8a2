@@ -105,6 +105,24 @@
       "parentUuid": "275200b8_dcd9e682",
       "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126a317f_20bed094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-03-12T18:41:10Z",
+      "side": 1,
+      "message": "Understood. In that case this revert LGTM.",
+      "parentUuid": "506b7569_1cd1f2ee",
+      "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
