@@ -31,6 +31,7 @@ pub fn generate_rust_code<I>(
     flag_ids: HashMap<String, u16>,
     parsed_flags_iter: I,
     codegen_mode: CodegenMode,
+    package_fingerprint: Option<u64>,
 ) -> Result<OutputFile>
 where
     I: Iterator<Item = ProtoParsedFlag>,
@@ -40,12 +41,15 @@ where
         .collect();
     let has_readwrite = template_flags.iter().any(|item| item.readwrite);
     let container = (template_flags.first().expect("zero template flags").container).to_string();
+    let use_package_fingerprint = package_fingerprint.is_some();
     let context = TemplateContext {
         package: package.to_string(),
         template_flags,
         modules: package.split('.').map(|s| s.to_string()).collect::<Vec<_>>(),
         has_readwrite,
         container,
+        use_package_fingerprint,
+        package_fingerprint: package_fingerprint.unwrap_or_default(),
     };
     let mut template = TinyTemplate::new();
     template.add_template(
@@ -69,6 +73,8 @@ struct TemplateContext {
     pub modules: Vec<String>,
     pub has_readwrite: bool,
     pub container: String,
+    pub use_package_fingerprint: bool,
+    pub package_fingerprint: u64,
 }
 
 #[derive(Serialize)]
@@ -131,10 +137,9 @@ use log::{log, LevelFilter, Level};
 /// flag provider
 pub struct FlagProvider;
 
-static PACKAGE_OFFSET: LazyLock<Result<Option<u32>, AconfigStorageError>> = LazyLock::new(|| unsafe {
+static PACKAGE_CONTEXT: LazyLock<Result<Option<PackageReadContext>, AconfigStorageError>> = LazyLock::new(|| unsafe {
     get_mapped_storage_file("system", StorageFileType::PackageMap)
-    .and_then(|package_map| get_package_read_context(&package_map, "com.android.aconfig.test"))
-    .map(|context| context.map(|c| c.boolean_start_index))
+    .and_then(|package_map| get_package_read_context(&package_map, "com.android.aconfig.test"));
 });
 
 static FLAG_VAL_MAP: LazyLock<Result<Mmap, AconfigStorageError>> = LazyLock::new(|| unsafe {
@@ -153,8 +158,9 @@ static CACHED_disabled_rw: LazyLock<bool> = LazyLock::new(|| {
         .as_ref()
         .map_err(|err| format!("failed to get flag val map: {err}"))
         .and_then(|flag_val_map| {
-            PACKAGE_OFFSET
+             PACKAGE_CONTEXT
                .as_ref()
+               .map(|c| c.boolean_start_index)
                .map_err(|err| format!("failed to get package read offset: {err}"))
                .and_then(|package_offset| {
                    match package_offset {
@@ -193,8 +199,9 @@ static CACHED_disabled_rw_exported: LazyLock<bool> = LazyLock::new(|| {
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -233,8 +240,9 @@ static CACHED_disabled_rw_in_other_namespace: LazyLock<bool> = LazyLock::new(|| 
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -274,8 +282,9 @@ static CACHED_enabled_rw: LazyLock<bool> = LazyLock::new(|| {
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -426,10 +435,9 @@ pub struct FlagProvider {
     overrides: BTreeMap<&'static str, bool>,
 }
 
-static PACKAGE_OFFSET: LazyLock<Result<Option<u32>, AconfigStorageError>> = LazyLock::new(|| unsafe {
+static PACKAGE_CONTEXT: LazyLock<Result<Option<PackageReadContext>, AconfigStorageError>> = LazyLock::new(|| unsafe {
     get_mapped_storage_file("system", StorageFileType::PackageMap)
-    .and_then(|package_map| get_package_read_context(&package_map, "com.android.aconfig.test"))
-    .map(|context| context.map(|c| c.boolean_start_index))
+    .and_then(|package_map| get_package_read_context(&package_map, "com.android.aconfig.test"));
 });
 
 static FLAG_VAL_MAP: LazyLock<Result<Mmap, AconfigStorageError>> = LazyLock::new(|| unsafe {
@@ -448,8 +456,9 @@ static CACHED_disabled_rw: LazyLock<bool> = LazyLock::new(|| {
         .as_ref()
         .map_err(|err| format!("failed to get flag val map: {err}"))
         .and_then(|flag_val_map| {
-            PACKAGE_OFFSET
+            PACKAGE_CONTEXT
                .as_ref()
+               .map(|c| c.boolean_start_index)
                .map_err(|err| format!("failed to get package read offset: {err}"))
                .and_then(|package_offset| {
                    match package_offset {
@@ -488,8 +497,9 @@ static CACHED_disabled_rw_exported: LazyLock<bool> = LazyLock::new(|| {
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -528,8 +538,9 @@ static CACHED_disabled_rw_in_other_namespace: LazyLock<bool> = LazyLock::new(|| 
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -569,8 +580,9 @@ static CACHED_enabled_rw: LazyLock<bool> = LazyLock::new(|| {
             .as_ref()
             .map_err(|err| format!("failed to get flag val map: {err}"))
             .and_then(|flag_val_map| {
-                PACKAGE_OFFSET
+                PACKAGE_CONTEXT
                     .as_ref()
+                    .map(|c| c.boolean_start_index)
                     .map_err(|err| format!("failed to get package read offset: {err}"))
                     .and_then(|package_offset| {
                         match package_offset {
@@ -926,6 +938,7 @@ pub fn enabled_rw() -> bool {
             flag_ids,
             modified_parsed_flags.into_iter(),
             mode,
+            None,
         )
         .unwrap();
         assert_eq!("src/lib.rs", format!("{}", generated.path.display()));
