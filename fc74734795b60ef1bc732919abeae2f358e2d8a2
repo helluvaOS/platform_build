@@ -87,6 +87,24 @@
       "parentUuid": "f6f1ef96_7c047cc7",
       "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506b7569_1cd1f2ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2025-03-12T18:17:51Z",
+      "side": 1,
+      "message": "It can\u0027t work.\nThe module won\u0027t propagate to make/kati if [disabled](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/androidmk.go;l\u003d673;drc\u003dfeeaabff2282c7650c2adc5f2fc4abbc20bdd98a;bpv\u003d0;bpt\u003d1) and the outputfile is invalid",
+      "parentUuid": "275200b8_dcd9e682",
+      "revId": "fc74734795b60ef1bc732919abeae2f358e2d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
