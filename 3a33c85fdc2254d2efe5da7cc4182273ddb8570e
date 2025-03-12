@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde18fb3_ac4cd69c",
+        "filename": "tools/releasetools/common.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2025-03-12T14:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbfd2299_e912a1ce",
+      "revId": "3a33c85fdc2254d2efe5da7cc4182273ddb8570e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d7e83f3_b2a09ed8",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a72291d_ff23cef3",
+        "filename": "tools/releasetools/common.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2025-03-12T14:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7e83f3_b2a09ed8",
+      "revId": "3a33c85fdc2254d2efe5da7cc4182273ddb8570e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfaf8ddc_60345437",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-03-12T13:43:03Z",
       "side": 1,
       "message": "Should we use `zipfile.is_zipfile` here?",
+      "range": {
+        "startLine": 669,
+        "startChar": 33,
+        "endLine": 669,
+        "endChar": 47
+      },
+      "revId": "3a33c85fdc2254d2efe5da7cc4182273ddb8570e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b71f53_0625b508",
+        "filename": "tools/releasetools/merge/merge_target_files.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2025-03-12T14:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfaf8ddc_60345437",
       "range": {
         "startLine": 669,
         "startChar": 33,
