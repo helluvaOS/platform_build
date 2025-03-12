@@ -22,6 +22,30 @@
       },
       "revId": "1048e134eab635ff7779a0d0430b9909d22fac58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8044dd_c1ea1662",
+        "filename": "core/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7988,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-03-12T21:37:50Z",
+      "side": 1,
+      "message": "Filed b/402855411, I definitely agree that could be beneficial to have done near the package definition/modules themselves\n\nI will consult with other desktop owners about renaming the bits for installer as well\n\nI have added a TODO to remove/adjust this when feature b/402855411 is supported\n\nThank you, Done",
+      "parentUuid": "c3a96e5b_2c3dde02",
+      "range": {
+        "startLine": 7988,
+        "startChar": 21,
+        "endLine": 7988,
+        "endChar": 30
+      },
+      "revId": "1048e134eab635ff7779a0d0430b9909d22fac58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
