@@ -252,6 +252,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2918f820_e640dbac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2025-03-13T22:35:59Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve created aosp/3535344 to create the per test suite `symbols.zip` (and `symbols-mapping.textproto`) files. This will allow the symbols.zip file to be hermetic, not containing the symbols files of the uninstalled modules or those of the test suite dependencies.",
+      "parentUuid": "b0f7af97_0c5b93a0",
+      "revId": "ebe158cf96c2322b29ac8c6912fd387620e1e184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1d3cf56_7b09eb43",
