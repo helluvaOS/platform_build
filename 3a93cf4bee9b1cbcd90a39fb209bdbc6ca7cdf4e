@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "899a27b6_00dc07b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2025-03-13T14:44:41Z",
+      "side": 1,
+      "message": "IIUC, the global switch to enable ART simulator is `ART_USE_SIMULATOR`, not this CL, right? Instead of say \"Enable ART simulator\", could you please find a better title for this CL?",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "3a93cf4bee9b1cbcd90a39fb209bdbc6ca7cdf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a424846_ea010901",
         "filename": "core/envsetup.mk",
         "patchSetId": 4
