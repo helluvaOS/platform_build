@@ -70,6 +70,30 @@
       ],
       "revId": "1df67cea11bffd7bfaa63075d68e426bfd4d1aa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387dcc92_4d69bac7",
+        "filename": "tools/releasetools/merge/merge_compatibility_checks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2025-03-13T07:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bfdbba9_a1a8834b",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "1df67cea11bffd7bfaa63075d68e426bfd4d1aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
