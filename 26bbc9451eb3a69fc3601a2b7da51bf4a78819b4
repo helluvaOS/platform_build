@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc391484_629d0761",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2025-03-13T00:18:58Z",
+      "side": 1,
+      "message": "device/google/*/* isn\u0027t \"each supported device\", it\u0027s a subset of some google-related devices.\n\nIn general, unless you\u0027re building against a specific device config, you shouldn\u0027t be reaching into that device\u0027s directory.",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "26bbc9451eb3a69fc3601a2b7da51bf4a78819b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3c1970b_a39386f2",
