@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932a26e9_0d378483",
+        "filename": "tools/aconfig/aconfig/src/codegen/rust.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1882770
+      },
+      "writtenOn": "2025-03-14T18:54:44Z",
+      "side": 1,
+      "message": "nit: alignment seems to be off by 1 space.",
+      "revId": "1c038d031334370a3f2d5bc5e5bb6eb20bdbf309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e24d609_a5961aec",
+        "filename": "tools/aconfig/aconfig/templates/rust.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1882770
+      },
+      "writtenOn": "2025-03-14T18:54:44Z",
+      "side": 1,
+      "message": "Why default value instead of actually trying to get the flag offset and read from there?",
+      "revId": "1c038d031334370a3f2d5bc5e5bb6eb20bdbf309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
