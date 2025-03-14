@@ -65,11 +65,7 @@ public class PlatformAconfigPackage {
     /** @hide */
     @UnsupportedAppUsage
     public static final Set<String> PLATFORM_PACKAGE_MAP_FILES =
-            Set.of(
-                    "system.package.map",
-                    "system_ext.package.map",
-                    "vendor.package.map",
-                    "product.package.map");
+            Set.of("system.package.map", "vendor.package.map", "product.package.map");
 
     static {
         for (String pf : PLATFORM_PACKAGE_MAP_FILES) {
