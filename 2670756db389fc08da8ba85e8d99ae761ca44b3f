@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feca620a_d6794616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2025-03-17T19:56:03Z",
+      "side": 1,
+      "message": "Changes to unsafe blocks are effectively trivial.",
+      "revId": "2670756db389fc08da8ba85e8d99ae761ca44b3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
