@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0227eb70_d4287b21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1064724
+      },
+      "writtenOn": "2025-03-17T14:05:13Z",
+      "side": 1,
+      "message": "What I want is to put overlays resource files for Pixel devices inside layoutlib resources so that I can use them in Android Studio for things like cutout shape, location...\nI was getting those files from the goldfish project, but they have stopped publishing them for newer devices. So I want to get them directly from each device.\nThis is not something that is part of the Android framework, and will only be used for developer tools",
+      "parentUuid": "81a842bc_de086652",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "26bbc9451eb3a69fc3601a2b7da51bf4a78819b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3c1970b_a39386f2",
