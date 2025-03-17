@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a842bc_de086652",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-03-17T13:30:11Z",
+      "side": 1,
+      "message": "Two problems with this:\n\nFirst, this is AOSP, so you shouldn\u0027t do anything that\u0027s only for Pixels here.\n\nSecond, doing a wildcard into all possible devices means that whatever happens to be in someone\u0027s source tree will affect the build. What are you actually trying to do with this change?",
+      "parentUuid": "0f2c1ce6_ba05f882",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "26bbc9451eb3a69fc3601a2b7da51bf4a78819b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a3c1970b_a39386f2",
