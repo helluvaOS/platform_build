@@ -22,6 +22,30 @@
       },
       "revId": "ba2901c2af79fb789c9ad8f9d7e608e64e0c2a73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad639b07_ee6d62bc",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1311067
+      },
+      "writtenOn": "2025-03-17T09:29:42Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a634da79_d3769c96",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 141
+      },
+      "revId": "ba2901c2af79fb789c9ad8f9d7e608e64e0c2a73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
