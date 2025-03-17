@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fd6e01_7b07ce0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-17T23:07:31Z",
+      "side": 1,
+      "message": "Removed +2 due to the issue with analysis time of the glob",
+      "revId": "20959540562803461e04c414b64122177a90aec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48daf975_35d237f2",
