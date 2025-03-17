@@ -704,9 +704,7 @@ system_image_defaults {
         true: [
             "mm_daemon", // base_system (RELEASE_MEMORY_MANAGEMENT_DAEMON)
         ],
-        default: [
-            "init-mmd-prop.rc", // base_system
-        ],
+        default: [],
     }) + select(product_variable("debuggable"), {
         true: [
             "alloctop",
