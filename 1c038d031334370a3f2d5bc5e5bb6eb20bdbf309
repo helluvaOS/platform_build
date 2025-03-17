@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9587c4e0_d29f3390",
+        "filename": "tools/aconfig/aconfig/src/codegen/rust.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-17T18:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932a26e9_0d378483",
+      "revId": "1c038d031334370a3f2d5bc5e5bb6eb20bdbf309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e24d609_a5961aec",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-14T18:54:44Z",
       "side": 1,
       "message": "Why default value instead of actually trying to get the flag offset and read from there?",
+      "revId": "1c038d031334370a3f2d5bc5e5bb6eb20bdbf309",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31e571f_0db8368f",
+        "filename": "tools/aconfig/aconfig/templates/rust.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-17T18:02:48Z",
+      "side": 1,
+      "message": "that\u0027s what we do for java (build/make/tools/aconfig/aconfig/templates/FeatureFlagsImpl.new_storage.java.template), should be consistent. i am trying to remember the reason we did it then. i think it was to be consistent with other failures like package not found",
+      "parentUuid": "6e24d609_a5961aec",
       "revId": "1c038d031334370a3f2d5bc5e5bb6eb20bdbf309",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
