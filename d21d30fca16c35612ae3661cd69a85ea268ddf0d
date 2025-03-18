@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c615cf0c_ff23ccc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "haha, oh no. i thought that was something on your radar - thought we\u0027d discussed that there was a few places this was needed at build time and it was something you\u0027ve been thinking about? lmk if i\u0027ve got this wrong, happy to discuss further",
+      "parentUuid": "bf2b4a2e_d5769e59",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7752f2a_a8c077aa",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-18T07:37:40Z",
       "side": 1,
       "message": "Is the raw int value intended to be embedded in Java generated code like `SDK_INT_FULL \u003e\u003d $(parse_full_version(\"36.0\"))`?\n\nIf it is and we\u0027ll replace this function with the actual Build.VERSION_CODES_FULL.X constants soon, I\u0027m OK with returning an int, otherwise I would probably recommend returning a struct with a conversion method to an int (but that feels overly complicated if this is all going away soon).",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cab845a_d1698dd5",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "yes to raw int value\n\nguess this depends on the above comment about the map :) but yeah, once i have a way to do the check without repoducing the calculation i\u0027ll remove this",
+      "parentUuid": "c7752f2a_a8c077aa",
       "range": {
         "startLine": 82,
         "startChar": 49,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-18T07:37:40Z",
       "side": 1,
       "message": "nit: this is OK, but `const SDK_INT_MULTIPLIER: u32 \u003d 100_000;` better conveys the fact that this is a constant.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abcfd68_ba1e8825",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "no, this definitely should be const, done",
+      "parentUuid": "0ceaf019_aaec3e3b",
       "range": {
         "startLine": 83,
         "startChar": 8,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "724428c8_551af158",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "this is actually a rust frustration i have where i think i don\u0027t know the conventions well enough\n\noften i have an option where i want to do something if \"none\", then if it\u0027s \"some\" i want to unwrap and use the value twice. but if i were to do major \u003d version[..decimal_index.unwrap()].parse (line 94), then i couldn\u0027t use it again in the next line (95) because i\u0027ve moved the value with unwrap\n\ni\u0027ve been handling this by assigning the unwrapped value to a separate variable (let decimal_index \u003d decimal_index_opt.unwrap()), which is why i specify decimal_index_opt is the option - bc i have the separate value below where i have the actual decimal_index\n\nis there a more idiomatic way to handle this?\n\n---\n\nok, it seems with your changes to the below i can use the same name and just overwrite the type (where within the if-let-some decimal_index is usize, not Opion\u003cusize\u003e).\n\ni guess leaning more heavily on if-let blocks is the idiomatic way to handle?",
+      "parentUuid": "82cb97b6_c8c1be20",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad5439ef_52c9f385",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2025-03-18T07:37:40Z",
       "side": 1,
       "message": "u32? we don\u0027t support negative ints; a lot of the error checking in Build.java is caused by Java only supporting signed ints",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfd8578_8b49427c",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "much simpler, thank you!",
+      "parentUuid": "ad5439ef_52c9f385",
       "range": {
         "startLine": 85,
         "startChar": 15,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2920fe_059e4595",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "amazing, thank you!",
+      "parentUuid": "c94f1c9a_926f971c",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0cc18a_47f282e1",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-03-18T07:37:40Z",
       "side": 1,
       "message": "If you want to be really fancy, you can add an additional assert that verfifies the error message -- useful to make sure you\u0027re failing because of the reason you want to test.",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 34
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e7d496_e7bb6aca",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-18T21:06:57Z",
+      "side": 1,
+      "message": "i see how that\u0027s a more specific test... the drawback is if you make a trivial change to the error message you have to update all of the tests, so i tend not to think this is worth it. if you feel strongly i\u0027m happy to add it in",
+      "parentUuid": "2a0cc18a_47f282e1",
       "range": {
         "startLine": 447,
         "startChar": 0,
