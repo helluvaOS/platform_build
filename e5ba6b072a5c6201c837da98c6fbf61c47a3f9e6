@@ -46,6 +46,30 @@
       },
       "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a2dbdf_692a20d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-18T00:10:44Z",
+      "side": 1,
+      "message": "I see that PrebuiltGmsCore is installed to the product partition. Then shouldn\u0027t this be installed to there as well?",
+      "parentUuid": "e5710a52_5ad70879",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
