@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9387219_b9b057d2",
+        "filename": "common/math.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-18T20:15:50Z",
+      "side": 1,
+      "message": "nit: WDYT about renaming to `math_is_int`?",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "469451e5e2f86eb4488d6542ab635ffd6b51aa81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
