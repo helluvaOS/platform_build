@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2b4a2e_d5769e59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "What are our plans to get such a mapping?",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7752f2a_a8c077aa",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "Is the raw int value intended to be embedded in Java generated code like `SDK_INT_FULL \u003e\u003d $(parse_full_version(\"36.0\"))`?\n\nIf it is and we\u0027ll replace this function with the actual Build.VERSION_CODES_FULL.X constants soon, I\u0027m OK with returning an int, otherwise I would probably recommend returning a struct with a conversion method to an int (but that feels overly complicated if this is all going away soon).",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ceaf019_aaec3e3b",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "nit: this is OK, but `const SDK_INT_MULTIPLIER: u32 \u003d 100_000;` better conveys the fact that this is a constant.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cb97b6_c8c1be20",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "nit: I assume _opt stands for _option. I haven\u0027t seen very many instances of encoding the type in the variable name and would prefer if this was just `decimal_index`.",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5439ef_52c9f385",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "u32? we don\u0027t support negative ints; a lot of the error checking in Build.java is caused by Java only supporting signed ints",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94f1c9a_926f971c",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "```\nlet (major, minor) \u003d if let Some(decimal_index) \u003d decimal_index_opt {\n  (version.parse::\u003ci32\u003e()?, 0)\n} else {\n  (version[..decimal_index].parse::\u003ci32\u003e()?, version[decimal_index + 1..].parse::\u003ci32\u003e()?)\n};\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0cc18a_47f282e1",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-18T07:37:40Z",
+      "side": 1,
+      "message": "If you want to be really fancy, you can add an additional assert that verfifies the error message -- useful to make sure you\u0027re failing because of the reason you want to test.",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 34
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
