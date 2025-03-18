@@ -40,6 +40,11 @@ public class Utils {
         return fileBasedPath.replaceAll("\\..*", "").replaceAll("/", ".");
     }
 
+    public static String convertClassToFileBasedPath(String packageBasedClass) {
+        // Remove ".class" from the fileBasedPath, then replace "/" with "."
+        return packageBasedClass.replaceAll("\\.", "/") + ".class";
+    }
+
     public static String buildPackagePrependedClassSource(String qualifiedClassPath,
             String classSource) {
         // Find the location of the start of classname in the qualifiedClassPath
@@ -67,7 +72,7 @@ public class Utils {
     public static void writeContentsToProto(DependencyProto.FileDependencyList usages, Path protoOut) {
         try {
             OutputStream outputStream = Files.newOutputStream(protoOut);
-            usages.writeDelimitedTo(outputStream);
+            usages.writeTo(outputStream);
         } catch (IOException e) {
             System.err.println("Error writing proto output to: " + protoOut);
             throw new RuntimeException(e);

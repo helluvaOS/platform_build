@@ -11,7 +11,7 @@ files by utilizing byte-code and java file analysis.
 
 ## Output
 * proto file, representing the list of dependencies for each java file present in input rsp file,
-represented by [proto/usage.proto]
+represented by [proto/dependency.proto]
 
 ## Usage
 ```

@@ -18,6 +18,8 @@ package com.android.dependencymapper;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -42,10 +44,10 @@ public class JavaSourceAnalyzer {
                 // Split the line by spaces, tabs, multiple java files can be on a single line.
                 String[] files = line.trim().split("\\s+");
                 for (String file : files) {
-                    Path p = Paths.get("", file);
-                    System.out.println(p.toAbsolutePath().toString());
-                    javaSourceDataList
-                            .add(new JavaSourceData(file, constructPackagePrependedFileName(file)));
+                    // some file paths are surrounded by "'", we try to escape them here.
+                    String sanitizedPath = file.replaceAll("'", "");
+                    javaSourceDataList.add(new JavaSourceData(sanitizedPath,
+                            constructPackagePrependedFileName(sanitizedPath)));
                 }
             }
         } catch (IOException e) {
