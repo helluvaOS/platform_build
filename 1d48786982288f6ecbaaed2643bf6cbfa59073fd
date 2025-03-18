@@ -1,0 +1,69 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2aa9b1_3ff3b04f",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2025-03-18T18:07:38Z",
+      "side": 1,
+      "message": "Are the paths quoted because there are spaces in them? If so, this function should split the list while keeping the embedded spaces in the path.",
+      "fixSuggestions": [
+        {
+          "fixId": "630876a3_9a9c8f09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "                String[] files \u003d line.trim().split(\"\\\\s+\", -1);\n"
+            },
+            {
+              "path": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "                    javaSourceDataList.add(new JavaSourceData(file,\n                            constructPackagePrependedFileName(file)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d48786982288f6ecbaaed2643bf6cbfa59073fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
