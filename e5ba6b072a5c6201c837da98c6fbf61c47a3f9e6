@@ -70,6 +70,30 @@
       },
       "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a18e85_c8ddaeca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2025-03-18T00:37:18Z",
+      "side": 1,
+      "message": "I also tried that, but this app is using platform APIs. As in GmsCore, this app may be implemented without the platform apis, but the current implmentation is using the platform apis.",
+      "parentUuid": "78a2dbdf_692a20d8",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
