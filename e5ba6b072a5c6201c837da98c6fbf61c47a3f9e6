@@ -94,6 +94,30 @@
       },
       "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900b2bcf_dcdd49f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-18T03:42:04Z",
+      "side": 1,
+      "message": "What platform APIs does it use? Could you file a bug to the owning team so that this can be moved to the product partition at least in the future?",
+      "parentUuid": "39a18e85_c8ddaeca",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "e5ba6b072a5c6201c837da98c6fbf61c47a3f9e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
