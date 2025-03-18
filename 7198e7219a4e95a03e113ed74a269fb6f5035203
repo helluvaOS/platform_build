@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed54b5b_7a419a23",
+        "filename": "core/config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-18T19:33:57Z",
+      "side": 1,
+      "message": "I think `math_is_number` returns false for [negative ints](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:build/make/common/math.mk;l\u003d87-88?q\u003dmath_is_number\u0026ct\u003dos\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main). Do we need to support negative integers as well?",
+      "range": {
+        "startLine": 341,
+        "startChar": 12,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "7198e7219a4e95a03e113ed74a269fb6f5035203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
