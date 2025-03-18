@@ -145,7 +145,7 @@ public class DependencyMapper {
     private void buildSourceToClassMap() {
         mClassToSourceMap.forEach((className, sourceFile) ->
                 mSourceToClasses.computeIfAbsent(sourceFile, k ->
-                        new HashSet<>()).add(className));
+                        new HashSet<>()).add(Utils.convertClassToFileBasedPath(className)));
     }
 
     private DependencyProto.FileDependencyList createFileDependencies() {

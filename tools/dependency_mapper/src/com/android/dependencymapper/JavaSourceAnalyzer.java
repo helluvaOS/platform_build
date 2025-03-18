@@ -42,8 +42,6 @@ public class JavaSourceAnalyzer {
                 // Split the line by spaces, tabs, multiple java files can be on a single line.
                 String[] files = line.trim().split("\\s+");
                 for (String file : files) {
-                    Path p = Paths.get("", file);
-                    System.out.println(p.toAbsolutePath().toString());
                     javaSourceDataList
                             .add(new JavaSourceData(file, constructPackagePrependedFileName(file)));
                 }
