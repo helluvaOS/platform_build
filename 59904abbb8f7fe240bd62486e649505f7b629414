@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e850f1b5_a981b6f5",
+        "filename": "core/tasks/mobly-tests.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1900900
+      },
+      "writtenOn": "2025-03-19T02:08:52Z",
+      "side": 1,
+      "message": "How about using CAS to partially download mobly files in general-tests zip? It\u0027s smaller and quicker that a mobly suite.",
+      "range": {
+        "startLine": 16,
+        "startChar": 61,
+        "endLine": 16,
+        "endChar": 62
+      },
+      "revId": "59904abbb8f7fe240bd62486e649505f7b629414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
