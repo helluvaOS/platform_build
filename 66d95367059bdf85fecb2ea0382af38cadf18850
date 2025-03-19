@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5f892c_196c60d7",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2025-03-19T16:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ba1efc_52f44fa8",
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09350c66_da8b36db",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53c87ff_c1b749c1",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2025-03-19T16:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09350c66_da8b36db",
+      "range": {
+        "startLine": 414,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 39
+      },
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ca438b_2aab7a94",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-19T14:15:33Z",
       "side": 1,
       "message": "i think ideally we\u0027d have some way of noting the API level for the extended flag set (dir name, naming it extended_flag_set_35.txt, etc). i understand that\u0027s hopefully YAGNI bc moving forward we won\u0027t do this, so maybe the least complicated would be\n1) move 35 into a const with a comment explaining why\n2) name the file extended_flags_35.txt and err out if we get a file with a different name, so if someone tries another list it\u0027s clear this is only for a very narrow use case\n\nwdyt?",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece65783_1449f80e",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2025-03-19T16:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ca438b_2aab7a94",
       "range": {
         "startLine": 60,
         "startChar": 51,
