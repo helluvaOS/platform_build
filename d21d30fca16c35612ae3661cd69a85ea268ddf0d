@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "927997b5_1a5dcab7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-19T08:36:27Z",
+      "side": 1,
+      "message": "Don\u0027t worry, it is still on the SDK team\u0027s radar! Just wanted to make sure we\u0027re still aligned.",
+      "parentUuid": "c615cf0c_ff23ccc3",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7752f2a_a8c077aa",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 1
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad0e7841_daf6656a",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-19T08:36:27Z",
+      "side": 1,
+      "message": "Yes, shadowing variable names is definately a thing that I see a lot of in Rust; I wouldn\u0027t object to `if let Some(foo) \u003d foo { ... }`.\n\nYeah, calling .is_some and then .unwrap seems like an anti-pattern, and using some of Rust\u0027s pattern matching logic helps alleviate that.\n\nI guess the only way to learn is expose yourself to more (well written) Rust code. Personally I\u0027m still learning...",
+      "parentUuid": "724428c8_551af158",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad5439ef_52c9f385",
         "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
         "patchSetId": 1
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "i see how that\u0027s a more specific test... the drawback is if you make a trivial change to the error message you have to update all of the tests, so i tend not to think this is worth it. if you feel strongly i\u0027m happy to add it in",
       "parentUuid": "2a0cc18a_47f282e1",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 34
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016efca5_f305db84",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-19T08:36:27Z",
+      "side": 1,
+      "message": "I have been bit in the past where I didn\u0027t bother checking the error message and just verified that is_err() was true, saw my tests pass only to later figure out that the expected error condition was never met, and my code failed earlier.\n\nI hear what you\u0027re saying about tying the tests too tightly to the code. It\u0027s a balancing act. Up to you if you want to update the tests or not.",
+      "parentUuid": "32e7d496_e7bb6aca",
       "range": {
         "startLine": 447,
         "startChar": 0,

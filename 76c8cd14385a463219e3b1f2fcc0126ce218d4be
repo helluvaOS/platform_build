@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e5fcc9_aedd6d65",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-19T08:36:27Z",
+      "side": 1,
+      "message": "Remove this, call version.find directly on line 87",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "76c8cd14385a463219e3b1f2fcc0126ce218d4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1b2a43_408e32b5",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2025-03-19T08:36:27Z",
+      "side": 1,
+      "message": "version.find(\u0027.\u0027)",
+      "range": {
+        "startLine": 87,
+        "startChar": 54,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "76c8cd14385a463219e3b1f2fcc0126ce218d4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
