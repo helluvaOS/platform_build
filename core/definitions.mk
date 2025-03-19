@@ -3418,15 +3418,6 @@ done \
 fi
 endef
 
-# Copy an unstripped binary to the symbols directory while also extracting
-# a hash mapping to the mapping directory.
-# $(1): unstripped intermediates file
-# $(2): path in symbols directory
-# $(3): path in elf_symbol_mapping packaging directory
-define copy-unstripped-elf-file-with-mapping
-$(call _copy-symbols-file-with-mapping,$(1),$(2),elf,$(3))
-endef
-
 # Copy an R8 dictionary to the packaging directory while also extracting
 # a hash mapping to the mapping directory.
 # $(1): unstripped intermediates file
