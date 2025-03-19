@@ -52,6 +52,24 @@
       "parentUuid": "0c579933_0d8c8141",
       "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71c730f_29118960",
+        "filename": "core/version_util.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-19T17:32:45Z",
+      "side": 1,
+      "message": "soong-only builds still run product config, which is still in make and includes this file. Product config is only a few seconds though, soong-only is about removing the multi-minute make step after soong.",
+      "parentUuid": "cdf79446_c408befc",
+      "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
