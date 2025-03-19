@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20786c8e_19e199ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388157
+      },
+      "writtenOn": "2025-03-19T18:03:13Z",
+      "side": 1,
+      "message": "Will do. Thanks",
+      "parentUuid": "a79aaab4_23e5c7e4",
+      "revId": "59904abbb8f7fe240bd62486e649505f7b629414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e850f1b5_a981b6f5",
         "filename": "core/tasks/mobly-tests.mk",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-19T02:08:52Z",
       "side": 1,
       "message": "How about using CAS to partially download mobly files in general-tests zip? It\u0027s smaller and quicker that a mobly suite.",
+      "range": {
+        "startLine": 16,
+        "startChar": 61,
+        "endLine": 16,
+        "endChar": 62
+      },
+      "revId": "59904abbb8f7fe240bd62486e649505f7b629414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59652f48_6e9dbd15",
+        "filename": "core/tasks/mobly-tests.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1388157
+      },
+      "writtenOn": "2025-03-19T18:03:13Z",
+      "side": 1,
+      "message": "We have already been using CAS for MH testing by default. Another motivation for this change is to enable the TF-based modules in general-tests to be built as-needed, and allows for an eventual deprecation of general-tests. Refer to the bug for context.",
+      "parentUuid": "e850f1b5_a981b6f5",
       "range": {
         "startLine": 16,
         "startChar": 61,
