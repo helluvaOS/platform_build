@@ -16,6 +16,24 @@
       "message": "With the soong-only builds, have they already imported this value, or is that part of the build still using make?",
       "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c579933_0d8c8141",
+        "filename": "core/version_util.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2025-03-19T14:53:23Z",
+      "side": 1,
+      "message": "Not sure I understand Build system this much. So there are some build targets (soon-only?), which do not using any of the mk file? And presumably these varibale values need to be duplicated for those? \n\nThe closest I could find was `RELEASE_PLATFORM_SECURITY_PATCH` described in various textproto. How are these exported? Where can I read on these?\n\n[1] https://cs.android.com/search?q\u003dRELEASE_PLATFORM_SECURITY_PATCH\u0026sq\u003d",
+      "parentUuid": "de19c7cd_7bbbf7c2",
+      "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
