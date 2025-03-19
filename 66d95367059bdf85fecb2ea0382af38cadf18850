@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ba1efc_52f44fa8",
+        "filename": "tools/aconfig/convert_finalized_flags/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-19T14:15:33Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\nAnalyzer Description: Formats Android.bp files.\nOwner: soong-team@google.com\n\nThis file is not formatted.\n\nRun `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix. You may also want to add `bpfmt \u003d true` to `PREUPLOAD.cfg`",
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09350c66_da8b36db",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-19T14:15:33Z",
+      "side": 1,
+      "message": "nit: update to extended_flags_file.txt name",
+      "range": {
+        "startLine": 414,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 39
+      },
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ca438b_2aab7a94",
+        "filename": "tools/aconfig/convert_finalized_flags/src/main.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-19T14:15:33Z",
+      "side": 1,
+      "message": "i think ideally we\u0027d have some way of noting the API level for the extended flag set (dir name, naming it extended_flag_set_35.txt, etc). i understand that\u0027s hopefully YAGNI bc moving forward we won\u0027t do this, so maybe the least complicated would be\n1) move 35 into a const with a comment explaining why\n2) name the file extended_flags_35.txt and err out if we get a file with a different name, so if someone tries another list it\u0027s clear this is only for a very narrow use case\n\nwdyt?",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "66d95367059bdf85fecb2ea0382af38cadf18850",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
