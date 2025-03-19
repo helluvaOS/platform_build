@@ -190,6 +190,8 @@ ifndef PLATFORM_SECURITY_PATCH_TIMESTAMP
   # Used to indicate the matching timestamp for the security patch string in PLATFORM_SECURITY_PATCH.
   PLATFORM_SECURITY_PATCH_TIMESTAMP := $(shell date -d 'TZ="GMT" $(PLATFORM_SECURITY_PATCH)' +%s)
 endif
+$(call soong_config_set_int, AVF, platform_security_patch_timestamp, $(PLATFORM_SECURITY_PATCH_TIMESTAMP))
+
 .KATI_READONLY := PLATFORM_SECURITY_PATCH_TIMESTAMP
 
 # PLATFORM_BASE_OS is used to indicate the base os applied
