@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79aaab4_23e5c7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2025-03-19T18:01:21Z",
+      "side": 1,
+      "message": "We\u0027re trying to get rid of the make based test suites. Could you work with Zi to do this in soong.",
+      "revId": "59904abbb8f7fe240bd62486e649505f7b629414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e850f1b5_a981b6f5",
