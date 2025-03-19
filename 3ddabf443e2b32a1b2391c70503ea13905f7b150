@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de19c7cd_7bbbf7c2",
+        "filename": "core/version_util.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-03-19T13:58:30Z",
+      "side": 1,
+      "message": "With the soong-only builds, have they already imported this value, or is that part of the build still using make?",
+      "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
