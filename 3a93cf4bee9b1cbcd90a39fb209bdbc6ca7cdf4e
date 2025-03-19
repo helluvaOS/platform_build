@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d131197c_79f987c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-03-19T16:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899a27b6_00dc07b1",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "3a93cf4bee9b1cbcd90a39fb209bdbc6ca7cdf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a424846_ea010901",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-12T19:38:57Z",
       "side": 1,
       "message": "Not sure if it\u0027s cleaner, but maybe move the simulator exception below this block to avoid nested ifs?\n```\n# HOST_ARCH\nifneq (,$(findstring x86_64,$(UNAME)))\n  HOST_ARCH :\u003d x86_64\n  HOST_2ND_ARCH :\u003d x86\n  HOST_IS_64_BIT :\u003d true\nelse\nifneq (,$(findstring i686,$(UNAME))$(findstring x86,$(UNAME)))\n$(error Building on a 32-bit x86 host is not supported: $(UNAME)!)\nendif\nendif\n\n# comment why we disable it for simulator\nifeq ($(ART_USE_SIMULATOR),true)\n  HOST_2ND_ARCH :\u003d\nelse\n```",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 5
+      },
+      "revId": "3a93cf4bee9b1cbcd90a39fb209bdbc6ca7cdf4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9535b89_d68bf706",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-03-19T16:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a424846_ea010901",
       "range": {
         "startLine": 178,
         "startChar": 0,
