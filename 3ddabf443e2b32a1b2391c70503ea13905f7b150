@@ -34,6 +34,24 @@
       "parentUuid": "de19c7cd_7bbbf7c2",
       "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf79446_c408befc",
+        "filename": "core/version_util.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2025-03-19T16:02:01Z",
+      "side": 1,
+      "message": "There is go/soong-only-builds but I\u0027m not familiar with the details either :/",
+      "parentUuid": "0c579933_0d8c8141",
+      "revId": "3ddabf443e2b32a1b2391c70503ea13905f7b150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
