@@ -64,6 +64,24 @@
       ],
       "revId": "1d48786982288f6ecbaaed2643bf6cbfa59073fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b532f776_3d1f0e91",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1972821
+      },
+      "writtenOn": "2025-03-19T10:32:33Z",
+      "side": 1,
+      "message": "I think ninja adds quotes to filepaths that have characters like `$` in them.\nThis sepcific error was caught when I was doing `m gson` and feeding the input rsp created by [javac](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/gson/Android.bp;l\u003d30) rule to dependency_mapper.\nThe gson.jar.rsp had entries like:\n```\nexternal/gson/gson/src/main/java/com/google/gson/stream/JsonScope.java external/gson/gson/src/main/java/com/google/gson/stream/JsonToken.java external/gson/gson/src/main/java/com/google/gson/stream/JsonWriter.java external/gson/gson/src/main/java/com/google/gson/stream/MalformedJsonException.java external/gson/gson/src/main/java/com/google/gson/stream/package-info.java out/soong/.intermediates/external/gson/GsonBuildConfig.java/gen/com/google/gson/internal/GsonBuildConfig.java \u0027external/gson/gson/src/main/java/com/google/gson/internal/$Gson$Preconditions.java\u0027 \u0027external/gson/gson/src/main/java/com/google/gson/internal/$Gson$Types.java\u0027\n```\n\nI am more than happy if this can be fixed at ninja level. Also, javac seems to be ok with this, probably they are doing some sanitization of their own.",
+      "parentUuid": "ae2aa9b1_3ff3b04f",
+      "revId": "1d48786982288f6ecbaaed2643bf6cbfa59073fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
