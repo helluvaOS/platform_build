@@ -16,6 +16,24 @@
       "message": "Open to alternative ideas. Example topic showing usage in https://googleplex-android-review.git.corp.google.com/q/topic:%22tracerefs%22\n\nThis doesn\u0027t really scale, but will stabilize system server targets as we work on the more general solution.",
       "revId": "50a3b126ef75e5ed298d04a3d9e492579950ed1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f5e713_bf3167f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2025-03-19T03:57:27Z",
+      "side": 1,
+      "message": "Jared, this CL LGTM, but if IIUC, would this make `services.impl` product specific? i.e. services.jar which gets installed on `deviceA` might be different than services.jar which gets installed on `deviceB`?\n\nSbould we consider limiting the list of \"downstream system_server jars\" to the ones installed on a generic system image (GSI) to make this compatible with Android Treble?",
+      "parentUuid": "8bbba133_b593ab0c",
+      "revId": "50a3b126ef75e5ed298d04a3d9e492579950ed1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
