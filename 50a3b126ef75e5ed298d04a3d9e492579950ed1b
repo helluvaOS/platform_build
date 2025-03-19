@@ -34,6 +34,24 @@
       "parentUuid": "8bbba133_b593ab0c",
       "revId": "50a3b126ef75e5ed298d04a3d9e492579950ed1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c89fe6_9d5fe858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-03-19T17:51:30Z",
+      "side": 1,
+      "message": "\u003e  i.e. services.jar which gets installed on deviceA might be different than services.jar which gets installed on deviceB\n\nIt\u0027s already the case that `services.jar` can and does differ across devices (it\u0027s not really generic or updatable, correct me if I\u0027m wrong?), both in terms of code (based on build flags) and in terms of dex optimizations. For `services.jar` APIs that are required by mainline (either standalone or in the ss classpath), they already must be annotated w/ `@SystemApi`, and we have associated keep rules to ensure stability. For `PRODUCT_SYSTEM_SERVER_JARS`, those wll be loaded into the same classpath, but there are no guarantees about API/class availability, so we need to trace refs.\n\nI guess ideally we wouldn\u0027t have anything downstream, but in this case for wear/auto, I don\u0027t believe we have formalized those system server jars.",
+      "parentUuid": "b9f5e713_bf3167f0",
+      "revId": "50a3b126ef75e5ed298d04a3d9e492579950ed1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
