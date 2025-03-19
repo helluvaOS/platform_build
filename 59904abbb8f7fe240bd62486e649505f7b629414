@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0535be73_4f1ca733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388157
+      },
+      "writtenOn": "2025-03-19T22:58:09Z",
+      "side": 1,
+      "message": "Making new CL in platform/build/soong. Abandoning this change.",
+      "parentUuid": "20786c8e_19e199ae",
+      "revId": "59904abbb8f7fe240bd62486e649505f7b629414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e850f1b5_a981b6f5",
         "filename": "core/tasks/mobly-tests.mk",
         "patchSetId": 1
