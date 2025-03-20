@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f282eb_501c0e6d",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 8028,
+      "author": {
+        "id": 1982430
+      },
+      "writtenOn": "2025-03-20T14:50:03Z",
+      "side": 1,
+      "message": "@dwillemsen@google.com This is also used for \"dalvik something\". Is there anywhere appropriate to share this?",
+      "range": {
+        "startLine": 8028,
+        "startChar": 0,
+        "endLine": 8028,
+        "endChar": 11
+      },
+      "revId": "4f10acce59a7dbd30f5c63f75124106e46ea4092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
