@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57beb713_cb0ed4ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1865245
+      },
+      "writtenOn": "2025-03-20T01:02:10Z",
+      "side": 1,
+      "message": "Adding clockwork GSI target to the filtered list of compliance GSI products that can install debug policy to system_ext.",
+      "revId": "d82129dfe848ffe47e9ab6da9e7fec41b762bbe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
