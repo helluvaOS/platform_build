@@ -22,6 +22,30 @@
       },
       "revId": "4f10acce59a7dbd30f5c63f75124106e46ea4092",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61fdd86_8ab3e0f0",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 8028,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2025-03-20T15:29:31Z",
+      "side": 1,
+      "message": "I\u0027d recommend just choosing a different name and not attempting to share it. It\u0027s unsafe to redefine if one of these ever changes, as both the existing user and you are using it in rules, which are not evaluated at the same time as the rest of the statements. (You can fix that by properly using rule-specific PRIVATE_* variables)",
+      "parentUuid": "38f282eb_501c0e6d",
+      "range": {
+        "startLine": 8028,
+        "startChar": 0,
+        "endLine": 8028,
+        "endChar": 11
+      },
+      "revId": "4f10acce59a7dbd30f5c63f75124106e46ea4092",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
