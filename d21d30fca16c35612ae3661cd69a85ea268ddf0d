@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16555d7d_d8eec60a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-20T21:12:18Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "927997b5_1a5dcab7",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7752f2a_a8c077aa",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Yes, shadowing variable names is definately a thing that I see a lot of in Rust; I wouldn\u0027t object to `if let Some(foo) \u003d foo { ... }`.\n\nYeah, calling .is_some and then .unwrap seems like an anti-pattern, and using some of Rust\u0027s pattern matching logic helps alleviate that.\n\nI guess the only way to learn is expose yourself to more (well written) Rust code. Personally I\u0027m still learning...",
       "parentUuid": "724428c8_551af158",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "d21d30fca16c35612ae3661cd69a85ea268ddf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492ca7f3_6274bdf3",
+        "filename": "tools/aconfig/convert_finalized_flags/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3599662
+      },
+      "writtenOn": "2025-03-20T21:12:18Z",
+      "side": 1,
+      "message": "i\u0027ll keep an eye out for when i find myself doing .unwrap on an option\n\nthank you!!",
+      "parentUuid": "ad0e7841_daf6656a",
       "range": {
         "startLine": 84,
         "startChar": 21,
