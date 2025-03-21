@@ -34,6 +34,24 @@
       "parentUuid": "50f7f044_c5aafe21",
       "revId": "42bff9e6b8609ce2a374007d0d76e29093850d89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42598d77_943d6866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982430
+      },
+      "writtenOn": "2025-03-21T18:42:20Z",
+      "side": 1,
+      "message": "Scary so we\u0027ll not be asked to make it secure by default :P",
+      "parentUuid": "0c080a4c_79ccbe13",
+      "revId": "42bff9e6b8609ce2a374007d0d76e29093850d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
