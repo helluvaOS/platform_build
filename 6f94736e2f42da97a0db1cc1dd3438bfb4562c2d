@@ -16,6 +16,24 @@
       "message": "aaronyu@, you want to upload both the swap recovery kernel \u0026\u0026 (in the subsequent CL) upload the swapped recovery image too correct?\n\nBecause that\u0027s what\u0027s happening.\nWe may only need the latter, but the kernels are small + fine to upload for those that want to swap themselves (is my guess).",
       "revId": "6f94736e2f42da97a0db1cc1dd3438bfb4562c2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619b2052_cad6b463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982430
+      },
+      "writtenOn": "2025-03-21T18:40:38Z",
+      "side": 1,
+      "message": "Yeah with the pre-swapped image uploaded there\u0027s no need for the kernel to be uploaded, but no harm either.\nI was thinking that if someone is upset with the insecure image and block or revert the next CL I still have the swap image easily available as a fallback.",
+      "parentUuid": "4c8fa5ff_b838481c",
+      "revId": "6f94736e2f42da97a0db1cc1dd3438bfb4562c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
