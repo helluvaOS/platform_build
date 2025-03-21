@@ -82,6 +82,24 @@
       "parentUuid": "ae2aa9b1_3ff3b04f",
       "revId": "1d48786982288f6ecbaaed2643bf6cbfa59073fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcf15df_b5cb879e",
+        "filename": "tools/dependency_mapper/src/com/android/dependencymapper/JavaSourceAnalyzer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1972821
+      },
+      "writtenOn": "2025-03-21T11:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b532f776_3d1f0e91",
+      "revId": "1d48786982288f6ecbaaed2643bf6cbfa59073fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
