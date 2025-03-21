@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8fa5ff_b838481c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644696
+      },
+      "writtenOn": "2025-03-21T17:58:40Z",
+      "side": 1,
+      "message": "aaronyu@, you want to upload both the swap recovery kernel \u0026\u0026 (in the subsequent CL) upload the swapped recovery image too correct?\n\nBecause that\u0027s what\u0027s happening.\nWe may only need the latter, but the kernels are small + fine to upload for those that want to swap themselves (is my guess).",
+      "revId": "6f94736e2f42da97a0db1cc1dd3438bfb4562c2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
