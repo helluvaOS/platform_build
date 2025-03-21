@@ -16,6 +16,24 @@
       "message": "Can you please add a description of why this revert is necessary?",
       "revId": "07d0fdf758f0c1e24b81988b861711a529206ec3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722b0110_bf84a0da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-21T23:44:32Z",
+      "side": 1,
+      "message": "This revert is from a gmail account, I suspect it\u0027s spam.",
+      "parentUuid": "f2753753_d190b651",
+      "revId": "07d0fdf758f0c1e24b81988b861711a529206ec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
