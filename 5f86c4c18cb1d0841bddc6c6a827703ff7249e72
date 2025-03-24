@@ -34,6 +34,24 @@
       "parentUuid": "238ff707_dccf8788",
       "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddfa4b1_4e4a5d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2025-03-24T05:55:05Z",
+      "side": 1,
+      "message": "only two [1]. can we fix them fist and then make this error or remove the variable at all?\n\n[1] https://source.corp.google.com/search?q\u003dPRODUCT_SHIPPING_VENDOR_API_LEVEL%5C%20:%3D\u0026sq\u003drepo:googleplex-android%2Fplatform%2Fsuperproject%2Fmain%20b:main",
+      "parentUuid": "5a10ba04_14d5c5f9",
+      "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
