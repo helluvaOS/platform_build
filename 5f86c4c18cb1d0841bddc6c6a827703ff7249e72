@@ -16,6 +16,24 @@
       "message": "people pay \"zero\" attention to warnings. can this be an error?",
       "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a10ba04_14d5c5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2025-03-24T05:50:25Z",
+      "side": 1,
+      "message": "I want to remove these values, but some targets are already setting these values, that will break the post-submit builds.\nBecause this is tested in GTS, they must fix this problem. And then, we may remove these variables.",
+      "parentUuid": "238ff707_dccf8788",
+      "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
