@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c679b9_27b6b264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2025-03-24T21:32:15Z",
+      "side": 1,
+      "message": "The aosp-main-with-vendor-blobs copy has diverged from main; this is intended to be a minimal fix to solve the ongoing build breakage.",
+      "parentUuid": "c5d52767_f082933a",
+      "revId": "c81491aa62ce7b9216d992e615fc7490131b8bc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a92827fe_2f61705e",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-24T17:45:41Z",
       "side": 1,
       "message": "Could you rename this to `use_build_mixed_kernels_ramdisk`? It will also need to be renamed here: https://cs.android.com/android/platform/superproject/main/+/main:build/make/tools/otatools_package/Android.bp;l\u003d177;drc\u003d54af9c2a7ef05bf18c133f343f983ae64db708d8",
+      "range": {
+        "startLine": 376,
+        "startChar": 40,
+        "endLine": 376,
+        "endChar": 63
+      },
+      "revId": "c81491aa62ce7b9216d992e615fc7490131b8bc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3889a1b3_273a5cbd",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2025-03-24T21:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92827fe_2f61705e",
       "range": {
         "startLine": 376,
         "startChar": 40,
