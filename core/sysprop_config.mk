@@ -69,6 +69,10 @@ ADDITIONAL_VENDOR_PROPERTIES += \
 endif
 
 ifdef PRODUCT_SHIPPING_VENDOR_API_LEVEL
+# Follow the version that is set manually.
+# This must be used only for testing purpose. Product must not be released
+# with the modified api level value.
+$(warning PRODUCT_SHIPPING_VENDOR_API_LEVEL can be defined only for testing purpose)
 ADDITIONAL_VENDOR_PROPERTIES += \
     ro.vendor.api_level=$(PRODUCT_SHIPPING_VENDOR_API_LEVEL)
 endif
@@ -94,6 +98,9 @@ ifdef BOARD_API_LEVEL
   ADDITIONAL_VENDOR_PROPERTIES += \
     ro.board.api_level?=$(BOARD_API_LEVEL)
   ifdef BOARD_API_LEVEL_PROP_OVERRIDE
+    # This must be used only for testing purpose. Product must not be released
+    # with the modified api level value.
+    $(warning BOARD_API_LEVEL_PROP_OVERRIDE can be defined only for testing purpose)
     ADDITIONAL_VENDOR_PROPERTIES += \
       ro.board.api_level=$(BOARD_API_LEVEL_PROP_OVERRIDE)
   endif

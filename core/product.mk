@@ -230,7 +230,8 @@ _product_single_value_vars += PRODUCT_SYSTEM_DLKM_BASE_FS_PATH
 # The first API level this product shipped with
 _product_single_value_vars += PRODUCT_SHIPPING_API_LEVEL
 
-# The first vendor API level this product shipped with
+# Temporary vendor API level for testing.
+# This must not be defined in real products.
 _product_single_value_vars += PRODUCT_SHIPPING_VENDOR_API_LEVEL
 
 _product_list_vars += VENDOR_PRODUCT_RESTRICT_VENDOR_FILES

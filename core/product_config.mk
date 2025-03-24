@@ -610,7 +610,9 @@ $(error sdk-to-vendor-api-level is broken for current $(call sdk-to-vendor-api-l
 endif
 
 ifdef PRODUCT_SHIPPING_VENDOR_API_LEVEL
-# Follow the version that is set manually.
+  # Follow the version that is set manually.
+  # This must be used only for testing purpose. Product must not be released
+  # with the modified api level value.
   VSR_VENDOR_API_LEVEL := $(PRODUCT_SHIPPING_VENDOR_API_LEVEL)
 else
   # VSR API level is the vendor api level of the product shipping API level.
@@ -624,6 +626,8 @@ else
     # and RELEASE_BOARD_API_LEVEL
     board_api_level := $(RELEASE_BOARD_API_LEVEL)
     ifdef BOARD_API_LEVEL_PROP_OVERRIDE
+      # This must be used only for testing purpose. Product must not be released
+      # with the modified api level value.
       board_api_level := $(BOARD_API_LEVEL_PROP_OVERRIDE)
     endif
     VSR_VENDOR_API_LEVEL := $(call math_min,$(VSR_VENDOR_API_LEVEL),$(board_api_level))
