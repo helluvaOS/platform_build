@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d52767_f082933a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-24T17:45:41Z",
+      "side": 1,
+      "message": "Could you explain why vendor/google/tools might exist but vendor/google/tools/build_mixed_kernels_ramdisk doesn\u0027t?",
+      "revId": "c81491aa62ce7b9216d992e615fc7490131b8bc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92827fe_2f61705e",
+        "filename": "core/android_soong_config_vars.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-03-24T17:45:41Z",
+      "side": 1,
+      "message": "Could you rename this to `use_build_mixed_kernels_ramdisk`? It will also need to be renamed here: https://cs.android.com/android/platform/superproject/main/+/main:build/make/tools/otatools_package/Android.bp;l\u003d177;drc\u003d54af9c2a7ef05bf18c133f343f983ae64db708d8",
+      "range": {
+        "startLine": 376,
+        "startChar": 40,
+        "endLine": 376,
+        "endChar": 63
+      },
+      "revId": "c81491aa62ce7b9216d992e615fc7490131b8bc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
