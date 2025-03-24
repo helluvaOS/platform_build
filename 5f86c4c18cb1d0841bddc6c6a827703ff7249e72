@@ -52,6 +52,24 @@
       "parentUuid": "5a10ba04_14d5c5f9",
       "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ba3e0e_ef7a314b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2025-03-24T06:37:41Z",
+      "side": 1,
+      "message": "That also has a bug b/401978113. I wanted to wait for fixing the bug before clearing it, but I guess we can clear `PRODUCT_SHIPPING_VENDOR_API_LEVEL` first to let them simply remove the setting.\nI removed `PRODUCT_SHIPPING_VENDOR_API_LEVEL` and replaced it with an error message.\nBut we still may not remove `BOARD_API_LEVEL_PROP_OVERRIDE` for now. It will be removed in the next Android release.",
+      "parentUuid": "2ddfa4b1_4e4a5d03",
+      "revId": "5f86c4c18cb1d0841bddc6c6a827703ff7249e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
