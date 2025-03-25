@@ -33,6 +33,24 @@
       "message": "Could we just rename `otatools_package` to `otatools-package` instead of adding this `phony_rule`?",
       "revId": "20959540562803461e04c414b64122177a90aec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8075838c_05d58535",
+        "filename": "tools/otatools_package/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2025-03-25T01:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48daf975_35d237f2",
+      "revId": "20959540562803461e04c414b64122177a90aec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
