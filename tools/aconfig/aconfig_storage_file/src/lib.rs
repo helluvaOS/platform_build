@@ -59,7 +59,7 @@ use crate::AconfigStorageError::{
 
 /// The max storage file version from which we can safely read/write. May be
 /// experimental.
-pub const MAX_SUPPORTED_FILE_VERSION: u32 = 2;
+pub const MAX_SUPPORTED_FILE_VERSION: u32 = 3;
 
 /// The newest fully-released version. Unless otherwise specified, this is the
 /// version we will write.

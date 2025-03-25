@@ -35,6 +35,7 @@ pub struct FlagPackage<'a> {
     pub package_name: &'a str,
     pub package_id: u32,
     pub fingerprint: u64,
+    pub redact_exported_reads: bool,
     pub flag_names: HashSet<&'a str>,
     pub boolean_flags: Vec<&'a ProtoParsedFlag>,
     // The index of the first boolean flag in this aconfig package among all boolean
@@ -48,6 +49,7 @@ impl<'a> FlagPackage<'a> {
             package_name,
             package_id,
             fingerprint: 0,
+            redact_exported_reads: false,
             flag_names: HashSet::new(),
             boolean_flags: vec![],
             boolean_start_index: 0,
@@ -101,6 +103,8 @@ where
             let fingerprint = compute_flags_fingerprint(&mut flag_names_vec);
             p.fingerprint = fingerprint;
         }
+
+        // TODO - b/XXX: Set redact_exported_reads if the build flag is enabled.
     }
 
     packages
