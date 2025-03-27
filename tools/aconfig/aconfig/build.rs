@@ -88,6 +88,4 @@ fn main() {
 
     let mut f = File::create(&dest_path).unwrap();
     f.write_all(json_str.as_bytes()).unwrap();
-
-    //println!("cargo:rerun-if-changed=input.txt");
 }

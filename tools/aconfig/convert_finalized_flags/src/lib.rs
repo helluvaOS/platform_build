@@ -39,10 +39,13 @@ pub struct FinalizedFlag {
 
 /// API level in which the flag was finalized.
 #[derive(Copy, Clone, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub struct ApiLevel(pub i32);
+pub enum ApiLevel {
+  Level(i32),
+  LevelFull(u32),
+}
 
 /// API level of the extended flags file of version 35
-pub const EXTENDED_FLAGS_35_APILEVEL: ApiLevel = ApiLevel(35);
+pub const EXTENDED_FLAGS_35_APILEVEL: ApiLevel = ApiLevel::Level(35);
 
 /// Contains all flags finalized for a given API level.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq, Default)]
@@ -84,7 +87,7 @@ impl FinalizedFlagMap {
 }
 
 #[allow(dead_code)] // TODO: b/378936061: Use with SDK_INT_FULL check.
-fn parse_full_version(version: String) -> Result<u32> {
+fn parse_full_version(version: String) -> Result<ApiLevel> {
     let (major, minor) = if let Some(decimal_index) = version.find('.') {
         (version[..decimal_index].parse::<u32>()?, version[decimal_index + 1..].parse::<u32>()?)
     } else {
@@ -98,7 +101,7 @@ fn parse_full_version(version: String) -> Result<u32> {
         return Err(anyhow!("Minor version too large, must be less than {}.", SDK_INT_MULTIPLIER));
     }
 
-    Ok(major * SDK_INT_MULTIPLIER + minor)
+    Ok(ApiLevel::LevelFull(major * SDK_INT_MULTIPLIER + minor))
 }
 
 const EXTENDED_FLAGS_LIST_35: &str = "extended_flags_list_35.txt";
@@ -109,7 +112,7 @@ fn str_to_api_level(numeric_string: &str) -> Result<ApiLevel> {
     let float_value = numeric_string.parse::<f64>()?;
 
     if float_value.fract() == 0.0 {
-        Ok(ApiLevel(float_value as i32))
+        Ok(ApiLevel::Level(float_value as i32))
     } else {
         Err(anyhow!("Numeric string is float, can't parse to int."))
     }
@@ -230,8 +233,8 @@ mod tests {
         let map = read_files_to_map_using_path(vec![flag_file_path]).unwrap();
 
         assert_eq!(map.0.len(), 1);
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[0]));
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[1]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[0]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[1]));
     }
 
     #[test]
@@ -263,12 +266,12 @@ mod tests {
 
         // Assert there are two API levels, 35 and 36.
         assert_eq!(map.0.len(), 2);
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[0]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[0]));
 
         // 36 should not have the first flag in the set, as it was finalized in
         // an earlier API level.
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[1]));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[2]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[1]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[2]));
     }
 
     #[test]
@@ -299,9 +302,9 @@ mod tests {
         let map = read_files_to_map_using_path(vec![flag_file_path1, flag_file_path2]).unwrap();
 
         assert_eq!(map.0.len(), 2);
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[0]));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[1]));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[2]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[0]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[1]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[2]));
     }
 
     #[test]
@@ -333,10 +336,10 @@ mod tests {
 
         // No flags were added in 35. All 35.1 flags were rolled up to 36.
         assert_eq!(map.0.len(), 1);
-        assert!(!map.0.contains_key(&ApiLevel(35)));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[0]));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[1]));
-        assert!(map.0.get(&ApiLevel(36)).unwrap().contains(&flags[2]));
+        assert!(!map.0.contains_key(&ApiLevel::Level(35)));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[0]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[1]));
+        assert!(map.0.get(&ApiLevel::Level(36)).unwrap().contains(&flags[2]));
     }
 
     #[test]
@@ -370,8 +373,8 @@ mod tests {
 
         // No set should be created for sdk-annotations.
         assert_eq!(map.0.len(), 1);
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[0]));
-        assert!(map.0.get(&ApiLevel(35)).unwrap().contains(&flags[1]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[0]));
+        assert!(map.0.get(&ApiLevel::Level(35)).unwrap().contains(&flags[1]));
     }
 
     #[test]
@@ -409,8 +412,8 @@ mod tests {
     fn test_flags_map_insert_if_new() {
         let flags = create_test_flags();
         let mut map = FinalizedFlagMap::new();
-        let l35 = ApiLevel(35);
-        let l36 = ApiLevel(36);
+        let l35 = ApiLevel::Level(35);
+        let l36 = ApiLevel::Level(36);
 
         map.insert_if_new(l35, flags[0].clone());
         map.insert_if_new(l35, flags[1].clone());
@@ -427,8 +430,8 @@ mod tests {
     fn test_flags_map_get_level() {
         let flags = create_test_flags();
         let mut map = FinalizedFlagMap::new();
-        let l35 = ApiLevel(35);
-        let l36 = ApiLevel(36);
+        let l35 = ApiLevel::Level(35);
+        let l36 = ApiLevel::Level(36);
 
         map.insert_if_new(l35, flags[0].clone());
         map.insert_if_new(l36, flags[1].clone());
@@ -487,7 +490,7 @@ mod tests {
         let version = parse_full_version("12.34".to_string());
 
         assert!(version.is_ok());
-        assert_eq!(version.unwrap(), 1_200_034);
+        assert_eq!(version.unwrap(), ApiLevel::LevelFull(1_200_034));
     }
 
     #[test]
@@ -495,7 +498,7 @@ mod tests {
         let version = parse_full_version("1234".to_string());
 
         assert!(version.is_ok());
-        assert_eq!(version.unwrap(), 123_400_000);
+        assert_eq!(version.unwrap(), ApiLevel::LevelFull(123_400_000));
     }
 
     #[test]
