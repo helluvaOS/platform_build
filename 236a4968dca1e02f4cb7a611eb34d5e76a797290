@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607187ce_f28da57d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3508348
+      },
+      "writtenOn": "2025-03-27T15:26:06Z",
+      "side": 1,
+      "message": "+1 for the AL portion of it, deferring +2 to LaMont since most of the changes aren\u0027t AL specific.",
+      "revId": "236a4968dca1e02f4cb7a611eb34d5e76a797290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
