@@ -616,6 +616,7 @@ system_image_defaults {
         "llkd", // base_system
         "lmkd", // base_system
         "locksettings", // base_system
+        "locksettingssink", // base_system
         "logcat", // base_system
         "logd", // base_system
         "lpdump", // base_system

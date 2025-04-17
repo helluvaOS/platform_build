@@ -216,6 +216,7 @@ PRODUCT_PACKAGES += \
     lmkd \
     LocalTransport \
     locksettings \
+    locksettingssink \
     logcat \
     logd \
     lpdump \
