@@ -50,6 +50,23 @@
       "message": "This patch is still missing reviews from code owners. Please take a look @ccross@android.com as this is also blocking the [ART simulator](https://android-review.googlesource.com/q/hashtag:%22art+simulator%22+(status:open%20OR%20status:merged))",
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72833cd7_ead43d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3730949
+      },
+      "writtenOn": "2025-05-01T10:55:47Z",
+      "side": 1,
+      "message": "git fetch https://android.googlesource.com/platform/build refs/changes/83/2679183/5 \u0026\u0026 git checkout -b change-2679183 FETCH_HEAD",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
