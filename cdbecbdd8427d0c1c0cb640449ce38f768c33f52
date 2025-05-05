@@ -50,6 +50,23 @@
       "message": "A425G",
       "revId": "cdbecbdd8427d0c1c0cb640449ce38f768c33f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a5812_4a613e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4040647
+      },
+      "writtenOn": "2025-05-05T06:06:47Z",
+      "side": 1,
+      "message": "Log sing allmkdir Log auto sha code stop repla all sing\ncd Log auto sha code stop repla all sing",
+      "revId": "cdbecbdd8427d0c1c0cb640449ce38f768c33f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
