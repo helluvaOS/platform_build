@@ -247,6 +247,7 @@ python_library_host {
         "bsdiff",
         "lz4",
         "mkbootfs",
+        "mkbootimg",
         "signapk",
         "toybox",
         "unpack_bootimg",
