@@ -72,6 +72,7 @@ PRODUCT_PACKAGES += \
     com.android.neuralnetworks \
     com.android.scheduling \
     com.android.sdkext \
+    com.android.telephonymodules \
     com.android.tethering \
     $(RELEASE_PACKAGE_TZDATA_MODULE) \
     com.android.uwb \
