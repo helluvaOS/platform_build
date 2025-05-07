@@ -305,6 +305,7 @@ python_defaults {
         "deapexer",
         "lz4",
         "mkbootfs",
+        "mkbootimg",
         "signapk",
         "toybox",
         "unpack_bootimg",
