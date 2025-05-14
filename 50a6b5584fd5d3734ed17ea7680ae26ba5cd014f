@@ -86,6 +86,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead23aaf_3f00ea7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-05-14T14:44:32Z",
+      "side": 1,
+      "message": "Thanks for moving this over!\n\nCan you confirm if you\u0027ve also moved passed on my comments from https://android-review.googlesource.com/c/platform/build/soong/+/3530161/comments/52a4852d_f5c92d2d? While this patch is still a blocker on [stage 1](https://android-review.googlesource.com/c/platform/art/+/2680028/11) that one is more pressing as it is blocking an [earlier patch](https://android-review.googlesource.com/c/platform/art/+/2680026/13)",
+      "parentUuid": "17ca292e_f20acd42",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd88c796_23fe9645",
@@ -99,6 +117,30 @@
       "writtenOn": "2025-05-12T08:26:12Z",
       "side": 1,
       "message": "Comment from ccross:\n\nCan you expand on why this is necessary? If a specific module doesn\u0027t want to support 32-bit it can set compile_multilib: \"64\", it doesn\u0027t seem necessary to change the global config.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7a3a73_8db02d2d",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-05-14T14:44:32Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure how `compile_multilib` works but I don\u0027t think it\u0027s appropriate in this case. The current problem is that `code_simulator_arm64.cc` references `TwoWordReturn` which on 32 bit architectures is `uint64_t` while on 64 bit architectures is a struct. `code_simulator_arm64.cc` is built as part of `libvixl` which many other modules have as a dependency; as I understand it `compile_multilib: \"64\"` would cause those dependencies to fail which is not desirable. In addition `compile_multilib` is not configurable so it is not even possible to use a select statement to add this flag only when the simulator is enabled.\n\nAs the ART simulator does not support being built for 32 bit hosts it would be safer to simply disable the 2nd architecture from ever being built in the first place as this is not expected to work. As this is for a specific, non-production configuration and is appropriately guarded I think disabling 32 bit builds in this manner is appropriate.",
+      "parentUuid": "bd88c796_23fe9645",
       "range": {
         "startLine": 185,
         "startChar": 0,
