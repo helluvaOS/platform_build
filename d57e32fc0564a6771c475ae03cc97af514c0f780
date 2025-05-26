@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbb3068_96efd86d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-05-26T05:14:11Z",
+      "side": 1,
+      "message": "Please review the attached change aimed at reducing build time.\n\nI\u0027ve renamed the module filtering function to `filter-out-installed-modules` and extended its application. It now filters out unnecessary modules for both Proguard dict zip generation and symbol zip generation if their files are not present in the final product image.\n\nThis optimization helps reduce overall build time by skipping these processing steps. The build output for included modules is expected to remain identical.\n\nThanks!",
+      "revId": "d57e32fc0564a6771c475ae03cc97af514c0f780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
