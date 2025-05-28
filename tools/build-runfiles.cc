@@ -124,7 +124,7 @@ class RunfilesCreator {
       // dependency checking.
       if (use_metadata && lineno % 2 == 0) continue;
 
-      char *tok = strtok(buf, " \n");
+      char *save, *tok = strtok_r(buf, " \n", &save);
       if (tok == nullptr) {
         continue;
       } else if (*tok == '/') {
@@ -132,10 +132,10 @@ class RunfilesCreator {
       }
       std::string link(tok);
 
-      const char *target = strtok(nullptr, " \n");
+      const char *target = strtok_r(nullptr, " \n", &save);
       if (target == nullptr) {
         target = "";
-      } else if (strtok(nullptr, " \n") != nullptr) {
+      } else if (strtok_r(nullptr, " \n", &save) != nullptr) {
         errx(2, "%s:%d: link or target filename contains space", input_filename, lineno);
       } else if (!allow_relative && target[0] != '/') {
         errx(2, "%s:%d: expected absolute path", input_filename, lineno);
