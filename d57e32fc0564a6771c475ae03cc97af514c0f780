@@ -39,6 +39,30 @@
       },
       "revId": "d57e32fc0564a6771c475ae03cc97af514c0f780",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ccc8df_bb4d18e8",
+        "filename": "core/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7190,
+      "author": {
+        "id": 1041444
+      },
+      "writtenOn": "2025-05-29T00:41:07Z",
+      "side": 1,
+      "message": "Thanks for the feedback! I\u0027ve renamed the function to `filter-to-installed-modules` for better clarity, as it filters for installed modules.",
+      "parentUuid": "7fb353d4_feae21fb",
+      "range": {
+        "startLine": 7190,
+        "startChar": 7,
+        "endLine": 7190,
+        "endChar": 35
+      },
+      "revId": "d57e32fc0564a6771c475ae03cc97af514c0f780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
