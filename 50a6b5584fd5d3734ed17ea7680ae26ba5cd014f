@@ -191,6 +191,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96be088b_e8b18446",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-06-02T18:49:38Z",
+      "side": 1,
+      "message": "Is it sufficient to set your ART simulator modules to `compile_multilib: \"64\"`?",
+      "parentUuid": "4014fac7_93d9ec96",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
