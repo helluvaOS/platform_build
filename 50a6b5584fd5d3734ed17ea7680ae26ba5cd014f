@@ -167,6 +167,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4014fac7_93d9ec96",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-06-02T15:07:02Z",
+      "side": 1,
+      "message": "Hi @mythria@google.com, has there been a response from @ccross@android.com on this yet?",
+      "parentUuid": "3d7a3a73_8db02d2d",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
