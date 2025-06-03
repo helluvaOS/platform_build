@@ -215,6 +215,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d180a57_2af378ab",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-06-03T15:41:28Z",
+      "side": 1,
+      "message": "No because this module (which builds `code_simulator_arm64.cc`) is also used in non-simulator 32 bit builds, for example: running 32 bit host gtests. It might be possible if `compile_multilib: \"64\"` could be used with a select statement so that we could use it only for the simulator, for example:\n\n```bp\ncompile_multilib: select(soong_config_variable(\"art_module\", \"art_use_simulator\"), {\n  true: \"64\",\n  default: unset,\n}),\n```\n\nHowever at current this returns the following error:\n\n```\nerror: art/simulator/Android.bp:53:23: can\u0027t assign select statement to non-configurable property \"compile_multilib\". This requires a small soong change to enable in most cases, please file a go/soong-bug if you\u0027d like to use a select statement here.\n```\n\nI\u0027ve taken a quick look into changing this property to be configurable however this doesn\u0027t seem to be straightforward. Because of this and the reasons previously given, I think this patch is currently the best approach to support the simulator.",
+      "parentUuid": "96be088b_e8b18446",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
