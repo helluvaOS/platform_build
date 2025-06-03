@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b99491f_3ebb9698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4122280
+      },
+      "writtenOn": "2025-06-03T08:18:40Z",
+      "side": 1,
+      "message": "Həlli üçün yeni qanun layihəsi",
+      "revId": "5ee619577717b92ad59c3ccb436f1cd85f99e1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
