@@ -12,9 +12,8 @@ public final class ExportedFlags \{
 {{ for flag in flag_elements }}
     private static boolean {flag.method_name} = false;
 {{ -endfor }} {#- end flag_elements #}
-    private ExportedFlags() \{}
 
-    private void init() \{
+    private static void init() \{
         try \{
             AconfigPackage reader = AconfigPackage.load("{package_name}");
             {{ -for namespace_with_flags in namespace_flags }}
@@ -41,11 +40,12 @@ public final class ExportedFlags \{
           return true;
         }
         {{ -endif}}  {#- end finalized_sdk_present#}
-        if (!featureFlags.isCached) \{
-            featureFlags.init();
+        if (!isCached) \{
+            init();
         }
-        return featureFlags.{flag.method_name};
+        return {flag.method_name};
     }
 {{ -endfor }}
-    private static ExportedFlags featureFlags = new ExportedFlags();
+
+    private ExportedFlags() \{}
 }
