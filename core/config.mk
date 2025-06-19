@@ -174,6 +174,7 @@ $(KATI_obsolete_var BUILDING_PVMFW_IMAGE,BUILDING_PVMFW_IMAGE is no longer used)
 $(KATI_obsolete_var BOARD_BUILD_SYSTEM_ROOT_IMAGE)
 $(KATI_obsolete_var FS_GET_STATS)
 $(KATI_obsolete_var BUILD_BROKEN_USES_SOONG_PYTHON2_MODULES)
+$(KATI_obsolete_var BUILD_BROKEN_PREBUILT_ELF_FILES)
 
 # Used to force goals to build.  Only use for conditionally defined goals.
 .PHONY: FORCE
