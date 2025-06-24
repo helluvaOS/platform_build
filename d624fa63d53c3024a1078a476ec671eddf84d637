@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec1aedc_9fb7cd88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3647445
+      },
+      "writtenOn": "2025-06-24T11:44:19Z",
+      "side": 1,
+      "message": "Tanks",
+      "revId": "d624fa63d53c3024a1078a476ec671eddf84d637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "15a2cc2d_70cee716",
         "filename": "tools/device_buildinfo.sh",
@@ -20,10 +38,10 @@
         "endChar": 47
       },
       "revId": "d624fa63d53c3024a1078a476ec671eddf84d637",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "50bf4f20_d4a75589",
         "filename": "tools/device_buildinfo.sh",
@@ -44,8 +62,7 @@
         "endChar": 47
       },
       "revId": "d624fa63d53c3024a1078a476ec671eddf84d637",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
