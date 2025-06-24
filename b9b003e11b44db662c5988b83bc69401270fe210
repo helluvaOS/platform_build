@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6c59cb_1621130f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-06-24T00:21:39Z",
+      "side": 1,
+      "message": "Hi! Thank you for this change! However, due to general usefulness of this option (e.g. for firmware binaries or other Android-adjacent binaries), I would leave this option in place. We use it internally for a variety of reasons.",
+      "revId": "b9b003e11b44db662c5988b83bc69401270fe210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
