@@ -220,6 +220,7 @@ class GeneralTestsOptimizer(OptimizedBuildTarget):
       'vts-tradefed',
       'compatibility-host-util',
       'general-tests-shared-libs',
+      'module-info',
   ])
 
   def get_build_targets_impl(self) -> set[str]:
