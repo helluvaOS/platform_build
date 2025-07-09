@@ -297,11 +297,25 @@ class GeneralTestsOptimizer(OptimizedBuildTarget):
       if os.path.exists(host_path):
         host_paths.append(host_path)
         self._collect_config_files(src_top, host_path, host_config_files)
+        manifest_path = host_path / 'test_module_config.manifest'
+        if os.path.exists(manifest_path):
+          base_module = self._get_base_module(manifest_path)
+          base_module_path = host_out_testcases / base_module
+          if os.path.exists(base_module_path):
+            host_paths.append(base_module_path)
+            self._collect_config_files(src_top, base_module_path, host_config_files)
 
       target_path = target_out_testcases / module
       if os.path.exists(target_path):
         target_paths.append(target_path)
         self._collect_config_files(src_top, target_path, target_config_files)
+        manifest_path = target_path / 'test_module_config.manifest'
+        if os.path.exists(manifest_path):
+          base_module = self._get_base_module(manifest_path)
+          base_module_path = target_out_testcases / base_module
+          if os.path.exists(base_module_path):
+            target_paths.append(base_module_path)
+            self._collect_config_files(src_top, base_module_path, target_config_files)
 
       if not os.path.exists(host_path) and not os.path.exists(target_path):
         logging.info(f'No host or target build outputs found for {module}.')
@@ -359,6 +373,12 @@ class GeneralTestsOptimizer(OptimizedBuildTarget):
 
     zip_commands.append(zip_command)
     return zip_commands
+
+  def _get_base_module(self, manifest_path: pathlib.Path) -> str:
+    """Parses a JSON string and extracts the value of the 'base' key."""
+    json_string = manifest_path.read_text()
+    data = json.loads(json_string)
+    return data['base']
 
   def _collect_config_files(
       self,
