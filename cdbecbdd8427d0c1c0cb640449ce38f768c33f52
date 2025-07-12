@@ -101,6 +101,23 @@
       "message": "Hi",
       "revId": "cdbecbdd8427d0c1c0cb640449ce38f768c33f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f90bb4_471eefe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4227971
+      },
+      "writtenOn": "2025-07-12T14:13:58Z",
+      "side": 1,
+      "message": "https://source.android.com/docs/setup/reference/repo#status",
+      "revId": "cdbecbdd8427d0c1c0cb640449ce38f768c33f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
