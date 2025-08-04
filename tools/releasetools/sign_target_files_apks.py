@@ -141,6 +141,10 @@ Usage:  sign_target_files_apks [flags] input_target_files output_target_files
   --override_apex_keys <path>
       Replace all APEX keys with this private key
 
+  --strict_cert_replacement
+      Error out if any certificate files are missing during certificate
+      replacement. If not set, only print a warning and continue.
+
   -k  (--package_key) <key>
       Key to use to sign the package (default is the value of
       default_system_dev_certificate from the input target-files's
@@ -224,6 +228,7 @@ OPTIONS.vendor_otatools = None
 OPTIONS.allow_gsi_debug_sepolicy = False
 OPTIONS.override_apk_keys = None
 OPTIONS.override_apex_keys = None
+OPTIONS.strict_cert_replacement = False
 OPTIONS.input_tmp = None
 
 
@@ -1113,6 +1118,9 @@ def ReplaceCerts(data):
         new_cert16 = base64.b16encode(
             common.ParseCertificate(new_fp.read())).decode().lower()
     except IOError as e:
+      if OPTIONS.strict_cert_replacement:
+        raise common.ExternalError(
+            "Failed to access %s.x509.pem or %s.x509.pem" % (old, new)) from e
       if OPTIONS.verbose or e.errno != errno.ENOENT:
         print("    Error accessing %s: %s.\nSkip replacing %s.x509.pem with "
               "%s.x509.pem." % (e.filename, e.strerror, old, new))
@@ -1725,6 +1733,8 @@ def main(argv):
       OPTIONS.override_apk_keys = a
     elif o == "--override_apex_keys":
       OPTIONS.override_apex_keys = a
+    elif o == "--strict_cert_replacement":
+      OPTIONS.strict_cert_replacement = True
     elif o in ("--gki_signing_key",  "--gki_signing_algorithm",  "--gki_signing_extra_args"):
       print(f"{o} is deprecated and does nothing")
     else:
@@ -1788,6 +1798,7 @@ def main(argv):
           "allow_gsi_debug_sepolicy",
           "override_apk_keys=",
           "override_apex_keys=",
+          "strict_cert_replacement",
       ],
       extra_option_handler=[option_handler, payload_signer.signer_options])
 
