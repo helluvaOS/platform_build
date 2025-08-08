@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2f04379_1329c68c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-08-08T17:52:36Z",
+      "side": 1,
+      "message": "I\u0027d like to find a solution that doesn\u0027t involve changing the global arch config in envsetup.mk when ART_USE_SIMULATOR is set.",
+      "parentUuid": "2da443e5_0683dd7b",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd88c796_23fe9645",
         "filename": "core/envsetup.mk",
         "patchSetId": 5
