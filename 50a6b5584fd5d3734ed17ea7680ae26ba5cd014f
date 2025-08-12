@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0457f30f_f6f71e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-08-12T15:51:43Z",
+      "side": 1,
+      "message": "@ccross@android.com @mythria@google.com I\u0027ve taken another look into this and I can\u0027t find another solution which doesn\u0027t act globally in this way.\n\nThe fundamental problem is that we don\u0027t want to build an x86 (32 bit) libart module as we need to link in an Arm64 context to libart when the simulator is enabled (`ART_USE_SIMULATOR\u003dtrue`). This context won\u0027t build on a 32 bit host due to the differences in pointer sizes. There are many dependencies on `libart` and `libart-simulator` so it is not possible to set either to 64 bit only with `compile_multilib: \"64\"`. Because of this we need to prevent building all modules globally as 32 bit when when the simulator is enabled.\n\n`HOST_2ND_ARCH` is set readonly so it is not possible to change this outside of `envsetup.mk` by any other makefile.\n\nI also tried setting `compile_multilib: \"64\"` on all art modules in art.go but this also failed because there are dependencies on `libart` outside of art. It might be possible to do this in `build/soong/` but again this would need to be global and would introduce a discrepancy between make and go files. I also don\u0027t think this would be good as many modules may try to overwrite `compile_multilib` themselves and this change would need to overwrite that.\n\nCould you explain why you don\u0027t want to change the HOST_2ND_ARCH in envsetup.mk? There is already an example of this for darwin which works in the same way: https://android-review.googlesource.com/c/platform/build/+/740646. I don\u0027t see an alternative solution to this to disable all 32 bit builds for the simulator. If you have any suggestions, do let me know otherwise I think this is the most reasonable solution.",
+      "parentUuid": "e2f04379_1329c68c",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd88c796_23fe9645",
         "filename": "core/envsetup.mk",
         "patchSetId": 5
