@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22732f10_cd34da37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-08-12T17:05:41Z",
+      "side": 1,
+      "message": "Can ART_USE_SIMULATOR leave the x86 variant of libart unaffected?  The modifications that I can see like https://android-review.git.corp.google.com/c/platform/art/+/2680026/14/runtime/Android.bp#548 are only affecting the x86_64 variant of libart.\n\nThe architectures are configured in a consistent way based on the host OS.  While it is definitely possible to make them change based on arbitrary other flags, that can get confusing.  And the further your config gets from the base, well tested config, the more likely it is to break due to unrelated changes.",
+      "parentUuid": "0457f30f_f6f71e55",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd88c796_23fe9645",
         "filename": "core/envsetup.mk",
         "patchSetId": 5
