@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c871ac8d_f47f59d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-08-15T11:16:32Z",
+      "side": 1,
+      "message": "I\u0027ve done some more testing with this and I\u0027ve managed to find a way for this to work. Instead of adding `-DART_USE_SIMULATOR` in `art.go` we can add `-DART_USE_SIMULATOR_INTERNAL` then in `art/libartbase/base/macros.h` we can do:\n\n\n```C++\n#if defined(ART_USE_SIMULATOR_INTERNAL) \u0026\u0026 !defined(__i386__)\n#define ART_USE_SIMULATOR 1\n#endif\n```\n\nThis slightly confusingly means that when we build with `ART_USE_SIMULATOR` we also build an x86 variant of libart, which doesn\u0027t have `ART_USE_SIMULATOR` defined, and which we will never use. I\u0027m still of the opinion that disabling 32 bit builds globally is less confusing and less brittle than building something which will never be used, however if ART ( @mythria@google.com ) and yourself ( @ccross@android.com ) are happy with this approach then I\u0027m happy to do this.",
+      "parentUuid": "22732f10_cd34da37",
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd88c796_23fe9645",
         "filename": "core/envsetup.mk",
         "patchSetId": 5
