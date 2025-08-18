@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb4650d_7b728639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882526
+      },
+      "writtenOn": "2025-08-18T15:20:53Z",
+      "side": 1,
+      "message": "Development has moved to internal since the reverted CL was merged so you\u0027ll need to push this to https://googleplex-android-review.googlesource.com.\n\nIdeally you\u0027d want to add it to your `enable_pvmfw_desktop` topic so that downstream branches don\u0027t risk getting the changes out-of-order.",
+      "revId": "8780dec84e131e5c9252696ab51523bcb0c923d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
