@@ -370,6 +370,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bf2be4_597ce176",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1894735
+      },
+      "writtenOn": "2025-08-19T13:51:34Z",
+      "side": 1,
+      "message": "Here are a couple of suggestions after discussing with Jiakai. We are not sure if they would work but maybe you could give them a try:\n\n1. There is a multilib property we change in art.go here: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:art/build/art.go;l\u003d298;drc\u003dc2c3494e6538c0f2f0d07ed089ae5ca57cff950f\nMaybe we can add an additional check there and if we are building for simulator change it to 64-bit?\n\n2. If changing the compile_multilib approach doesn\u0027t work, then we could try to get arch type in art.go via LoadHookContext-\u003eEarlyModuleContext-\u003eModule-\u003eTarget-\u003eArch. We are not sure if the information is available when the hooks are called. Maybe you could try and see if you could get this information in art.go where we add `-DART_USE_SIMULATOR` and only add it for x86_64 and not x86. If this doesn\u0027t work then we can go with the workaround you suggested with a change in macros.h",
+      "parentUuid": "92186ab2_f8f6ff50",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
