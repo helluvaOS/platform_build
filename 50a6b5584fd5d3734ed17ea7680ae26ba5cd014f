@@ -346,6 +346,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92186ab2_f8f6ff50",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1894735
+      },
+      "writtenOn": "2025-08-19T13:26:01Z",
+      "side": 1,
+      "message": "Hi Chris, I had a discussion with Jiakai and making this compile_multilib work is the preferred solution here. You mention that you tried this earlier. Was it totally not doable or was it just tedious?\n\nIf we cannot go with this approach then I think the one you suggested where we conditionally pass -DART_USE_SIMULATOR (hopefully without changes to macros.h, I am still looking for a property that we could use in art.go) could work.",
+      "parentUuid": "9d180a57_2af378ab",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
