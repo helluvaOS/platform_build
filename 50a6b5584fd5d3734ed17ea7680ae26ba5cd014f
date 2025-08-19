@@ -394,6 +394,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430af2d9_f73d89dc",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1989777
+      },
+      "writtenOn": "2025-08-19T14:53:55Z",
+      "side": 1,
+      "message": "\u003e You mention that you tried this earlier. Was it totally not doable or was it just tedious?\n\nYes, I did try this earlier and it won\u0027t work at all (the third comment [here](https://android-review.googlesource.com/c/platform/build/+/2679183/comments/2da443e5_0683dd7b) describes this best). The problem is `compile_multilib` will only be applied to a single module so will break dependencies if we try and build a 32 bit module that depends on a module that has `compile_multilib: \"64\"` set. This is the case with `libart` and `libart-simulator` when `HOST_2ND_ARCH :\u003d x86` is set; we try and build an x86 libart which has a dependency on an x86 libart-simulator which won\u0027t exist with `compile_multilib` set.\n\n\u003e There is a multilib property we change in art.go here: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:art/build/art.go;l\u003d298;drc\u003dc2c3494e6538c0f2f0d07ed089ae5ca57cff950f\n\nI can\u0027t see that link but looking at the line in source it is changing the `compile_multilib` property and that is almost exactly what I tried above.\n\nThat being said I have also been looking for alternatives and adding the cflag property in a `multilib` property does work and restricts `-DART_USE_SIMULATOR` to only being applied to 64 bit builds of art modules. This avoids needing to change `macros.h`.\n\nThanks for taking a look at this, I\u0027ll reupload this patch with the `HOST_2ND_ARCH` change removed and the other changes should be included in a reupload of https://android-review.googlesource.com/c/platform/art/+/2680028/11",
+      "parentUuid": "92186ab2_f8f6ff50",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
