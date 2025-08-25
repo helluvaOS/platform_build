@@ -418,6 +418,30 @@
       },
       "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899c809c_791611e2",
+        "filename": "core/envsetup.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1894735
+      },
+      "writtenOn": "2025-08-25T19:52:36Z",
+      "side": 1,
+      "message": "Nice! Thanks Chris!",
+      "parentUuid": "430af2d9_f73d89dc",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "50a6b5584fd5d3734ed17ea7680ae26ba5cd014f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
