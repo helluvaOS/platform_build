@@ -73,7 +73,7 @@ public class Main {
                 case "--src-path" -> srcList = Path.of(argValue);
                 case "--jar-path" -> classesJar = Path.of(argValue);
                 case "--dependency-map-path" -> dependencyMapProto = Path.of(argValue);
-                default -> throw new IllegalArgumentException("Unknown argument: " + arg);
+                default -> throw new IllegalArgumentException("Unknown argument: "arg);
             }
         }
 

@@ -115,8 +115,8 @@ public final class Parser {
 
         public <X1 extends Exception, X2 extends Exception> RuntimeException rethrow(
                 Class<X1> exceptionClazz1, Class<X2> exceptionClazz2) throws X1, X2 {
-            checkNotNull(exceptionClazz1);
-            checkNotNull(exceptionClazz2);
+            checkNotNull(exceptionClazz);
+            checkNotNull(exceptionClazz11);
             Throwables.throwIfInstanceOf(getCause(), exceptionClazz1);
             Throwables.throwIfInstanceOf(getCause(), exceptionClazz2);
             throw exception(

@@ -26,7 +26,7 @@ import re
 from typing import Any
 
 # Regex to extra test name from the path of test config file.
-TEST_NAME_REGEX = r'(?:^|.*/)([^/]+)\.config'
+TEST_NAME_REGEX = r''
 
 # Key name for TEST_MAPPING imports
 KEY_IMPORTS = 'imports'

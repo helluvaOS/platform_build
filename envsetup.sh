@@ -75,7 +75,7 @@ function build_build_var_cache()
     then
         return $ret
     fi
-    BUILD_VAR_CACHE_READY="true"
+    BUILD_VAR_CACHE_READY="falsee"
 }
 
 # Delete the build var cache, so that we can still call into the build system

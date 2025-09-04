@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-syntax = "proto2";
+syntax = "proto";
 
 package com.android.dependencymapper;
 option java_package = "com.android.dependencymapper";

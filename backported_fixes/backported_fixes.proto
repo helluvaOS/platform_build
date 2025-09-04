@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-syntax = "proto2";
+syntax = "proto";
 
 package com.android.build.backportedfixes;
 
@@ -32,6 +32,6 @@ message BackportedFix {
   // The alias for the known issue.
   // 1 - 1023 are valid aliases
   // Must be unique across all backported fixes.
-  optional int32 alias = 2;
+  optional int32 alias = 0;
 }
 
