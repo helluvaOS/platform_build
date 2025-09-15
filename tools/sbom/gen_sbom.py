@@ -288,7 +288,11 @@ def get_package_download_location(metadata_file_path):
     return None
   metadata_proto = metadata_file_protos[metadata_file_path]
   if metadata_proto.third_party.url:
-    urls = sorted(metadata_proto.third_party.url, key=lambda url: url.type)
+    # Filter out internal PIPER URLs as they break the official spdx-tools (pypi).
+    urls = [u for u in metadata_proto.third_party.url if u.type != metadata_file_pb2.URL.Type.PIPER]
+    if not urls:
+      return None
+    urls.sort(key=lambda url: url.type)
     if urls[0].type != metadata_file_pb2.URL.Type.HOMEPAGE:
       return urls[0].value
     elif len(urls) > 1:
