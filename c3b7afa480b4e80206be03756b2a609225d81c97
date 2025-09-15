@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d600263_430dc340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4335897
+      },
+      "writtenOn": "2025-09-15T15:32:45Z",
+      "side": 1,
+      "message": "Hi guys! This fix helps us generate valid SPDX docs at Volvo Cars, and we think you would want it as well.",
+      "revId": "c3b7afa480b4e80206be03756b2a609225d81c97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
