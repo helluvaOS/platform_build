@@ -115,7 +115,7 @@ class SBOMWritersTest(unittest.TestCase):
     self.sbom_doc.files.append(
       sbom_data.File(id=SPDXID_FILE3, name='/bin/file3', checksum='SHA1: 33333', concluded_license_ids=[SPDXID_LICENSE_2, SPDXID_LICENSE_3]))
     self.sbom_doc.files.append(
-      sbom_data.File(id=SPDXID_FILE4, name='file4.a', checksum='SHA1: 44444'))
+      sbom_data.File(id=SPDXID_FILE4, name='/file4.a', checksum='SHA1: 44444'))
 
     self.sbom_doc.add_relationship(sbom_data.Relationship(id1=SPDXID_FILE1,
                                                           relationship=sbom_data.RelationshipType.GENERATED_FROM,
