@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34482f24_c5d9758b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4335897
+      },
+      "writtenOn": "2025-09-19T15:19:53Z",
+      "side": 1,
+      "message": "Hello! Please review and consider merging. Rationale in the commit message.",
+      "revId": "93752d1ba5130120c7036de8d77a225b5f2125fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
