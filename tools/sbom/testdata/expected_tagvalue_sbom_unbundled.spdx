@@ -1,4 +1,4 @@
-FileName: /bin/file1.apk
+FileName: ./bin/file1.apk
 SPDXID: SPDXRef-file1
 FileChecksum: SHA1: 11111
 LicenseConcluded: NOASSERTION
