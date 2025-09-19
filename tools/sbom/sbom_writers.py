@@ -162,8 +162,9 @@ class TagValueWriter:
 
   @staticmethod
   def marshal_file(file):
+    name = ("." if file.name.startswith('/') else "./") + file.name
     tagvalues = [
-      f'{Tags.FILE_NAME}: {file.name}',
+      f'{Tags.FILE_NAME}: {name}',
       f'{Tags.SPDXID}: {file.id}',
       f'{Tags.FILE_CHECKSUM}: {file.checksum}',
     ]
@@ -363,8 +364,11 @@ class JSONWriter:
   def marshal_files(sbom_doc):
     files = []
     for f in sbom_doc.files:
+      # Path must be relative according to the 2.3 spec:
+      # https://spdx.github.io/spdx-spec/v2.3/file-information/#811-description
+      name = ("." if f.name.startswith('/') else "./") + f.name
       file = {
-        PropNames.FILE_NAME: f.name,
+        PropNames.FILE_NAME: name,
         PropNames.SPDXID: f.id
       }
       checksum = f.checksum.split(': ')
