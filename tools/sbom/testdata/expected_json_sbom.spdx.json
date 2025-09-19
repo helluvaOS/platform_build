@@ -87,7 +87,7 @@
     ],
     "files": [
         {
-            "fileName": "/bin/file1",
+            "fileName": "./bin/file1",
             "SPDXID": "SPDXRef-file1",
             "checksums": [
                 {
@@ -98,7 +98,7 @@
             "licenseConcluded": "LicenseRef-Android-Apache-2.0"
         },
         {
-            "fileName": "/bin/file2",
+            "fileName": "./bin/file2",
             "SPDXID": "SPDXRef-file2",
             "checksums": [
                 {
@@ -109,7 +109,7 @@
             "licenseConcluded": "LicenseRef-Android-License-1"
         },
         {
-            "fileName": "/bin/file3",
+            "fileName": "./bin/file3",
             "SPDXID": "SPDXRef-file3",
             "checksums": [
                 {
@@ -120,7 +120,7 @@
             "licenseConcluded": "LicenseRef-Android-License-2 OR LicenseRef-Android-License-3"
         },
         {
-            "fileName": "file4.a",
+            "fileName": "./file4.a",
             "SPDXID": "SPDXRef-file4",
             "checksums": [
                 {
