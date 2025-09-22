@@ -16,6 +16,29 @@
       "message": "Hello! Please review and consider merging. Rationale in the commit message.",
       "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1cdd65_4853401e",
+        "filename": "tools/sbom/sbom_writers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-09-22T17:54:27Z",
+      "side": 1,
+      "message": "I would prefer `f.name.removeprefix(\u0027/\u0027)`. Though ideally it would be fixed earlier in the code before it makes it to this point.\n\nAlso, deferring to Wei for an official review.",
+      "range": {
+        "startLine": 369,
+        "startChar": 13,
+        "endLine": 369,
+        "endChar": 63
+      },
+      "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
