@@ -278,13 +278,43 @@ class SignApk {
             try (ASN1InputStream bIn =
                     new ASN1InputStream(new ByteArrayInputStream(spec.getEncoded()))) {
                 pki = PrivateKeyInfo.getInstance(bIn.readObject());
+                String algOid = pki.getPrivateKeyAlgorithm().getAlgorithm().getId();
+                return KeyFactory.getInstance(algOid).generatePrivate(spec);
+            } catch (Exception e) {
+                // Failed to parse key algorithm, falling back to probing.
             }
-            String algOid = pki.getPrivateKeyAlgorithm().getAlgorithm().getId();
 
-            return KeyFactory.getInstance(algOid).generatePrivate(spec);
+            /*
+             * Fallback when PKCS#8 PrivateKeyInfo structure parsing fails,
+             * which may occur with non-standard private key formats.
+             * Attempts to parse the key using factory providers as a fallback.
+             */
+            try {
+                return loadPkcs8EncodedPrivateKey(spec);
+            } catch (InvalidKeySpecException e) {
+                throw new InvalidKeySpecException(
+                        "Failed to load PKCS #8 encoded private key from " + file, e);
+            }
         } finally {
             input.close();
         }
+    }
+
+    private static PrivateKey loadPkcs8EncodedPrivateKey(PKCS8EncodedKeySpec spec)
+            throws InvalidKeySpecException, NoSuchAlgorithmException {
+        try {
+            return KeyFactory.getInstance("RSA").generatePrivate(spec);
+        } catch (InvalidKeySpecException expected) {
+        }
+        try {
+            return KeyFactory.getInstance("EC").generatePrivate(spec);
+        } catch (InvalidKeySpecException expected) {
+        }
+        try {
+            return KeyFactory.getInstance("DSA").generatePrivate(spec);
+        } catch (InvalidKeySpecException expected) {
+        }
+        throw new InvalidKeySpecException("Not an RSA, EC, or DSA private key");
     }
 
     private static KeyStore createKeyStore(String keyStoreName, String keyStorePin) throws
