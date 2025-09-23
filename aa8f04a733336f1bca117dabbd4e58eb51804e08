@@ -63,6 +63,30 @@
       },
       "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e497ec9_67054aa7",
+        "filename": "tools/sbom/sbom_writers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 4335897
+      },
+      "writtenOn": "2025-09-23T12:17:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc34158_cf120851",
+      "range": {
+        "startLine": 369,
+        "startChar": 13,
+        "endLine": 369,
+        "endChar": 63
+      },
+      "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
