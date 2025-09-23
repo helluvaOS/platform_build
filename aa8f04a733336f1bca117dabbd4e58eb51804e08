@@ -87,6 +87,30 @@
       },
       "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9510f09d_c73a3ff3",
+        "filename": "tools/sbom/sbom_writers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2025-09-23T17:29:11Z",
+      "side": 1,
+      "message": "I meant without even the `./`. Though I see the doc mentions \"in general\" everything has the `./`, but idk if that\u0027s really part of the spec or not. Seems weird to have it always.",
+      "parentUuid": "1e497ec9_67054aa7",
+      "range": {
+        "startLine": 369,
+        "startChar": 13,
+        "endLine": 369,
+        "endChar": 63
+      },
+      "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
