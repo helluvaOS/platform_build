@@ -111,6 +111,30 @@
       },
       "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617334f0_9fcd145c",
+        "filename": "tools/sbom/sbom_writers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 4335897
+      },
+      "writtenOn": "2025-09-24T15:23:24Z",
+      "side": 1,
+      "message": "The official spdx-tools (0.8.3) seems to be ok without the leading \u0027./\u0027 so you seem to be right about it not being mandatory. Removed it in PS4.",
+      "parentUuid": "9510f09d_c73a3ff3",
+      "range": {
+        "startLine": 369,
+        "startChar": 13,
+        "endLine": 369,
+        "endChar": 63
+      },
+      "revId": "aa8f04a733336f1bca117dabbd4e58eb51804e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
