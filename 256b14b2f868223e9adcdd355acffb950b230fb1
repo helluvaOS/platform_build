@@ -629,6 +629,23 @@
       "message": "Autoreplan",
       "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb1e8ef_5dc1862c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3649253
+      },
+      "writtenOn": "2025-09-27T17:19:05Z",
+      "side": 1,
+      "message": "git pull https://android.googlesource.com/platform/build refs/changes/23/23823/1",
+      "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
