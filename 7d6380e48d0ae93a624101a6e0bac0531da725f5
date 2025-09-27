@@ -16,6 +16,23 @@
       "message": "Merge",
       "revId": "7d6380e48d0ae93a624101a6e0bac0531da725f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26e6d9f_073e6ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3415430
+      },
+      "writtenOn": "2025-09-27T18:26:22Z",
+      "side": 1,
+      "message": "g/n",
+      "revId": "7d6380e48d0ae93a624101a6e0bac0531da725f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
