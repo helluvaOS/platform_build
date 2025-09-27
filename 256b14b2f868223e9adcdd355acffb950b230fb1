@@ -646,6 +646,23 @@
       "message": "git pull https://android.googlesource.com/platform/build refs/changes/23/23823/1",
       "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6db04a_a12b7a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3415430
+      },
+      "writtenOn": "2025-09-27T18:21:25Z",
+      "side": 1,
+      "message": "g/n",
+      "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
