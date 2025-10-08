@@ -288,9 +288,11 @@ def AddSystem(output_zip, recovery_img=None, boot_img=None):
 
   board_uses_vendorimage = OPTIONS.info_dict.get(
       "board_uses_vendorimage") == "true"
+  allow_non_ab = OPTIONS.info_dict.get("allow_non_ab") == "true"
 
   if (OPTIONS.rebuild_recovery and not board_uses_vendorimage and
-          recovery_img is not None and boot_img is not None):
+          recovery_img is not None and boot_img is not None and
+          allow_non_ab):
     logger.info("Building new recovery patch on system at system/vendor")
     common.MakeRecoveryPatch(OPTIONS.input_tmp, output_sink, recovery_img,
                              boot_img, info_dict=OPTIONS.info_dict)
@@ -337,9 +339,11 @@ def AddVendor(output_zip, recovery_img=None, boot_img=None):
 
   board_uses_vendorimage = OPTIONS.info_dict.get(
       "board_uses_vendorimage") == "true"
+  allow_non_ab = OPTIONS.info_dict.get("allow_non_ab") == "true"
 
   if (OPTIONS.rebuild_recovery and board_uses_vendorimage and
-          recovery_img is not None and boot_img is not None):
+          recovery_img is not None and boot_img is not None and
+          allow_non_ab):
     logger.info("Building new recovery patch on vendor")
     common.MakeRecoveryPatch(OPTIONS.input_tmp, output_sink, recovery_img,
                              boot_img, info_dict=OPTIONS.info_dict)

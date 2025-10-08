@@ -43,8 +43,8 @@ def main(argv):
                                          input_dir, "RECOVERY")
   boot_img = common.GetBootableImage("boot.img", "boot.img",
                                      input_dir, "BOOT")
-
-  if not recovery_img or not boot_img:
+  allow_non_ab = OPTIONS.info_dict.get("allow_non_ab") == "true"
+  if not recovery_img or not boot_img or not allow_non_ab:
     sys.exit(0)
 
   board_uses_vendorimage = OPTIONS.info_dict.get(
