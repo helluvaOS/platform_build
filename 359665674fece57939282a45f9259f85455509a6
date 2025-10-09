@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1717ea_beb2b6c9",
+        "filename": "tests/run.rbc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 4384593
+      },
+      "writtenOn": "2025-10-09T05:00:57Z",
+      "side": 0,
+      "message": "Ss\nJj2",
+      "revId": "359665674fece57939282a45f9259f85455509a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
