@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569eecb4_d249b5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4368831
+      },
+      "writtenOn": "2025-10-10T02:00:03Z",
+      "side": 1,
+      "message": "Borrar pay joy",
+      "revId": "1eaa6102f181db444a406b93698f4624b95dc54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
