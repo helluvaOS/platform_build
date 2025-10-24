@@ -44,6 +44,14 @@ else
 $(check_elf_files_stamp): PRIVATE_MAX_PAGE_SIZE :=
 endif
 
+ifeq ($(ENABLE_ELF_ARCH_CHECK),true)
+# Expected arch/bitness for this module variant (TARGET_2ND_* aware).
+# TARGET_ARCH / TARGET_2ND_ARCH expands to: arm | arm64 | x86 | x86_64
+$(check_elf_files_stamp): PRIVATE_EXPECTED_ELF_ARCH := $($(my_prefix)$(LOCAL_2ND_ARCH_VAR_PREFIX)ARCH)
+# Map arch to 32/64 for --expect-class
+$(check_elf_files_stamp): PRIVATE_EXPECTED_ELF_CLASS := $(if $(filter arm64 x86_64,$(PRIVATE_EXPECTED_ELF_ARCH)),64,32)
+endif
+
 $(check_elf_files_stamp): $(my_prebuilt_src_file) $(my_check_elf_file_shared_lib_files) $(CHECK_ELF_FILE) $(LLVM_READOBJ)
 	@echo Check prebuilt ELF binary: $<
 	$(hide) mkdir -p $(dir $@)
@@ -51,6 +59,8 @@ $(check_elf_files_stamp): $(my_prebuilt_src_file) $(my_check_elf_file_shared_lib
 	$(hide) $(CHECK_ELF_FILE) \
 	    --skip-bad-elf-magic \
 	    --skip-unknown-elf-machine \
+	    $(if $(filter true, $(ENABLE_ELF_ARCH_CHECK)), --expect-arch=$(PRIVATE_EXPECTED_ELF_ARCH)) \
+	    $(if $(filter true, $(ENABLE_ELF_ARCH_CHECK)), --expect-class=$(PRIVATE_EXPECTED_ELF_CLASS)) \
 	    $(if $(PRIVATE_MAX_PAGE_SIZE),--max-page-size=$(PRIVATE_MAX_PAGE_SIZE)) \
 	    $(if $(PRIVATE_SONAME),--soname $(PRIVATE_SONAME)) \
 	    $(foreach l,$(PRIVATE_SHARED_LIBRARY_FILES),--shared-lib $(l)) \

@@ -46,6 +46,13 @@ _32_BIT_MACHINES = {_EM_386, _EM_ARM}
 _64_BIT_MACHINES = {_EM_X86_64, _EM_AARCH64}
 _KNOWN_MACHINES = _32_BIT_MACHINES | _64_BIT_MACHINES
 
+_MACHINE_TO_ARCH = {
+    _EM_ARM: "arm",
+    _EM_AARCH64: "arm64",
+    _EM_386: "x86",
+    _EM_X86_64: "x86_64",
+}
+
 # ELF header struct
 _ELF_HEADER_STRUCT = (
   ('ei_magic', '4s'),
@@ -443,6 +450,30 @@ class Checker(object):
                   .format(self._file_under_test.dt_soname, soname))
       sys.exit(2)
 
+  def check_elf_architecture(self, expected_arch, expected_class):
+    def report_error(message):
+        self._error(message)
+        self._note('Hint: Ensure the prebuilt binary matches the target architecture.')
+        self._note('If this is intentional, you can bypass the check with:')
+        self._note('  Android.bp: check_elf_files: false,')
+        self._note('  Android.mk: LOCAL_CHECK_ELF_FILES := false')
+        self._note('  Target mk: ENABLE_ELF_ARCH_CHECK := false')
+        sys.exit(2)
+
+    e_machine = self._file_under_test.header.e_machine
+    actual_arch = _MACHINE_TO_ARCH.get(e_machine)
+    if expected_arch and actual_arch != expected_arch:
+        report_error(
+            "ELF machine/arch mismatch: expected '{}', got '{}' (e_machine={})"
+            .format(expected_arch, actual_arch or "unknown", e_machine)
+        )
+
+    actual_class = '64' if self._file_under_test.header.ei_class == 2 else '32'
+    if expected_class and actual_class != expected_class:
+        report_error(
+            "ELF class (bitness) mismatch: expected '{}-bit', got '{}-bit'"
+            .format(expected_class, actual_class)
+        )
 
   def check_dt_needed(self, system_shared_lib_names):
     """Check whether all DT_NEEDED entries are specified in the build
@@ -593,6 +624,11 @@ def _parse_args():
   parser.add_argument('--llvm-readobj',
                       help='Path to the llvm-readobj executable')
 
+  parser.add_argument('--expect-arch',
+                      help='Expected target arch for the ELF (derived from build variant)')
+  parser.add_argument('--expect-class',
+                      help='Expected ELF class (32/64-bit) derived from build variant')
+
   return parser.parse_args()
 
 
@@ -615,6 +651,7 @@ def main():
     checker.check_dt_soname(args.soname)
 
   checker.check_dt_needed(args.system_shared_lib)
+  checker.check_elf_architecture(args.expect_arch, args.expect_class)
 
   if args.max_page_size:
     checker.check_max_page_size(args.max_page_size)
