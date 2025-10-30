@@ -87,6 +87,9 @@ def CopyItems(from_dir, to_dir, copy_item_list):
 
 def GetTargetFilesItems(target_files_zipfile_or_dir):
   """Gets a list of target files items."""
+  if not os.path.exists(target_files_zipfile_or_dir):
+      raise ValueError('cannot access target files \'%s\': file or directory does not exist.' % target_files_zipfile_or_dir)
+
   if zipfile.is_zipfile(target_files_zipfile_or_dir):
     with zipfile.ZipFile(target_files_zipfile_or_dir, allowZip64=True) as fz:
       return fz.namelist()
@@ -99,7 +102,7 @@ def GetTargetFilesItems(target_files_zipfile_or_dir):
           for item in dirs + files)
     return item_list
   else:
-    raise ValueError('Target files should be either zipfile or directory.')
+    raise ValueError('Target files \'%s\' should be either zipfile or directory.' % target_files_zipfile_or_dir)
 
 
 def CollectTargetFiles(input_zipfile_or_dir, output_dir, item_list=None):
