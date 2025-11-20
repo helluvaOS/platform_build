@@ -16,6 +16,23 @@
       "message": "would you please help the review this patch?",
       "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b397f4d_78a70219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2025-11-20T22:40:55Z",
+      "side": 1,
+      "message": "Apologies for the delay, the change looks good to me, but I can only +1 in this branch.",
+      "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
