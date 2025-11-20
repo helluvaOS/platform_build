@@ -33,6 +33,70 @@
       "message": "Apologies for the delay, the change looks good to me, but I can only +1 in this branch.",
       "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6e8653_90edf596",
+        "filename": "tools/signapk/src/com/android/signapk/SignApk.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2025-11-20T22:43:44Z",
+      "side": 1,
+      "message": "Ultra-nit: There should be a space between `}` and `catch`.",
+      "range": {
+        "startLine": 283,
+        "startChar": 12,
+        "endLine": 283,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f561f6c9_fea3ab0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/signapk/src/com/android/signapk/SignApk.java",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "            } catch (Exception e) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d508d9a0_39228633",
+        "filename": "tools/signapk/src/com/android/signapk/SignApk.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2025-11-20T22:43:44Z",
+      "side": 1,
+      "message": "Nit: this should fail silently and rely on the exception thrown below if an invalid key type is provided.",
+      "range": {
+        "startLine": 284,
+        "startChar": 16,
+        "endLine": 284,
+        "endChar": 94
+      },
+      "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
