@@ -97,6 +97,30 @@
       },
       "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7320895a_555fcd0a",
+        "filename": "tools/signapk/src/com/android/signapk/SignApk.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2025-11-21T21:07:15Z",
+      "side": 1,
+      "message": "Without the previous catch, won\u0027t an exception from the call to `generatePrivate` fall through to the `finally` block below and skip the new `loadPcks8EncodedPrivateKey` call that was added?",
+      "parentUuid": "d508d9a0_39228633",
+      "range": {
+        "startLine": 284,
+        "startChar": 16,
+        "endLine": 284,
+        "endChar": 94
+      },
+      "revId": "3daf678ae1fd5815a927f98816f8e9e2ed572216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
