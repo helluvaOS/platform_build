@@ -16,6 +16,47 @@
       "message": "Thanks for the updates. I can only +1, but the updates LGTM.",
       "revId": "e41cf1d539af944310642f605c9107a664d1423e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690aa57b_1aaf36d0",
+        "filename": "tools/signapk/src/com/android/signapk/SignApk.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2025-12-01T23:51:36Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to log anything for this failure since it will still attempt with the the fallback below, but I\u0027m open to thoughts here.",
+      "range": {
+        "startLine": 284,
+        "startChar": 16,
+        "endLine": 284,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67115893_56336781",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/signapk/src/com/android/signapk/SignApk.java",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "                // Failed to parse key algorithm, falling back to probing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e41cf1d539af944310642f605c9107a664d1423e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
