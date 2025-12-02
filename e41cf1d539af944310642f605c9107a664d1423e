@@ -57,6 +57,30 @@
       ],
       "revId": "e41cf1d539af944310642f605c9107a664d1423e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536d778f_eacc6a2b",
+        "filename": "tools/signapk/src/com/android/signapk/SignApk.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 3896309
+      },
+      "writtenOn": "2025-12-02T02:59:52Z",
+      "side": 1,
+      "message": "Okay,I accepted your suggestion, it looks no failure here. Fix applied.",
+      "parentUuid": "690aa57b_1aaf36d0",
+      "range": {
+        "startLine": 284,
+        "startChar": 16,
+        "endLine": 284,
+        "endChar": 103
+      },
+      "revId": "e41cf1d539af944310642f605c9107a664d1423e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
