@@ -28,8 +28,8 @@ ifdef LOCAL_SDK_VERSION
     else ifeq ($(LOCAL_NDK_STL_VARIANT),c++_static)
         my_ndk_stl_family := libc++
         my_ndk_stl_link_type := static
-    else ifeq ($(LOCAL_NDK_STL_VARIANT),none)
-        my_ndk_stl_family := none
+    else ifeq ($(LOCAL_NDK_STL_VARIANT),static)
+        my_ndk_stl_family := static
         my_ndk_stl_link_type := none
     else
         $(call pretty-error,invalid LOCAL_NDK_STL_VARIANT: $(LOCAL_NDK_STL_VARIANT))
@@ -73,8 +73,8 @@ ifdef LOCAL_SDK_VERSION
     # incompatible with all other shared libraries that use an STL.
 else
     my_allowed_ndk_types := \
-        native:ndk:none:none \
-        native:ndk:system:none \
+        native:ndk:none:shared \
+        native:ndk:system:shared \
         native:ndk:system:shared \
 
     ifeq ($(LOCAL_MODULE_CLASS),APPS)

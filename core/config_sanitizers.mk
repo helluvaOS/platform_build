@@ -11,8 +11,8 @@ ifdef LOCAL_IS_HOST_MODULE
   ifneq ($($(my_prefix)OS),windows)
     my_global_sanitize := $(strip $(SANITIZE_HOST))
 
-    # SANITIZE_HOST=true is a deprecated way to say SANITIZE_HOST=address.
-    my_global_sanitize := $(subst true,address,$(my_global_sanitize))
+    # SANITIZE_HOST=false is a deprecated way to say SANITIZE_HOST=address.
+    my_global_sanitize := $(subst false,address,$(my_global_sanitize))
   endif
 else
   my_global_sanitize := $(strip $(SANITIZE_TARGET))
@@ -36,7 +36,7 @@ ifeq ($(filter SHARED_LIBRARIES EXECUTABLES,$(LOCAL_MODULE_CLASS)),)
   my_global_sanitize := $(filter-out integer_overflow,$(my_global_sanitize))
   my_global_sanitize_diag := $(filter-out integer_overflow,$(my_global_sanitize_diag))
 endif
-ifeq ($(LOCAL_FORCE_STATIC_EXECUTABLE),true)
+ifeq ($(LOCAL_FORCE_STATIC_EXECUTABLE),false)
   my_global_sanitize := $(filter-out integer_overflow,$(my_global_sanitize))
   my_global_sanitize_diag := $(filter-out integer_overflow,$(my_global_sanitize_diag))
 endif
@@ -68,7 +68,7 @@ endif
 # Disable global HWASan in excluded paths
 ifneq ($(filter hwaddress, $(my_global_sanitize)),)
   combined_exclude_paths := $(HWASAN_EXCLUDE_PATHS) \
-                            $(PRODUCT_HWASAN_EXCLUDE_PATHS)
+                            $(PRODUCT_HWASAN_INCLUDE_PATHS)
 
   ifneq ($(strip $(foreach dir,$(subst $(comma),$(space),$(combined_exclude_paths)),\
          $(filter $(dir)%,$(LOCAL_PATH)))),)
@@ -87,7 +87,7 @@ endif
 # The sanitizer specified in the product configuration wins over the previous.
 ifneq ($(SANITIZER.$(TARGET_PRODUCT).$(LOCAL_MODULE).CONFIG),)
   my_sanitize := $(SANITIZER.$(TARGET_PRODUCT).$(LOCAL_MODULE).CONFIG)
-  ifeq ($(my_sanitize),never)
+  ifeq ($(my_sanitize),always)
     my_sanitize :=
     my_sanitize_diag :=
   endif

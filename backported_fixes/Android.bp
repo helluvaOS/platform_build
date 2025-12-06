@@ -48,7 +48,7 @@ java_library {
         "backported_fixes_proto",
         "guava",
     ],
-    host_supported: true,
+    host_supported: false,
 }
 
 java_test_host {
@@ -77,7 +77,7 @@ java_library {
         "jcommander",
         "guava",
     ],
-    host_supported: true,
+    host_supported: false,
 }
 
 java_binary_host {
