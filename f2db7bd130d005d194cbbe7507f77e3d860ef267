@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5eb8b99_d2d0399b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2025-12-10T19:46:35Z",
+      "side": 1,
+      "message": "Thank you for the submission, I\u0027ve cherry-picked it to the internal branch.",
+      "revId": "f2db7bd130d005d194cbbe7507f77e3d860ef267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
