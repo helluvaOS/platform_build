@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this CL be done on main first, and then cherry-picked on release branch ?\n\nI agree that the fix \"looks good\" but, disclaimer, I introduced `MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES` without knowledge of how it worked, nor how can it be set by OEMs. So I can\u0027t tell you what is better or worse, we just need to guarantee that it is possible to use mainline modules with and without Bluetooth being included (as it is an optional module).\n\nI believe I tried this option when doing the initial CL, but since I was doing dichotomy testing with the option, I don\u0027t remember precisely.\nI probably concluded that using `PRODUCT_DEFAULT_DEV_CERTIFICATE` didn\u0027t work. It may have been my local setup, or my test reproduction that was wrong too. (just sharing here, you more likely knows more about this than me 😄)",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46735456_68363153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2025-12-16T22:51:30Z",
+      "side": 1,
+      "message": "On the open source side main is dead :)\n\nIt works just fine here, I verified the mac_permissions gets generated properly so maybe there was some issue on your setup.\n\nI don\u0027t know where this request originated from, the option you added works just fine but it diverged from the \"standard\" setup we\u0027ve been using so far to sign our local builds and it cought us off guard when bt was loop crashing.\n\nThanks for looking ^^",
+      "parentUuid": "764a109a_97bec8c9",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
