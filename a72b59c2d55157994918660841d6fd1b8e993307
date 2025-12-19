@@ -34,6 +34,24 @@
       "parentUuid": "764a109a_97bec8c9",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e34ef77_f4939769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2025-12-19T17:02:35Z",
+      "side": 1,
+      "message": "\u003e On the open source side main is dead :)\n\nOh.. right, I didn\u0027t realized this wasn\u0027t an internal contribution.\n\n--------\n\nI tried this CL and unfortunately, it doesn\u0027t work out of the box and I can\u0027t merge it as is.\nMy short term recommendation for you is to define `PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES` the same way you are defining `PRODUCT_DEFAULT_DEV_CERTIFICATE` (you may want one directory higher in the tree)\n\n--------\n\nWhy it doesn\u0027t work:\nI need to take into consideration the following existing build setup:\n* Partner or internal using mainline module + bluetooth module\n  everything use MAINLINE_SEPOLICY_DEV_CERTIFICATES, should work already\n* Partner or internal using mainline module without bluetooth (since Bluetooth is still an optional module)\n  for test build, the current behavior is correct, for release, removing Bluetooth require to manually opt-out defining PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES\n\nI am wondering if the following could be an interesting addition, to transparently let people opting-out:\n```\nelse ifneq ($(dir $(DEFAULT_SYSTEM_DEV_CERTIFICATE)),$(MAINLINE_SEPOLICY_DEV_CERTIFICATES))\n  # Priority 3: Use Default System cert if it differs from the Mainline Sepolicy cert\n  MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES  :\u003d $(dir $(DEFAULT_SYSTEM_DEV_CERTIFICATE))\n```\n\nBut in the case of internal test build, the DEFAULT_SYSTEM_DEV_CERTIFICATE  is the same as MAINLINE_SEPOLICY_DEV_CERTIFICATES, (that is probably a shortcut taken but that also allow development on \u0027mainline modules built from source\u0027 which is not something publicly available). In this condition, if `MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES` is set to the default, it will be the same as mainline which would not be correct :(\n\nIt seems in your case you are either trying to:\n* 1/ build with mainline module (aka you are defnining `PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES` ?) but without Bluetooth\n* 2/ build without any mainline module\n\nIf 1/ My suggestion above should work (short term, you define a bluetooth cert explicitly, long term, maybe the workaround I suggest could help)\nIf 2/ -\u003e you would be the first to reach to me about such need, I do not know yet how to detect a build that has no mainline at all. I guess I could check one of the mandatory module and if it is missing, apply the default ?\n\n\nLet me know what you think !",
+      "parentUuid": "46735456_68363153",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
