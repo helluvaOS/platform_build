@@ -52,6 +52,24 @@
       "parentUuid": "46735456_68363153",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf310f4_a0fc64c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2025-12-19T22:32:29Z",
+      "side": 1,
+      "message": "We\u0027re building AOSP with no partner bits, so no prebuilt modules of sort, plain bp4a configuration that ships the com.android.bt apex module.\nThe sign setup for dev-keys we\u0027re using is here https://github.com/LineageOS/scripts/tree/main/lineage-priv-template\n\nI started digging a bit more and I think AOSP works by mere chance?\n\nWhen com.android.bluetooth.certificate, used to sign Bluetooth.apk, was added inside packages/modules/Bluetooth instead of generating new keys (as mentioned in the commit message...), they were simply copied over from build/make/target/product/security (sha1sum matches).\n\nBefore your change mac_permissions.xml used $MAINLINE_SEPOLICY_DEV_CERTIFICATES/bluetooth.x509.pem to generate the bluetooth entry, and if no extra flags were set it would use build/make/target/product/security/bluetooth.*\n\nThis problem was noticed early on by NXP and we\u0027ve been applying their fix since ever as seen here https://github.com/LineageOS/android_packages_modules_Bluetooth/commit/df60ea0780fc28a242202bf250adffeffab23747 (maybe I should\u0027ve searched before...)\n\nWith this change in place that starts using the \"bluetooth\" cert, the certificate used by both mac_permissions generation and Bluetooth.apk signing is aligned, and it also works in case PRODUCT_DEFAULT_DEV_CERTIFICATE is set by the logic above this block.\n\nAfter https://cs.android.com/android/_/android/platform/build/+/5010d6a75659741b43e03abc1cb07be682a27769 we\u0027re now back to square one, with PRODUCT_DEFAULT_DEV_CERTIFICATE set we would use the new cert to sign Bluetooth.apk but the logic for mac_permissions generation doesn\u0027t use PRODUCT_DEFAULT_DEV_CERTIFICATE and it wreaks havoc.\n\nSo in the end this this all a weird combinations of issues both in AOSP and our side by picking the NXP change.\n\nAOSP should use a single source of truth for the bluetooth certificate.\n\nOnce that\u0027s solved I think finding a proper solution for this issue is possible, probably low hanging fruit, but better than nothing ^^",
+      "parentUuid": "9e34ef77_f4939769",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
