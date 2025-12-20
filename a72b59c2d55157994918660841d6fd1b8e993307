@@ -88,6 +88,24 @@
       "parentUuid": "9bf310f4_a0fc64c4",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de4760d_c9df041d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2025-12-20T22:34:47Z",
+      "side": 1,
+      "message": "Didn\u0027t verify the logic, but after a quick glance it seems to match my expectations as a no mainline user ;)\n\nAnd the mainline side also looks good from what I remember the packages to be named (at least on V, don\u0027t have any partner bits from B)",
+      "parentUuid": "13f3e179_43e10e17",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
