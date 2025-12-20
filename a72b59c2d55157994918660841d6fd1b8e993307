@@ -70,6 +70,24 @@
       "parentUuid": "9e34ef77_f4939769",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f3e179_43e10e17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2025-12-20T22:19:44Z",
+      "side": 1,
+      "message": "Mmmmm very interesting background. Thanks for digging and sharing!\n\nIt seems that the immediate issue you faced is resolved thanks to [your commit](https://github.com/LineageOS/scripts/commit/8012f03d175cd2d8dc693e31acd755ff7c363c14) in Lineage. (Thank you for that).\n\n---\n\nI made the CL with the intent of unblocking partner that have mainline modules without the Bluetooth module, by adding a configuration. I can see how the default fallback of the property is annoying for AOSP...\n\nAnd by looking at the lineage link you gave, I realize that my suggestion of adding the `ifneq` would not work since mainline is not used at all !\n\n\u003e AOSP should use a single source of truth for the bluetooth certificate.\n\nAgree, but the root of the issue is to differentiate between:\n* AOSP\n* AOSP + partial mainline\n* AOSP + full mainline.\n\nThis issue will disappear once Bluetooth join the list of mandatory modules. as we would always define bluetooth as using MAINLINE_SEPOLICY_DEV_CERTIFICATES\n\nIn the meantime, what do you think of the following logic piece:\n```\n# Certificate for the Bluetooth sepolicy context\nifdef PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES\n  # Priority 1: Use the product specific variable if defined\n  MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES  :\u003d $(PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES)\nelse ifneq (,$(filter com.google.android.bt com.google.android.bt_compressed com.google.android.go.bt,$(PRODUCT_PACKAGES)))\n  # Priority 2: Use Mainline Sepolicy cert if the Bluetooth module is detected\n  MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES  :\u003d $(MAINLINE_SEPOLICY_DEV_CERTIFICATES)\nelse ifeq (,$(filter com.google.android.art com.google.android.art_compressed com.google.android.go.art,$(PRODUCT_PACKAGES)))\n  # Priority 3: AOSP / No-Mainline Detection\n  # If NO ART module package is found, we assume this is a legacy/AOSP build without mainline support.\n  # In this case, use the directory of the default system dev certificate.\n  MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES :\u003d $(dir $(DEFAULT_SYSTEM_DEV_CERTIFICATE))\nelse\n  # Priority 4: Fallback\n  # We have some mainline modules (ART exists), but without the Bluetooth module.\n  # Use the standard testkey directory.\n  MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES :\u003d $(dir build/make/target/product/security/testkey)\nendif\n```",
+      "parentUuid": "9bf310f4_a0fc64c4",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
