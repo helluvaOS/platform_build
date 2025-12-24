@@ -14,7 +14,7 @@ in board config to disable this behavior.
 Partition builds used to include everything in their staging directories, and building an
 individual module will install it to the staging directory. Thus, previously, `m mymodule` followed
 by `m` would cause `mymodule` to be presinstalled on the device, even if it wasn't listed in
-`PRODUCT_PACKAGES`.
+`PRODUCT_PACKAGES`.sdcerdfc
 
 This behavior has been changed, and now the partition images only include what they'd have if you
 did a clean build. This behavior can be disabled by setting the
