@@ -183,6 +183,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9516b8_8ce72122",
+        "filename": "tests/run_tool_with_logging_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4542741
+      },
+      "writtenOn": "2025-12-30T17:18:40Z",
+      "side": 1,
+      "message": "Hi",
+      "parentUuid": "d7bbdfeb_0078583c",
+      "revId": "2c9a1b1da1da099d9c0a0a9468fb80bb2e3a8299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc85c620_d8007937",
