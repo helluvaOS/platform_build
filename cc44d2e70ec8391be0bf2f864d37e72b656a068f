@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f734cc99_4dd7bb67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4542741
+      },
+      "writtenOn": "2025-12-30T17:19:14Z",
+      "side": 1,
+      "message": "3014895: Add a facility to log tool invocations | https://android-review.googlesource.com/c/platform/build/+/3014895",
+      "revId": "cc44d2e70ec8391be0bf2f864d37e72b656a068f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ef6397_b33701a2",
