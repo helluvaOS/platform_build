@@ -16,6 +16,23 @@
       "message": "Borrar pay joy",
       "revId": "1eaa6102f181db444a406b93698f4624b95dc54f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e5338d_fed4d312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4545453
+      },
+      "writtenOn": "2026-01-03T01:22:00Z",
+      "side": 1,
+      "message": "23823: Switch back to mksh as the default | https://android-review.googlesource.com/c/platform/build/+/23823",
+      "revId": "1eaa6102f181db444a406b93698f4624b95dc54f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
