@@ -142,6 +142,24 @@
       "parentUuid": "c45b8b96_79003ae5",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e58297_99dfaa66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2026-01-09T22:22:22Z",
+      "side": 1,
+      "message": "I merged the improved certificate selector from my previous comment.\n\nBut I can\u0027t do it on this branch as this is read only.\n\nSo next release will see the option available",
+      "parentUuid": "c103cd88_208c6dfa",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
