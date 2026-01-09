@@ -124,6 +124,24 @@
       "parentUuid": "8de4760d_c9df041d",
       "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c103cd88_208c6dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081223
+      },
+      "writtenOn": "2026-01-09T21:46:22Z",
+      "side": 1,
+      "message": "Let me know if something has changed, we\u0027ll keep using the NXP change + I\u0027ll probably end up also picking this change to ensure the cert is aligned.\nOur signing template will support both usecases just in case.\n\nThanks for taking a look anyways.",
+      "parentUuid": "c45b8b96_79003ae5",
+      "revId": "a72b59c2d55157994918660841d6fd1b8e993307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
