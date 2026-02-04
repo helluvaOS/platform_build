@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7547557d_e91eefd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1005973
+      },
+      "writtenOn": "2026-02-04T06:10:30Z",
+      "side": 1,
+      "message": "Hi, I\u0027ve uploaded a patch to fix the C/C++ wrapper chain issue when both USE_RBE and USE_CCACHE are enabled. This change ensures ccache functions properly by avoiding the \"ccache rewrapper\" sequence which causes cache misses. Could you please take a look?\nAlso, if there are other team members who should review this, please feel free to add them. Thanks!",
+      "revId": "286dea00d6c5f41b8069ddd84aa201261c19bac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
