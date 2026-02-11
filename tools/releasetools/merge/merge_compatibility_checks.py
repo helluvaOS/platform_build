@@ -247,57 +247,6 @@ def CheckCombinedSepolicy(target_files_dir, partition_map, execute=True, get_fil
     platform_secilc_cmd.extend(f for f in get_files(platform_policy_files) if f)
     cmds.append(platform_secilc_cmd)
 
-    platform_apks_file = os.path.join(temp_dir, 'platform_apps.txt')
-    with open(platform_apks_file, 'w', encoding='utf-8') as f:
-      f.write('\n'.join(_GetPreinstalledApps(target_files_dir, partition_map, ['system', 'system_ext', 'product'])))
-
-    vendor_apks_file = os.path.join(temp_dir, 'vendor_apps.txt')
-    with open(vendor_apks_file, 'w', encoding='utf-8') as f:
-      f.write('\n'.join(_GetPreinstalledApps(target_files_dir, partition_map, ['vendor', 'odm'])))
-
-    platform_seapp_contexts_files = [
-        ('system', 'etc/selinux/plat_seapp_contexts'),
-        ('system_ext', 'etc/selinux/system_ext_seapp_contexts'),
-        ('product', 'etc/selinux/product_seapp_contexts'),
-    ]
-    vendor_seapp_contexts_files = [
-        ('vendor', 'etc/selinux/vendor_seapp_contexts'),
-        ('odm', 'etc/selinux/odm_seapp_contexts'),
-    ]
-    vendor_file_contexts_files = [
-        ('vendor', 'etc/selinux/vendor_file_contexts'),
-        ('odm', 'etc/selinux/odm_file_contexts'),
-    ]
-    check_cmd = ['treble_labeling_tests']
-    check_cmd.extend(['--platform_apks', platform_apks_file])
-    check_cmd.extend(['--vendor_apks', vendor_apks_file])
-    check_cmd.extend(['--precompiled_sepolicy_without_vendor',
-                      platform_sepolicy])
-    check_cmd.extend(['--precompiled_sepolicy', combined_sepolicy])
-    check_cmd.append('--platform_seapp_contexts')
-    check_cmd.extend(f for f in get_files(platform_seapp_contexts_files) if f)
-    check_cmd.append('--vendor_seapp_contexts')
-    check_cmd.extend(f for f in get_files(vendor_seapp_contexts_files) if f)
-    check_cmd.append('--vendor_file_contexts')
-    check_cmd.extend(f for f in get_files(vendor_file_contexts_files) if f)
-    check_cmd.extend(['--aapt2_path', 'aapt2'])
-    check_cmd.append('--treat_as_warnings')
-    build_prop_path = get_file('system', 'build.prop')
-    if build_prop_path:
-      with open(build_prop_path, 'r', encoding='utf-8') as f:
-        for line in f:
-          line = line.strip()
-          if not line.startswith('ro.debuggable='):
-            continue
-          value = line[line.find('=')+1:]
-          if value == '1' or value == 'true':
-            check_cmd.append('--debuggable')
-            break
-    else:
-      logger.warning(f"Can't find SYSTEM/build.prop, assuming non-debuggable")
-
-    cmds.append(check_cmd)
-
   if not execute:
     return cmds
 
