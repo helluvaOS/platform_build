@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac9f5db_dafbdcd5",
+        "filename": "core/build_id.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4670338
+      },
+      "writtenOn": "2026-02-27T20:03:00Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "revId": "101bcde2d647ed2277180a3166559f065ff04334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
