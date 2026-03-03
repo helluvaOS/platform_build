@@ -351,7 +351,7 @@ def CopyNamedFileContexts(framework_meta_dir, vendor_meta_dir, merged_meta_dir):
 
 
 def UpdateCareMapImageSizeProps(images_dir):
-  """Sets <partition>_image_size props in misc_info.
+  """Sets <partition>_size props in misc_info.
 
   add_images_to_target_files uses these props to generate META/care_map.pb.
   Regenerated images will have this property set during regeneration.
@@ -367,4 +367,4 @@ def UpdateCareMapImageSizeProps(images_dir):
           OPTIONS.merged_misc_info, partition)
       verity_image_builder = verity_utils.CreateVerityImageBuilder(image_props)
       image_size = verity_image_builder.CalculateMaxImageSize(partition_size)
-      OPTIONS.merged_misc_info['{}_image_size'.format(partition)] = image_size
+      OPTIONS.merged_misc_info['{}_size'.format(partition)] = image_size
