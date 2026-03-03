@@ -367,4 +367,4 @@ def UpdateCareMapImageSizeProps(images_dir):
           OPTIONS.merged_misc_info, partition)
       verity_image_builder = verity_utils.CreateVerityImageBuilder(image_props)
       image_size = verity_image_builder.CalculateMaxImageSize(partition_size)
-      OPTIONS.merged_misc_info['{}_image_size'.format(partition)] = image_size
+      OPTIONS.merged_misc_info['{}_size'.format(partition)] = image_size
