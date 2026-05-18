@@ -49,6 +49,7 @@ NVD_CPE23 = 'NVD-CPE2.3:'
 ISSUE_NO_METADATA = 'No metadata generated in Make for installed files:'
 ISSUE_NO_METADATA_FILE = 'No METADATA file found for installed file:'
 ISSUE_METADATA_FILE_INCOMPLETE = 'METADATA file incomplete:'
+ISSUE_METADATA_PARSE_ERROR = 'Failed to parse METADATA file:'
 ISSUE_UNKNOWN_SECURITY_TAG_TYPE = 'Unknown security tag type:'
 ISSUE_INSTALLED_FILE_NOT_EXIST = 'Non-existent installed files:'
 ISSUE_NO_MODULE_FOUND_FOR_STATIC_DEP = 'No module found for static dependency files:'
@@ -455,8 +456,13 @@ def report_metadata_file(metadata_file_path, installed_file_metadata, report):
             metadata_file_path + '/METADATA'))
 
     package_metadata = metadata_file_pb2.Metadata()
-    with open(metadata_file_path + '/METADATA', 'rt') as f:
-      text_format.Parse(f.read(), package_metadata)
+    try:
+      with open(metadata_file_path + '/METADATA', 'rt') as f:
+        text_format.Parse(f.read(), package_metadata)
+    except text_format.ParseError as e:
+      report[ISSUE_METADATA_PARSE_ERROR].append(
+          f'{metadata_file_path}/METADATA: {e}')
+      return
 
     validate_package_metadata(metadata_file_path, package_metadata)
 
@@ -613,6 +619,7 @@ def main():
       ISSUE_NO_METADATA: [],
       ISSUE_NO_METADATA_FILE: [],
       ISSUE_METADATA_FILE_INCOMPLETE: [],
+      ISSUE_METADATA_PARSE_ERROR: [],
       ISSUE_UNKNOWN_SECURITY_TAG_TYPE: [],
       ISSUE_INSTALLED_FILE_NOT_EXIST: [],
       ISSUE_NO_MODULE_FOUND_FOR_STATIC_DEP: [],
