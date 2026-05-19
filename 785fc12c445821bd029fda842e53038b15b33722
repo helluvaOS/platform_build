@@ -87,6 +87,24 @@
       "parentUuid": "33e8015e_caa8af3d",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547597e7_e9d76564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-05-19T23:34:58Z",
+      "side": 1,
+      "message": "`Would pick_prebuilt having a METADATA file that\u0027s parseable be also an option?` what\u0027s it mean?",
+      "parentUuid": "b30cec4c_c4733b8d",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
