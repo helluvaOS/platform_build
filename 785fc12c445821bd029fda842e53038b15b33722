@@ -51,6 +51,24 @@
       "parentUuid": "bce6d56e_69f09abe",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e8015e_caa8af3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-05-19T21:53:03Z",
+      "side": 1,
+      "message": "Yes, all METADATA files should be parsed successfully by metadata_file.proto in Android codebase.",
+      "parentUuid": "43173935_bc00531c",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
