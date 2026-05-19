@@ -33,6 +33,24 @@
       "message": "It looks like you are on b/511189133, this works as expected and you have to pick a different filename for CIPD metadata.",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43173935_bc00531c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4301905
+      },
+      "writtenOn": "2026-05-19T21:44:05Z",
+      "side": 1,
+      "message": "Thank you for the clarification Wei, but sorry I\u0027m having trouble understanding - does that mean any METADATA file across Android has to be successfully parsed by gen_sbom or the build should fail? Is there anywhere I can read more about this design decision?",
+      "parentUuid": "bce6d56e_69f09abe",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
