@@ -16,6 +16,23 @@
       "message": "Wei should review, but also this needs to be submitted to internal main, not aosp.",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce6d56e_69f09abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-05-19T21:07:52Z",
+      "side": 1,
+      "message": "It looks like you are on b/511189133, this works as expected and you have to pick a different filename for CIPD metadata.",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
