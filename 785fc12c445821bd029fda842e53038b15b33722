@@ -177,6 +177,24 @@
       "parentUuid": "80fc035e_5b24a740",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99feccc7_eb250ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-05-20T22:48:00Z",
+      "side": 1,
+      "message": "A different perspective: if you look at CIPD case it might be better to pick a filename right for its scope instead of picking a filename with larger scope that might have been taken for other cases, considering how METADATA file is used in google\u0027s internal codebase. I will stop replying, if you have any questions we can discuss in meetings.",
+      "parentUuid": "2eea0500_93678ff3",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
