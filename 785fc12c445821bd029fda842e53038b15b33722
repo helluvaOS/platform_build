@@ -105,6 +105,24 @@
       "parentUuid": "b30cec4c_c4733b8d",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2b00d9_254f3218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2026-05-20T21:44:59Z",
+      "side": 1,
+      "message": "Hi Wei, I\u0027m surprised to hear that all METADATA files in the entire Android tree are expected to be parseable as `metadata_file.proto`. That is an extremely broad requirement. Is it clearly documented anywhere central? If not it really should be, or else people will only learn this by breaking it.",
+      "parentUuid": "547597e7_e9d76564",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
