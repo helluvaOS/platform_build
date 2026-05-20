@@ -141,6 +141,24 @@
       "parentUuid": "7b2b00d9_254f3218",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fc035e_5b24a740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2026-05-20T22:29:10Z",
+      "side": 1,
+      "message": "Thanks for the links. The only indication I see of this requirement is in go/license-compliance-frd: \"METADATA files are in a defined format and contain fields that are usually  relied on by compliance tools.\"\n\nI strongly recommend publishing \"you must not name any other files METADATA\" in a much more central location within the Android developer documentation. For such a broad constraint that can break builds, a bulletpoint under an h2 within an internal-only FRD is not sufficiently discoverable.\n\n(Of course presubmit testing should catch such breakages before they land. In our case, our presubmit builds successfully generated the sbom despite the new METADATA. We are still investigating why.)",
+      "parentUuid": "1eff5f2e_c2c5e66e",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
