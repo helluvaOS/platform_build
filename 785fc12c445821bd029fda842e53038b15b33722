@@ -159,6 +159,24 @@
       "parentUuid": "1eff5f2e_c2c5e66e",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eea0500_93678ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3522211
+      },
+      "writtenOn": "2026-05-20T22:31:58Z",
+      "side": 1,
+      "message": "As lower-hanging fruit, maybe the error message here could be more helpful to users who are not previously aware of this constraint? e.g. `File {path/to/METADATA} does not meet expected `metadata_file.proto` format. If this file is not related to 3P licensing, you must rename it to something besides METADATA. For more info, see go/link-to-documentation.\"",
+      "parentUuid": "80fc035e_5b24a740",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
