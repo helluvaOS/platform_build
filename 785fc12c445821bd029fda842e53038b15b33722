@@ -123,6 +123,24 @@
       "parentUuid": "547597e7_e9d76564",
       "revId": "785fc12c445821bd029fda842e53038b15b33722",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eff5f2e_c2c5e66e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-05-20T22:16:53Z",
+      "side": 1,
+      "message": "See go/android3p-metadata and go/license-compliance-frd",
+      "parentUuid": "7b2b00d9_254f3218",
+      "revId": "785fc12c445821bd029fda842e53038b15b33722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
