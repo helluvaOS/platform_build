@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9ffd56_abae45f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3564171
+      },
+      "writtenOn": "2026-05-22T08:54:50Z",
+      "side": 1,
+      "message": "please help to review the change.\nBuganizer: 515600171",
+      "revId": "ce875b089367330324ec7a8f9c66e9e829959a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
