@@ -248,6 +248,11 @@ _product_single_value_vars += PRODUCT_MINIMIZE_JAVA_DEBUG_INFO
 # Whether any paths are excluded from sanitization when SANITIZE_TARGET=integer_overflow
 _product_list_vars += PRODUCT_INTEGER_OVERFLOW_EXCLUDE_PATHS
 
+# Generic UBSan checks controlled via include/exclude path policy.
+_product_list_vars += PRODUCT_UBSAN_MISC_CHECKS
+_product_list_vars += PRODUCT_UBSAN_MISC_INCLUDE_PATHS
+_product_list_vars += PRODUCT_UBSAN_MISC_EXCLUDE_PATHS
+
 _product_single_value_vars += PRODUCT_ADB_KEYS
 
 # Whether any paths should have CFI enabled for components
