@@ -143,6 +143,30 @@ ifeq ($(filter cfi, $(my_sanitize)),)
   endif
 endif
 
+# Enable generic UBSan checks in included paths (for Arm64 only).
+ifndef LOCAL_IS_HOST_MODULE
+ifneq ($(strip $(PRODUCT_UBSAN_MISC_CHECKS)),)
+  ifneq ($(filter arm64,$(TARGET_$(LOCAL_2ND_ARCH_VAR_PREFIX)ARCH)),)
+    combined_include_paths := $(PRODUCT_UBSAN_MISC_INCLUDE_PATHS)
+    ifneq ($(strip $(foreach dir,$(subst $(comma),$(space),$(combined_include_paths)),\
+           $(filter $(dir)%,$(LOCAL_PATH)))),)
+      my_sanitize := $(filter-out $(PRODUCT_UBSAN_MISC_CHECKS),$(my_sanitize))
+      my_sanitize := $(PRODUCT_UBSAN_MISC_CHECKS) $(my_sanitize)
+    endif
+  endif
+endif
+
+# Disable generic UBSan checks in excluded paths.
+ifneq ($(strip $(PRODUCT_UBSAN_MISC_CHECKS)),)
+  combined_exclude_paths := $(PRODUCT_UBSAN_MISC_EXCLUDE_PATHS)
+  ifneq ($(strip $(foreach dir,$(subst $(comma),$(space),$(combined_exclude_paths)),\
+         $(filter $(dir)%,$(LOCAL_PATH)))),)
+    my_sanitize := $(filter-out $(PRODUCT_UBSAN_MISC_CHECKS),$(my_sanitize))
+    my_sanitize_diag := $(filter-out $(PRODUCT_UBSAN_MISC_CHECKS),$(my_sanitize_diag))
+  endif
+endif
+endif
+
 # Enable memtag_heap in included paths (for Arm64 only).
 ifeq ($(filter memtag_heap, $(my_sanitize)),)
   ifneq ($(filter arm64,$(TARGET_$(LOCAL_2ND_ARCH_VAR_PREFIX)ARCH)),)
