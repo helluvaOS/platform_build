@@ -75,6 +75,7 @@ public final class WriteBackportedFixesPropFile {
             printWriter.printf("# https://issuetracker.google.com/issues/%d with alias %d",
                     f.getKnownIssue(), f.getAlias());
             printWriter.println();
+            printWriter.println("Test");
         }
         var bsArray = Parser.getBitSetArray(
                 fixes.getFixesList().stream().mapToInt(BackportedFix::getAlias).toArray());
