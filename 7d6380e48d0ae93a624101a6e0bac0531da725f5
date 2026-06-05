@@ -101,6 +101,41 @@
       "message": "branch-name",
       "revId": "7d6380e48d0ae93a624101a6e0bac0531da725f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06185bb6_084554b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4037532
+      },
+      "writtenOn": "2026-06-05T18:28:41Z",
+      "side": 1,
+      "message": "branch-name",
+      "parentUuid": "5988c8b1_2e22c4c0",
+      "revId": "7d6380e48d0ae93a624101a6e0bac0531da725f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c385bc_e1298e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4037532
+      },
+      "writtenOn": "2026-06-05T18:28:41Z",
+      "side": 1,
+      "message": "android-latest-release",
+      "revId": "7d6380e48d0ae93a624101a6e0bac0531da725f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
