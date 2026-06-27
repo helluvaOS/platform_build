@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c7050a_40bddd50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4555223
+      },
+      "writtenOn": "2026-06-27T01:10:58Z",
+      "side": 1,
+      "message": "From ae943f460c306a8de67d54d31549c8b432768fb3 Mon Sep 17 00:00:00 2001\nDate: Tue, 23 Jun 2026 07:55:33 -0700\nSubject: [PATCH] Edit target/board/generic_arm64/system_ext.prop\n\nChange-Id: Icbeda45591902ccf62e7d41b4d916d286abb7913\n---",
+      "revId": "ae943f460c306a8de67d54d31549c8b432768fb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
