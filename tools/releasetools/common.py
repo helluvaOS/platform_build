@@ -1170,7 +1170,25 @@ class PartitionBuildProps(object):
                                       self.partition.upper())
     logger.info('Parsing build props override from %s', import_path)
 
-    lines = ReadFromInputFile(self.input_file, import_path).split('\n')
+    try:
+      lines = ReadFromInputFile(self.input_file, import_path).split('\n')
+    except KeyError as e:
+      # Explicitly bypass the error *only* if we can confirm the file was
+      # freshly added in build N (i.e. it exists in target_info).
+      if OPTIONS.target_info_dict and OPTIONS.target_info_dict.get('build.prop'):
+        target_info_prop = OPTIONS.target_info_dict.get('build.prop')
+        if target_info_prop and hasattr(target_info_prop, 'input_file'):
+          try:
+            ReadFromInputFile(target_info_prop.input_file, import_path)
+            logger.warning('Failed to read %s from source build. Ignoring since it is present in target build', import_path)
+            return {}
+          except KeyError:
+            raise e
+        else:
+          raise e
+      else:
+        raise e
+
     d = LoadDictionaryFromLines(lines)
     return {key: val for key, val in d.items()
             if key in self.props_allow_override}
