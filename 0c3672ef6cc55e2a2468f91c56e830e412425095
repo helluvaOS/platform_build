@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ed21be_d5104a49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2026-07-20T17:45:09Z",
+      "side": 1,
+      "message": "no-AB is deprecated and removed from AOSP, we no longer accept changes for non-AB",
+      "revId": "0c3672ef6cc55e2a2468f91c56e830e412425095",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
