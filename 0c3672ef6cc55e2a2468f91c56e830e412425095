@@ -16,6 +16,24 @@
       "message": "no-AB is deprecated and removed from AOSP, we no longer accept changes for non-AB",
       "revId": "0c3672ef6cc55e2a2468f91c56e830e412425095",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae264f4b_201b44f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4937590
+      },
+      "writtenOn": "2026-07-21T09:35:08Z",
+      "side": 1,
+      "message": "A/B devices which use a non-A/B recovery or even an A/B recovery that is standalone are also affected because these boot the same way as the ones on a non-A/B device and are still supported to my knowledge, I only meant to mention non-A/B devices as an example",
+      "parentUuid": "89ed21be_d5104a49",
+      "revId": "0c3672ef6cc55e2a2468f91c56e830e412425095",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
