@@ -655,6 +655,7 @@ system_image_defaults {
         "preloaded-classes", // ok
         "privapp-permissions-platform.xml", // base_system
         "prng_seeder", // base_system
+        "openxr_active_runtime.json",
         "public.libraries.android.txt",
         "recovery-persist", // base_system
         "recovery-refresh", // generic_system
@@ -943,6 +944,7 @@ system_image_defaults {
                 "libGLESv3", // base_system
                 "libOpenMAXAL", // base_system
                 "libOpenSLES", // base_system
+                "libopenxr", // base_system
                 "libaaudio", // base_system
                 "libalarm_jni", // base_system
                 "libamidi", // base_system

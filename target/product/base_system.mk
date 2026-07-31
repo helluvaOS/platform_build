@@ -186,6 +186,8 @@ PRODUCT_PACKAGES += \
     libneuralnetworks_packageinfo \
     libOpenMAXAL \
     libOpenSLES \
+    libopenxr \
+    openxr_active_runtime.json \
     libpdfium \
     libpower \
     libpowermanager \
