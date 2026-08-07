@@ -766,6 +766,23 @@
       "tag": "mailMessageId\u003d\u003cCAHPoEG_WstYueVyD0k3KhW\u003dQhJprEyJ5tAMWqEW9g5KM\u003dgZ11A@mail.gmail.com\u003e",
       "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90966401_fddf550a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4990321
+      },
+      "writtenOn": "2026-08-07T05:35:20Z",
+      "side": 1,
+      "message": "git clone https://gerrit.googlesource.com/gerrit",
+      "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
