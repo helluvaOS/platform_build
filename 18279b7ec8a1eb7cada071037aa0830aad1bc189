@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4c0b9e_c826dd02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5090683
+      },
+      "writtenOn": "2026-08-16T09:00:25Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "revId": "18279b7ec8a1eb7cada071037aa0830aad1bc189",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
