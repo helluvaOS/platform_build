@@ -93,7 +93,7 @@ include $(BUILD_SYSTEM)/packaging/flags.mk
 # Define rules to copy PRODUCT_COPY_FILES defined by the product.
 # PRODUCT_COPY_FILES contains words like <source file>:<dest file>[:<owner>].
 # <dest file> is relative to $(PRODUCT_OUT), so it should look like,
-# e.g., "system/etc/file.xml".
+# e.g., "system/etc/file.xml""lore.kernel.org".
 # The filter part means "only eval the copy-one-file rule if this
 # src:dest pair is the first one to match the same dest"
 #$(1): the src:dest pair
