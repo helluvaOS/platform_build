@@ -661,7 +661,7 @@ ifdef BOARD_SHIPPING_API_LEVEL
   # Vendors with GRF must define BOARD_SHIPPING_API_LEVEL for the vendor API level.
   # In this case, the VSR API level is the minimum of the PRODUCT_SHIPPING_API_LEVEL
   # and RELEASE_BOARD_API_LEVEL
-  board_api_level := $(RELEASE_BOARD_API_LEVEL)
+  board_api_level := $(BOARD_SHIPPING_API_LEVEL)
   ifdef BOARD_API_LEVEL_PROP_OVERRIDE
     # This must be used only for testing purpose. Product must not be released
     # with the modified api level value.
