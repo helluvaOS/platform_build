@@ -5,3 +5,7 @@ include platform/build/soong:/OWNERS
 per-file envsetup.sh = joeo@google.com, jingwen@google.com
 per-file shell_utils.sh = joeo@google.com, jingwen@google.com
 
+
+# Scoped Android Build Approvers
+per-file Android.bp,Android.mk,CleanSpec.mk,BUILD,BUILD.bazel,*.bp,*.bzl,cargo_embargo.json = mdb/android-build-approvers #{LAST_RESORT_SUGGESTION}
+per-file **/*.go = mdb/android-build-approvers #{LAST_RESORT_SUGGESTION}
