@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb7bfaf_0beef686",
+        "filename": "core/config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4229102
+      },
+      "writtenOn": "2026-09-17T08:22:51Z",
+      "side": 0,
+      "message": "Marked as resolved.",
+      "revId": "e93ceafe6a90348abd5da70af33f6225910d0e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f3040e_4d89b54e",
+        "filename": "core/config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4229102
+      },
+      "writtenOn": "2026-09-17T08:22:51Z",
+      "side": 0,
+      "message": "Marked as resolved.",
+      "revId": "e93ceafe6a90348abd5da70af33f6225910d0e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
