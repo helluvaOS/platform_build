@@ -783,6 +783,23 @@
       "message": "git clone https://gerrit.googlesource.com/gerrit",
       "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fa00f3_998039f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5189925
+      },
+      "writtenOn": "2026-09-26T22:43:56Z",
+      "side": 1,
+      "message": "Você pode baixar o código-fonte dos componentes dos produtos Pixel que estão disponíveis como código aberto.",
+      "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
