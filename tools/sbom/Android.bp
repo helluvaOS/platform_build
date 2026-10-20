@@ -103,3 +103,18 @@ python_binary_host {
         "metadata_file_proto_py",
     ],
 }
+
+python_test_host {
+    name: "gen_notice_xml_test",
+    main: "gen_notice_xml_test.py",
+    srcs: [
+        "gen_notice_xml.py",
+        "gen_notice_xml_test.py",
+    ],
+    libs: [
+        "compliance_metadata",
+        "metadata_file_proto_py",
+        "libprotobuf-python",
+    ],
+    test_suites: ["general-tests"],
+}
