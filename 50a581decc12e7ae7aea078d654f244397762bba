@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a99ab2_afe48b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4832443
+      },
+      "writtenOn": "2026-10-20T13:14:56Z",
+      "side": 1,
+      "message": "The Android.bp change only registers a host-side regression test. The new test file has an Apache-2.0 header and uses synthetic license strings solely as test fixtures. Could you please identify the flagged text and confirm whether the Open-Source-Licensing finding is a false positive?",
+      "revId": "50a581decc12e7ae7aea078d654f244397762bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
