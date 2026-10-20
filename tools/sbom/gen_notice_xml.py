@@ -160,13 +160,12 @@ def main():
         metadata['whole_static_dep_files'] = ''
 
       installed_file_metadata_list = [metadata]
-      if args.partition in ('vendor', 'product', 'system_ext'):
-        # For transitive static dependencies of an installed file, make it as if an installed file are
-        # also created from static dependency modules whose licenses are also collected
-        static_dep_modules = get_transitive_static_dep_modules(metadata, db)
-        for dep in static_dep_modules:
-          dep['installed_file'] = metadata['installed_file']
-          installed_file_metadata_list.append(dep)
+      # Associate transitive static dependency licenses with the installed file
+      # for every partition.
+      static_dep_modules = get_transitive_static_dep_modules(metadata, db)
+      for dep in static_dep_modules:
+        dep['installed_file'] = metadata['installed_file']
+        installed_file_metadata_list.append(dep)
 
       for installed_file_metadata in installed_file_metadata_list:
         package_name = 'Android'
