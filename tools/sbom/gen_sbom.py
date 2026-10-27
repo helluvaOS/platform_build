@@ -271,8 +271,13 @@ def get_metadata_file_path(file_metadata):
   elif file_metadata['kernel_module_copy_files']:
     metadata_path = os.path.dirname(file_metadata['kernel_module_copy_files'].split(':')[0])
 
+  prev_path = None
   while metadata_path and not os.path.exists(metadata_path + '/METADATA'):
     metadata_path = os.path.dirname(metadata_path)
+    if metadata_path == prev_path:
+      metadata_path = ''
+      break
+    prev_path = metadata_path
 
   return metadata_path
 
