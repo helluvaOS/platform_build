@@ -16,6 +16,23 @@
       "message": "when does that happen?",
       "revId": "ecf9ac240ace89cf3344ee79f2bb2eef6b707c1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97719e86_9baac655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2026-10-29T18:15:39Z",
+      "side": 1,
+      "message": "You might have passed in some absolute source path and caused the infinite loop. An explicit validation has been added to disallow absolute source path and you will find it in later code drops to AOSP. Before that please make sure you run this tool properly in the Android source tree and build environment.",
+      "revId": "ecf9ac240ace89cf3344ee79f2bb2eef6b707c1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
