@@ -33,13 +33,19 @@ pub fn find_boolean_flag_value(buf: &[u8], flag_index: u32) -> Result<bool, Acon
         )));
     }
 
-    // Find byte offset to the flag value, each boolean flag cost one byte to store
-    let mut head = (interpreted_header.boolean_value_offset + flag_index) as usize;
-    if head >= interpreted_header.file_size as usize {
-        return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
-            "Flag value offset goes beyond the end of the file."
-        )));
-    }
+    // Find byte offset to the flag value, each boolean flag cost one byte to store.
+    // Check against the real buffer length as well as the header's file size:
+    // the header is untrusted input.
+    let mut head = interpreted_header
+        .boolean_value_offset
+        .checked_add(flag_index)
+        .map(|offset| offset as usize)
+        .filter(|&offset| offset < interpreted_header.file_size as usize && offset < buf.len())
+        .ok_or_else(|| {
+            AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                "Flag value offset goes beyond the end of the file."
+            ))
+        })?;
 
     let val = read_u8_from_bytes(buf, &mut head)?;
     Ok(val == 1)
@@ -70,6 +76,32 @@ mod tests {
             format!("{:?}", error),
             "InvalidStorageFileOffset(Flag value offset goes beyond the end of the file.)"
         );
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let value_list = create_test_flag_value_list(DEFAULT_FILE_VERSION);
+        let last_flag = value_list.header.num_flags - 1;
+        let flag_value_list = value_list.into_bytes();
+        for len in 0..flag_value_list.len() {
+            assert!(find_boolean_flag_value(&flag_value_list[..len], last_flag).is_err());
+        }
+    }
+
+    #[test]
+    // the header's file_size is not trusted over the real buffer length
+    fn test_file_size_larger_than_buffer_errors() {
+        let mut value_list = create_test_flag_value_list(DEFAULT_FILE_VERSION);
+        value_list.header.file_size = u32::MAX;
+        let flag_value_list = value_list.into_bytes();
+        let error = find_boolean_flag_value(&flag_value_list[..], 1_000_000).unwrap_err();
+        assert_eq!(
+            format!("{:?}", error),
+            "InvalidStorageFileOffset(Flag value offset goes beyond the end of the file.)"
+        );
+        // offset + index overflowing u32 is an error too
+        assert!(find_boolean_flag_value(&flag_value_list[..], u32::MAX).is_err());
     }
 
     #[test]

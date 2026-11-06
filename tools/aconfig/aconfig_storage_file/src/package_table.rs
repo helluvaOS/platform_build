@@ -255,11 +255,11 @@ impl PackageTable {
         let num_buckets = crate::get_table_size(num_packages)?;
         let mut head = header.into_bytes().len();
         let buckets = (0..num_buckets)
-            .map(|_| match read_u32_from_bytes(bytes, &mut head).unwrap() {
-                0 => None,
-                val => Some(val),
+            .map(|_| match read_u32_from_bytes(bytes, &mut head)? {
+                0 => Ok(None),
+                val => Ok(Some(val)),
             })
-            .collect();
+            .collect::<Result<Vec<_>, AconfigStorageError>>()?;
         let nodes = (0..num_packages)
             .map(|_| {
                 let node = PackageTableNode::from_bytes(&bytes[head..], header.version)?;
@@ -339,6 +339,15 @@ mod tests {
         let reinterpreted_table = PackageTable::from_bytes(&table_bytes).unwrap();
 
         assert_eq!(table, reinterpreted_table);
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let bytes = create_test_package_table(DEFAULT_FILE_VERSION).into_bytes();
+        for len in 0..bytes.len() {
+            assert!(PackageTable::from_bytes(&bytes[..len]).is_err(), "truncated to {} bytes", len);
+        }
     }
 
     #[test]

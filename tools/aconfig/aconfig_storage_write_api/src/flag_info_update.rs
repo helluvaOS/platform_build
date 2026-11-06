@@ -36,16 +36,20 @@ fn get_flag_info_offset(
         )));
     }
 
-    // get byte offset to the flag info
-    let head = match flag_type {
-        FlagValueType::Boolean => (interpreted_header.boolean_flag_offset + flag_index) as usize,
+    // get byte offset to the flag info; the header is untrusted input, so
+    // check against the real buffer length as well as the header's file size.
+    let start = match flag_type {
+        FlagValueType::Boolean => interpreted_header.boolean_flag_offset,
     };
-
-    if head >= interpreted_header.file_size as usize {
-        return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
-            "Flag value offset goes beyond the end of the file."
-        )));
-    }
+    let head = start
+        .checked_add(flag_index)
+        .map(|offset| offset as usize)
+        .filter(|&offset| offset < interpreted_header.file_size as usize && offset < buf.len())
+        .ok_or_else(|| {
+            AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                "Flag value offset goes beyond the end of the file."
+            ))
+        })?;
 
     Ok(head)
 }
@@ -124,6 +128,46 @@ mod tests {
             update_flag_has_local_override(&mut buf, FlagValueType::Boolean, i, false).unwrap();
             let attribute = find_flag_attribute(&buf, FlagValueType::Boolean, i).unwrap();
             assert!((attribute & (FlagInfoBit::HasLocalOverride as u8)) == 0);
+        }
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic, and leaves the buffer unchanged
+    fn test_truncated_file_errors() {
+        let info_list = create_test_flag_info_list(DEFAULT_FILE_VERSION);
+        let last_flag = info_list.header.num_flags - 1;
+        let flag_info_list = info_list.into_bytes();
+        for len in 0..flag_info_list.len() {
+            let mut truncated = flag_info_list[..len].to_vec();
+            assert!(update_flag_has_server_override(
+                &mut truncated,
+                FlagValueType::Boolean,
+                last_flag,
+                true
+            )
+            .is_err());
+            assert!(update_flag_has_local_override(
+                &mut truncated,
+                FlagValueType::Boolean,
+                last_flag,
+                true
+            )
+            .is_err());
+            assert_eq!(truncated, &flag_info_list[..len]);
+        }
+    }
+
+    #[test]
+    // the header's file_size is not trusted over the real buffer length
+    fn test_file_size_larger_than_buffer_errors() {
+        let mut info_list = create_test_flag_info_list(DEFAULT_FILE_VERSION);
+        info_list.header.file_size = u32::MAX;
+        let mut buf = info_list.into_bytes();
+        for index in [1_000_000, u32::MAX] {
+            assert!(update_flag_has_server_override(&mut buf, FlagValueType::Boolean, index, true)
+                .is_err());
+            assert!(update_flag_has_local_override(&mut buf, FlagValueType::Boolean, index, true)
+                .is_err());
         }
     }
 }

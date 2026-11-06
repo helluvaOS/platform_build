@@ -234,6 +234,15 @@ mod tests {
         assert_eq!(version_from_file, DEFAULT_FILE_VERSION);
     }
 
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let bytes = create_test_flag_info_list(DEFAULT_FILE_VERSION).into_bytes();
+        for len in 0..bytes.len() {
+            assert!(FlagInfoList::from_bytes(&bytes[..len]).is_err(), "truncated to {} bytes", len);
+        }
+    }
+
     // this test point locks down file type check
     #[test]
     fn test_file_type_check() {

@@ -122,8 +122,9 @@ impl FlagValueList {
         let header = FlagValueHeader::from_bytes(bytes)?;
         let num_flags = header.num_flags;
         let mut head = header.into_bytes().len();
-        let booleans =
-            (0..num_flags).map(|_| read_u8_from_bytes(bytes, &mut head).unwrap() == 1).collect();
+        let booleans = (0..num_flags)
+            .map(|_| Ok(read_u8_from_bytes(bytes, &mut head)? == 1))
+            .collect::<Result<Vec<_>, AconfigStorageError>>()?;
         let list = Self { header, booleans };
         Ok(list)
     }
@@ -164,6 +165,19 @@ mod tests {
         let mut head = 0;
         let version_from_file = read_u32_from_bytes(bytes, &mut head).unwrap();
         assert_eq!(version_from_file, DEFAULT_FILE_VERSION);
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let bytes = create_test_flag_value_list(DEFAULT_FILE_VERSION).into_bytes();
+        for len in 0..bytes.len() {
+            assert!(
+                FlagValueList::from_bytes(&bytes[..len]).is_err(),
+                "truncated to {} bytes",
+                len
+            );
+        }
     }
 
     #[test]

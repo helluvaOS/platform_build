@@ -210,9 +210,11 @@ pub enum AconfigStorageError {
 /// Get the right hash table size given number of entries in the table. Use a
 /// load factor of 0.5 for performance.
 pub fn get_table_size(entries: u32) -> Result<u32, AconfigStorageError> {
+    // `entries` may come from a file header; `2 * entries` must not overflow.
+    let min_buckets = 2 * entries as u64;
     HASH_PRIMES
         .iter()
-        .find(|&&num| num >= 2 * entries)
+        .find(|&&num| num as u64 >= min_buckets)
         .copied()
         .ok_or(HashTableSizeLimit(anyhow!("Number of items in a hash table exceeds limit")))
 }
@@ -226,13 +228,38 @@ pub(crate) fn get_bucket_index(val: &[u8], num_buckets: u32) -> u32 {
     ret
 }
 
+/// Take the next `n` bytes at `*head`, advancing `*head` past them.
+///
+/// Returns `BytesParseFail` (rather than panicking) when the buffer is too
+/// short or the offset arithmetic overflows: storage files are read from
+/// disk by every process that evaluates a flag, so a truncated or corrupted
+/// file must surface as an error, not as a crash.
+fn take_bytes<'a>(
+    buf: &'a [u8],
+    head: &mut usize,
+    n: usize,
+) -> Result<&'a [u8], AconfigStorageError> {
+    let end = head
+        .checked_add(n)
+        .ok_or_else(|| BytesParseFail(anyhow!("byte offset overflow at {}", *head)))?;
+    let bytes = buf.get(*head..end).ok_or_else(|| {
+        BytesParseFail(anyhow!(
+            "fail to read {} bytes at offset {}: buffer has {} bytes",
+            n,
+            *head,
+            buf.len()
+        ))
+    })?;
+    *head = end;
+    Ok(bytes)
+}
+
 /// Read and parse bytes as u8
 pub fn read_u8_from_bytes(buf: &[u8], head: &mut usize) -> Result<u8, AconfigStorageError> {
     let val =
-        u8::from_le_bytes(buf[*head..*head + 1].try_into().map_err(|errmsg| {
+        u8::from_le_bytes(take_bytes(buf, head, 1)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u8 from bytes: {}", errmsg))
         })?);
-    *head += 1;
     Ok(val)
 }
 
@@ -242,10 +269,9 @@ pub(crate) fn read_u16_from_bytes(
     head: &mut usize,
 ) -> Result<u16, AconfigStorageError> {
     let val =
-        u16::from_le_bytes(buf[*head..*head + 2].try_into().map_err(|errmsg| {
+        u16::from_le_bytes(take_bytes(buf, head, 2)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u16 from bytes: {}", errmsg))
         })?);
-    *head += 2;
     Ok(val)
 }
 
@@ -257,20 +283,18 @@ pub fn read_u32_from_start_of_bytes(buf: &[u8]) -> Result<u32, AconfigStorageErr
 /// Read and parse bytes as u32
 pub fn read_u32_from_bytes(buf: &[u8], head: &mut usize) -> Result<u32, AconfigStorageError> {
     let val =
-        u32::from_le_bytes(buf[*head..*head + 4].try_into().map_err(|errmsg| {
+        u32::from_le_bytes(take_bytes(buf, head, 4)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u32 from bytes: {}", errmsg))
         })?);
-    *head += 4;
     Ok(val)
 }
 
 // Read and parse bytes as u64
 pub fn read_u64_from_bytes(buf: &[u8], head: &mut usize) -> Result<u64, AconfigStorageError> {
     let val =
-        u64::from_le_bytes(buf[*head..*head + 8].try_into().map_err(|errmsg| {
+        u64::from_le_bytes(take_bytes(buf, head, 8)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u64 from bytes: {}", errmsg))
         })?);
-    *head += 8;
     Ok(val)
 }
 
@@ -280,9 +304,8 @@ pub(crate) fn read_str_from_bytes(
     head: &mut usize,
 ) -> Result<String, AconfigStorageError> {
     let num_bytes = read_u32_from_bytes(buf, head)? as usize;
-    let val = String::from_utf8(buf[*head..*head + num_bytes].to_vec())
+    let val = String::from_utf8(take_bytes(buf, head, num_bytes)?.to_vec())
         .map_err(|errmsg| BytesParseFail(anyhow!("fail to parse string from bytes: {}", errmsg)))?;
-    *head += num_bytes;
     Ok(val)
 }
 
@@ -300,6 +323,44 @@ pub fn read_file_to_bytes(file_path: &str) -> Result<Vec<u8>, AconfigStorageErro
         ))
     })?;
     Ok(buffer)
+}
+
+/// Package name and first flag index, by package id. The ids come from the
+/// file, so they are checked against the number of packages it declares.
+fn package_info_by_id(
+    package_table: &PackageTable,
+) -> Result<Vec<(&str, u32)>, AconfigStorageError> {
+    let mut package_info = vec![("", 0); package_table.header.num_packages as usize];
+    for node in package_table.nodes.iter() {
+        let slot = package_info.get_mut(node.package_id as usize).ok_or_else(|| {
+            BytesParseFail(anyhow!(
+                "package id {} is beyond the {} packages in the table",
+                node.package_id,
+                package_table.header.num_packages
+            ))
+        })?;
+        *slot = (&node.package_name, node.boolean_start_index);
+    }
+    Ok(package_info)
+}
+
+/// Package name and global flag index of a flag table node.
+fn resolve_flag<'a>(
+    package_info: &[(&'a str, u32)],
+    node: &FlagTableNode,
+) -> Result<(&'a str, u32), AconfigStorageError> {
+    let (package_name, boolean_start_index) =
+        *package_info.get(node.package_id as usize).ok_or_else(|| {
+            BytesParseFail(anyhow!(
+                "flag {} has unknown package id {}",
+                node.flag_name,
+                node.package_id
+            ))
+        })?;
+    let flag_index = boolean_start_index.checked_add(node.flag_index as u32).ok_or_else(|| {
+        BytesParseFail(anyhow!("flag index overflow for flag {}", node.flag_name))
+    })?;
+    Ok((package_name, flag_index))
 }
 
 /// Flag value summary
@@ -321,16 +382,14 @@ pub fn list_flags(
     let flag_table = FlagTable::from_bytes(&read_file_to_bytes(flag_map)?)?;
     let flag_value_list = FlagValueList::from_bytes(&read_file_to_bytes(flag_val)?)?;
 
-    let mut package_info = vec![("", 0); package_table.header.num_packages as usize];
-    for node in package_table.nodes.iter() {
-        package_info[node.package_id as usize] = (&node.package_name, node.boolean_start_index);
-    }
+    let package_info = package_info_by_id(&package_table)?;
 
     let mut flags = Vec::new();
     for node in flag_table.nodes.iter() {
-        let (package_name, boolean_start_index) = package_info[node.package_id as usize];
-        let flag_index = boolean_start_index + node.flag_index as u32;
-        let flag_value = flag_value_list.booleans[flag_index as usize];
+        let (package_name, flag_index) = resolve_flag(&package_info, node)?;
+        let flag_value = *flag_value_list.booleans.get(flag_index as usize).ok_or_else(|| {
+            BytesParseFail(anyhow!("flag index {} is beyond the flag value list", flag_index))
+        })?;
         flags.push(FlagValueSummary {
             package_name: String::from(package_name),
             flag_name: node.flag_name.clone(),
@@ -370,17 +429,21 @@ pub fn list_flags_with_info(
     let flag_value_list = FlagValueList::from_bytes(&read_file_to_bytes(flag_val)?)?;
     let flag_info = FlagInfoList::from_bytes(&read_file_to_bytes(flag_info)?)?;
 
-    let mut package_info = vec![("", 0); package_table.header.num_packages as usize];
-    for node in package_table.nodes.iter() {
-        package_info[node.package_id as usize] = (&node.package_name, node.boolean_start_index);
-    }
+    let package_info = package_info_by_id(&package_table)?;
 
     let mut flags = Vec::new();
     for node in flag_table.nodes.iter() {
-        let (package_name, boolean_start_index) = package_info[node.package_id as usize];
-        let flag_index = boolean_start_index + node.flag_index as u32;
-        let flag_value = flag_value_list.booleans[flag_index as usize];
-        let flag_attribute = flag_info.nodes[flag_index as usize].attributes;
+        let (package_name, flag_index) = resolve_flag(&package_info, node)?;
+        let flag_value = *flag_value_list.booleans.get(flag_index as usize).ok_or_else(|| {
+            BytesParseFail(anyhow!("flag index {} is beyond the flag value list", flag_index))
+        })?;
+        let flag_attribute = flag_info
+            .nodes
+            .get(flag_index as usize)
+            .ok_or_else(|| {
+                BytesParseFail(anyhow!("flag index {} is beyond the flag info list", flag_index))
+            })?
+            .attributes;
         flags.push(FlagValueAndInfoSummary {
             package_name: String::from(package_name),
             flag_name: node.flag_name.clone(),
@@ -710,5 +773,69 @@ mod tests {
             },
         ];
         assert_eq!(flags, expected);
+    }
+
+    #[test]
+    // corrupted package ids / flag indices in the map files are errors, not panics
+    fn test_list_flag_corrupted_indices_error() {
+        let package_table = create_test_package_table(DEFAULT_FILE_VERSION);
+        let flag_value_list = create_test_flag_value_list(DEFAULT_FILE_VERSION);
+        let flag_info_list = create_test_flag_info_list(DEFAULT_FILE_VERSION);
+        let package_map = write_bytes_to_temp_file(&package_table.into_bytes()).unwrap();
+        let flag_val = write_bytes_to_temp_file(&flag_value_list.into_bytes()).unwrap();
+        let flag_info = write_bytes_to_temp_file(&flag_info_list.into_bytes()).unwrap();
+        let package_map_path = package_map.path().display().to_string();
+        let flag_val_path = flag_val.path().display().to_string();
+        let flag_info_path = flag_info.path().display().to_string();
+
+        // a flag whose package id is not in the package table
+        let mut flag_table = create_test_flag_table(DEFAULT_FILE_VERSION);
+        flag_table.nodes[0].package_id = 99;
+        let flag_map = write_bytes_to_temp_file(&flag_table.into_bytes()).unwrap();
+        let flag_map_path = flag_map.path().display().to_string();
+        assert!(list_flags(&package_map_path, &flag_map_path, &flag_val_path).is_err());
+        assert!(list_flags_with_info(
+            &package_map_path,
+            &flag_map_path,
+            &flag_val_path,
+            &flag_info_path
+        )
+        .is_err());
+
+        // a flag whose index is beyond the value list
+        let mut flag_table = create_test_flag_table(DEFAULT_FILE_VERSION);
+        flag_table.nodes[0].flag_index = u16::MAX;
+        let flag_map = write_bytes_to_temp_file(&flag_table.into_bytes()).unwrap();
+        let flag_map_path = flag_map.path().display().to_string();
+        assert!(list_flags(&package_map_path, &flag_map_path, &flag_val_path).is_err());
+        assert!(list_flags_with_info(
+            &package_map_path,
+            &flag_map_path,
+            &flag_val_path,
+            &flag_info_path
+        )
+        .is_err());
+
+        // a package whose id is beyond num_packages
+        let mut package_table = create_test_package_table(DEFAULT_FILE_VERSION);
+        package_table.nodes[0].package_id = 99;
+        let package_map = write_bytes_to_temp_file(&package_table.into_bytes()).unwrap();
+        let package_map_path = package_map.path().display().to_string();
+        let flag_table = create_test_flag_table(DEFAULT_FILE_VERSION);
+        let flag_map = write_bytes_to_temp_file(&flag_table.into_bytes()).unwrap();
+        let flag_map_path = flag_map.path().display().to_string();
+        assert!(list_flags(&package_map_path, &flag_map_path, &flag_val_path).is_err());
+    }
+
+    #[test]
+    // table size lookup never overflows, however large the (possibly corrupted) count
+    fn test_get_table_size() {
+        assert_eq!(get_table_size(0).unwrap(), 7);
+        assert_eq!(get_table_size(3).unwrap(), 7);
+        assert_eq!(get_table_size(4).unwrap(), 17);
+        assert_eq!(get_table_size(805306370).unwrap(), 1610612741);
+        assert!(get_table_size(805306371).is_err());
+        assert!(get_table_size(u32::MAX / 2 + 1).is_err());
+        assert!(get_table_size(u32::MAX).is_err());
     }
 }
