@@ -45,18 +45,42 @@ pub fn find_flag_read_context(
         )));
     }
 
-    let num_buckets = (interpreted_header.node_offset - interpreted_header.bucket_offset) / 4;
+    // The header is untrusted input: it may be truncated, corrupted, or claim
+    // a larger file than was mapped. Every offset derived from it is checked
+    // against the real buffer, and the node chain is bounded so a corrupted
+    // `next_offset` can neither index out of bounds nor loop forever.
+    let file_end = std::cmp::min(interpreted_header.file_size as usize, buf.len());
+    let node_offset = interpreted_header.node_offset as usize;
+    let num_buckets = interpreted_header
+        .node_offset
+        .checked_sub(interpreted_header.bucket_offset)
+        .map(|bucket_bytes| bucket_bytes / 4)
+        .filter(|&num_buckets| num_buckets > 0)
+        .ok_or_else(|| {
+            AconfigStorageError::BytesParseFail(anyhow!(
+                "invalid bucket offset {} / node offset {} in flag table header",
+                interpreted_header.bucket_offset,
+                interpreted_header.node_offset
+            ))
+        })?;
     let bucket_index = FlagTableNode::find_bucket_index(package_id, flag, num_buckets);
 
+    // `bucket_index < num_buckets`, so `bucket_offset + 4 * bucket_index < node_offset`.
     let mut pos = (interpreted_header.bucket_offset + 4 * bucket_index) as usize;
     let mut flag_node_offset = read_u32_from_bytes(buf, &mut pos)? as usize;
-    if flag_node_offset < interpreted_header.node_offset as usize
-        || flag_node_offset >= interpreted_header.file_size as usize
-    {
+    if flag_node_offset < node_offset || flag_node_offset >= file_end {
         return Ok(None);
     }
 
+    // A well-formed table has `num_flags` nodes; visiting more means a cycle.
+    let mut remaining_nodes = interpreted_header.num_flags;
     loop {
+        if remaining_nodes == 0 {
+            return Err(AconfigStorageError::BytesParseFail(anyhow!(
+                "flag table node chain is longer than the number of flags"
+            )));
+        }
+        remaining_nodes -= 1;
         let interpreted_node = FlagTableNode::from_bytes(&buf[flag_node_offset..])?;
         if interpreted_node.package_id == package_id && interpreted_node.flag_name == flag {
             return Ok(Some(FlagReadContext {
@@ -65,7 +89,16 @@ pub fn find_flag_read_context(
             }));
         }
         match interpreted_node.next_offset {
-            Some(offset) => flag_node_offset = offset as usize,
+            Some(offset) => {
+                let offset = offset as usize;
+                if offset < node_offset || offset >= file_end {
+                    return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                        "flag table node offset {} is out of range",
+                        offset
+                    )));
+                }
+                flag_node_offset = offset;
+            }
             None => return Ok(None),
         }
     }
@@ -106,6 +139,53 @@ mod tests {
         assert_eq!(flag_context, None);
         let flag_context = find_flag_read_context(&flag_table[..], 2, "disabled_rw").unwrap();
         assert_eq!(flag_context, None);
+    }
+
+    #[test]
+    // bucket/node offsets that would underflow or give zero buckets are errors
+    fn test_invalid_bucket_offsets_error() {
+        for version in 1..=MAX_SUPPORTED_FILE_VERSION {
+            let mut table = create_test_flag_table(version);
+            table.header.node_offset = table.header.bucket_offset - 1;
+            assert!(find_flag_read_context(&table.into_bytes()[..], 0, "enabled_ro").is_err());
+
+            let mut table = create_test_flag_table(version);
+            table.header.node_offset = table.header.bucket_offset;
+            assert!(find_flag_read_context(&table.into_bytes()[..], 0, "enabled_ro").is_err());
+        }
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let flag_table = create_test_flag_table(DEFAULT_FILE_VERSION).into_bytes();
+        for len in 0..flag_table.len() {
+            // Depending on where the cut lands this is Err or Ok(None), never a panic.
+            let _ = find_flag_read_context(&flag_table[..len], 0, "enabled_ro");
+        }
+    }
+
+    #[test]
+    // a corrupted next_offset (out of range, or a cycle) is an error, not a
+    // panic or an infinite loop
+    fn test_corrupted_node_chain_errors() {
+        let mut table = create_test_flag_table(DEFAULT_FILE_VERSION);
+        let first_node_offset = table.header.node_offset;
+        // Every bucket points to the first node, which points to itself.
+        for bucket in table.buckets.iter_mut() {
+            *bucket = Some(first_node_offset);
+        }
+        table.nodes[0].next_offset = Some(first_node_offset);
+        let bytes = table.into_bytes();
+        assert!(find_flag_read_context(&bytes[..], 99, "not_in_table").is_err());
+
+        let mut table = create_test_flag_table(DEFAULT_FILE_VERSION);
+        for bucket in table.buckets.iter_mut() {
+            *bucket = Some(first_node_offset);
+        }
+        table.nodes[0].next_offset = Some(0x7fff_fff0);
+        let bytes = table.into_bytes();
+        assert!(find_flag_read_context(&bytes[..], 99, "not_in_table").is_err());
     }
 
     #[test]

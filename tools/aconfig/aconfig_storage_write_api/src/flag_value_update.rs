@@ -34,13 +34,18 @@ pub fn update_boolean_flag_value(
         )));
     }
 
-    // get byte offset to the flag
-    let head = (interpreted_header.boolean_value_offset + flag_index) as usize;
-    if head >= interpreted_header.file_size as usize {
-        return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
-            "Flag value offset goes beyond the end of the file."
-        )));
-    }
+    // get byte offset to the flag; the header is untrusted input, so check
+    // against the real buffer length as well as the header's file size.
+    let head = interpreted_header
+        .boolean_value_offset
+        .checked_add(flag_index)
+        .map(|offset| offset as usize)
+        .filter(|&offset| offset < interpreted_header.file_size as usize && offset < buf.len())
+        .ok_or_else(|| {
+            AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                "Flag value offset goes beyond the end of the file."
+            ))
+        })?;
 
     buf[head] = u8::from(flag_value).to_le_bytes()[0];
     Ok(head)

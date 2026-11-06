@@ -226,13 +226,38 @@ pub(crate) fn get_bucket_index(val: &[u8], num_buckets: u32) -> u32 {
     ret
 }
 
+/// Take the next `n` bytes at `*head`, advancing `*head` past them.
+///
+/// Returns `BytesParseFail` (rather than panicking) when the buffer is too
+/// short or the offset arithmetic overflows: storage files are read from
+/// disk by every process that evaluates a flag, so a truncated or corrupted
+/// file must surface as an error, not as a crash.
+fn take_bytes<'a>(
+    buf: &'a [u8],
+    head: &mut usize,
+    n: usize,
+) -> Result<&'a [u8], AconfigStorageError> {
+    let end = head
+        .checked_add(n)
+        .ok_or_else(|| BytesParseFail(anyhow!("byte offset overflow at {}", *head)))?;
+    let bytes = buf.get(*head..end).ok_or_else(|| {
+        BytesParseFail(anyhow!(
+            "fail to read {} bytes at offset {}: buffer has {} bytes",
+            n,
+            *head,
+            buf.len()
+        ))
+    })?;
+    *head = end;
+    Ok(bytes)
+}
+
 /// Read and parse bytes as u8
 pub fn read_u8_from_bytes(buf: &[u8], head: &mut usize) -> Result<u8, AconfigStorageError> {
     let val =
-        u8::from_le_bytes(buf[*head..*head + 1].try_into().map_err(|errmsg| {
+        u8::from_le_bytes(take_bytes(buf, head, 1)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u8 from bytes: {}", errmsg))
         })?);
-    *head += 1;
     Ok(val)
 }
 
@@ -242,10 +267,9 @@ pub(crate) fn read_u16_from_bytes(
     head: &mut usize,
 ) -> Result<u16, AconfigStorageError> {
     let val =
-        u16::from_le_bytes(buf[*head..*head + 2].try_into().map_err(|errmsg| {
+        u16::from_le_bytes(take_bytes(buf, head, 2)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u16 from bytes: {}", errmsg))
         })?);
-    *head += 2;
     Ok(val)
 }
 
@@ -257,20 +281,18 @@ pub fn read_u32_from_start_of_bytes(buf: &[u8]) -> Result<u32, AconfigStorageErr
 /// Read and parse bytes as u32
 pub fn read_u32_from_bytes(buf: &[u8], head: &mut usize) -> Result<u32, AconfigStorageError> {
     let val =
-        u32::from_le_bytes(buf[*head..*head + 4].try_into().map_err(|errmsg| {
+        u32::from_le_bytes(take_bytes(buf, head, 4)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u32 from bytes: {}", errmsg))
         })?);
-    *head += 4;
     Ok(val)
 }
 
 // Read and parse bytes as u64
 pub fn read_u64_from_bytes(buf: &[u8], head: &mut usize) -> Result<u64, AconfigStorageError> {
     let val =
-        u64::from_le_bytes(buf[*head..*head + 8].try_into().map_err(|errmsg| {
+        u64::from_le_bytes(take_bytes(buf, head, 8)?.try_into().map_err(|errmsg| {
             BytesParseFail(anyhow!("fail to parse u64 from bytes: {}", errmsg))
         })?);
-    *head += 8;
     Ok(val)
 }
 
@@ -280,9 +302,8 @@ pub(crate) fn read_str_from_bytes(
     head: &mut usize,
 ) -> Result<String, AconfigStorageError> {
     let num_bytes = read_u32_from_bytes(buf, head)? as usize;
-    let val = String::from_utf8(buf[*head..*head + num_bytes].to_vec())
+    let val = String::from_utf8(take_bytes(buf, head, num_bytes)?.to_vec())
         .map_err(|errmsg| BytesParseFail(anyhow!("fail to parse string from bytes: {}", errmsg)))?;
-    *head += num_bytes;
     Ok(val)
 }
 

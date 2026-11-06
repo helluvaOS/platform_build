@@ -45,18 +45,42 @@ pub fn find_package_read_context(
         )));
     }
 
-    let num_buckets = (interpreted_header.node_offset - interpreted_header.bucket_offset) / 4;
+    // The header is untrusted input: it may be truncated, corrupted, or claim
+    // a larger file than was mapped. Every offset derived from it is checked
+    // against the real buffer, and the node chain is bounded so a corrupted
+    // `next_offset` can neither index out of bounds nor loop forever.
+    let file_end = std::cmp::min(interpreted_header.file_size as usize, buf.len());
+    let node_offset = interpreted_header.node_offset as usize;
+    let num_buckets = interpreted_header
+        .node_offset
+        .checked_sub(interpreted_header.bucket_offset)
+        .map(|bucket_bytes| bucket_bytes / 4)
+        .filter(|&num_buckets| num_buckets > 0)
+        .ok_or_else(|| {
+            AconfigStorageError::BytesParseFail(anyhow!(
+                "invalid bucket offset {} / node offset {} in package table header",
+                interpreted_header.bucket_offset,
+                interpreted_header.node_offset
+            ))
+        })?;
     let bucket_index = PackageTableNode::find_bucket_index(package, num_buckets);
 
+    // `bucket_index < num_buckets`, so `bucket_offset + 4 * bucket_index < node_offset`.
     let mut pos = (interpreted_header.bucket_offset + 4 * bucket_index) as usize;
     let mut package_node_offset = read_u32_from_bytes(buf, &mut pos)? as usize;
-    if package_node_offset < interpreted_header.node_offset as usize
-        || package_node_offset >= interpreted_header.file_size as usize
-    {
+    if package_node_offset < node_offset || package_node_offset >= file_end {
         return Ok(None);
     }
 
+    // A well-formed table has `num_packages` nodes; visiting more means a cycle.
+    let mut remaining_nodes = interpreted_header.num_packages;
     loop {
+        if remaining_nodes == 0 {
+            return Err(AconfigStorageError::BytesParseFail(anyhow!(
+                "package table node chain is longer than the number of packages"
+            )));
+        }
+        remaining_nodes -= 1;
         let interpreted_node =
             PackageTableNode::from_bytes(&buf[package_node_offset..], interpreted_header.version)?;
         if interpreted_node.package_name == package {
@@ -67,7 +91,16 @@ pub fn find_package_read_context(
             }));
         }
         match interpreted_node.next_offset {
-            Some(offset) => package_node_offset = offset as usize,
+            Some(offset) => {
+                let offset = offset as usize;
+                if offset < node_offset || offset >= file_end {
+                    return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                        "package table node offset {} is out of range",
+                        offset
+                    )));
+                }
+                package_node_offset = offset;
+            }
             None => return Ok(None),
         }
     }
@@ -155,6 +188,37 @@ mod tests {
             find_package_read_context(&package_table[..], "com.android.aconfig.storage.test_5")
                 .unwrap();
         assert_eq!(package_context, None);
+    }
+
+    #[test]
+    // bucket/node offsets that would underflow or give zero buckets are errors
+    fn test_invalid_bucket_offsets_error() {
+        let mut table = create_test_package_table(DEFAULT_FILE_VERSION);
+        table.header.node_offset = table.header.bucket_offset - 1;
+        let bytes = table.into_bytes();
+        assert!(
+            find_package_read_context(&bytes[..], "com.android.aconfig.storage.test_1").is_err()
+        );
+
+        let mut table = create_test_package_table(DEFAULT_FILE_VERSION);
+        table.header.node_offset = table.header.bucket_offset;
+        let bytes = table.into_bytes();
+        assert!(
+            find_package_read_context(&bytes[..], "com.android.aconfig.storage.test_1").is_err()
+        );
+    }
+
+    #[test]
+    // a cyclic node chain is an error, not an infinite loop
+    fn test_cyclic_node_chain_errors() {
+        let mut table = create_test_package_table(DEFAULT_FILE_VERSION);
+        let first_node_offset = table.header.node_offset;
+        for bucket in table.buckets.iter_mut() {
+            *bucket = Some(first_node_offset);
+        }
+        table.nodes[0].next_offset = Some(first_node_offset);
+        let bytes = table.into_bytes();
+        assert!(find_package_read_context(&bytes[..], "not_in_table").is_err());
     }
 
     #[test]

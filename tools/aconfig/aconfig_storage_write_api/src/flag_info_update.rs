@@ -36,16 +36,20 @@ fn get_flag_info_offset(
         )));
     }
 
-    // get byte offset to the flag info
-    let head = match flag_type {
-        FlagValueType::Boolean => (interpreted_header.boolean_flag_offset + flag_index) as usize,
+    // get byte offset to the flag info; the header is untrusted input, so
+    // check against the real buffer length as well as the header's file size.
+    let start = match flag_type {
+        FlagValueType::Boolean => interpreted_header.boolean_flag_offset,
     };
-
-    if head >= interpreted_header.file_size as usize {
-        return Err(AconfigStorageError::InvalidStorageFileOffset(anyhow!(
-            "Flag value offset goes beyond the end of the file."
-        )));
-    }
+    let head = start
+        .checked_add(flag_index)
+        .map(|offset| offset as usize)
+        .filter(|&offset| offset < interpreted_header.file_size as usize && offset < buf.len())
+        .ok_or_else(|| {
+            AconfigStorageError::InvalidStorageFileOffset(anyhow!(
+                "Flag value offset goes beyond the end of the file."
+            ))
+        })?;
 
     Ok(head)
 }
