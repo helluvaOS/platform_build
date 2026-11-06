@@ -7,7 +7,7 @@ use aconfig_storage_read_api::package_table_query::find_package_read_context;
 use aconfig_storage_read_api::{FlagReadContext, PackageReadContext};
 
 use anyhow::Result;
-use jni::objects::{JByteBuffer, JClass, JString};
+use jni::objects::{JByteBuffer, JClass, JObject, JString};
 use jni::sys::{jboolean, jint, jlong};
 use jni::JNIEnv;
 use std::hash::Hasher;
@@ -53,6 +53,10 @@ pub extern "system" fn Java_android_aconfig_storage_AconfigStorageReadAPI_getPac
         }
         Err(errmsg) => {
             env.throw(("java/io/IOException", errmsg.to_string())).expect("failed to throw");
+            // The exception is pending: no further JNI call is allowed (it
+            // would fail and abort through the `expect` below). Return null;
+            // the Java caller sees the IOException and never reads it.
+            return JByteBuffer::from(JObject::null());
         }
     }
 
@@ -111,6 +115,8 @@ pub extern "system" fn Java_android_aconfig_storage_AconfigStorageReadAPI_getFla
         }
         Err(errmsg) => {
             env.throw(("java/io/IOException", errmsg.to_string())).expect("failed to throw");
+            // See getPackageReadContextImpl: the exception is pending, return.
+            return JByteBuffer::from(JObject::null());
         }
     }
 
