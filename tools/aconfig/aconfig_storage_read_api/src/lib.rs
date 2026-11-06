@@ -136,7 +136,7 @@ pub fn get_storage_file_version(file_path: &str) -> Result<u32, AconfigStorageEr
         AconfigStorageError::FileReadFail(anyhow!("Failed to open file {}: {}", file_path, errmsg))
     })?;
     let mut buffer = [0; 4];
-    file.read(&mut buffer).map_err(|errmsg| {
+    file.read_exact(&mut buffer).map_err(|errmsg| {
         AconfigStorageError::FileReadFail(anyhow!(
             "Failed to read 4 bytes from file {}: {}",
             file_path,
@@ -515,5 +515,16 @@ mod tests {
         assert_eq!(get_storage_file_version("./tests/data/v1/flag_v1.map").unwrap(), 1);
         assert_eq!(get_storage_file_version("./tests/data/v1/flag_v1.val").unwrap(), 1);
         assert_eq!(get_storage_file_version("./tests/data/v1/flag_v1.info").unwrap(), 1);
+    }
+
+    #[test]
+    // a file shorter than the version field is an error, not version 0
+    fn test_storage_version_query_short_file() {
+        let storage_dir = create_test_storage_files();
+        let short_file = storage_dir.clone() + "/short";
+        for len in 0..4 {
+            fs::write(&short_file, vec![1u8; len]).unwrap();
+            assert!(get_storage_file_version(&short_file).is_err(), "{} bytes", len);
+        }
     }
 }

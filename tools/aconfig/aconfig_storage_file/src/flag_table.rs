@@ -196,11 +196,11 @@ impl FlagTable {
         let num_buckets = crate::get_table_size(num_flags)?;
         let mut head = header.into_bytes().len();
         let buckets = (0..num_buckets)
-            .map(|_| match read_u32_from_bytes(bytes, &mut head).unwrap() {
-                0 => None,
-                val => Some(val),
+            .map(|_| match read_u32_from_bytes(bytes, &mut head)? {
+                0 => Ok(None),
+                val => Ok(Some(val)),
             })
-            .collect();
+            .collect::<Result<Vec<_>, AconfigStorageError>>()?;
         let nodes = (0..num_flags)
             .map(|_| {
                 let node = FlagTableNode::from_bytes(&bytes[head..])?;
@@ -258,6 +258,15 @@ mod tests {
         let mut head = 0;
         let version_from_file = read_u32_from_bytes(bytes, &mut head).unwrap();
         assert_eq!(version_from_file, DEFAULT_FILE_VERSION);
+    }
+
+    #[test]
+    // a truncated file is an error, not a panic
+    fn test_truncated_file_errors() {
+        let bytes = create_test_flag_table(DEFAULT_FILE_VERSION).into_bytes();
+        for len in 0..bytes.len() {
+            assert!(FlagTable::from_bytes(&bytes[..len]).is_err(), "truncated to {} bytes", len);
+        }
     }
 
     // this test point locks down file type check
