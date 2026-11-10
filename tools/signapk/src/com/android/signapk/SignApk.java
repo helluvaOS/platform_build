@@ -473,7 +473,10 @@ class SignApk {
 
             // 'offset' is the offset into the file at which we expect the entry's data to begin.
             // This is the value we need to make a multiple of 'alignment'.
-            offset += JarFile.LOCHDR + outEntry.getName().length();
+            // ZIP entry names are written as UTF-8 bytes, not UTF-16 code units.
+            // Counting characters misaligns subsequent STORED entries for non-ASCII names.
+            offset += JarFile.LOCHDR
+                    + outEntry.getName().getBytes(StandardCharsets.UTF_8).length;
             if (firstEntry) {
                 // The first entry in a jar file has an extra field of four bytes that you can't get
                 // rid of; any extra data you specify in the JarEntry is appended to these forced
