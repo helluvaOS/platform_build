@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe893a1_282235b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2026-11-23T20:03:20Z",
+      "side": 1,
+      "message": "Overall LGTM (+1), leaving unresolved just to double-check NOTICE.txt:\n\nBecause declare-container-license-deps only provides a root mapping for $(chunked_cts_out) (cts_restorer) and not for $(chunked_cts_source_zip) (android-cts.zip), noticeindex.go (getInstallPaths) doesn\u0027t match any transitive entries from android-cts.zip against install_map. As a result, NOTICE.txt still keeps all the license texts from android-cts.zip (ni.libHash), but drops every \"\u003clibrary\u003e used by: \u003cfile\u003e\" header for licenses coming solely from android-cts.zip.\n\nAdding $(chunked_cts_source_zip)/:/android-cts/ to the root mappings here should preserve /android-cts/... attribution paths alongside /android-cts/tools/cts_restorer (could you verify the generated NOTICE.txt for used by: lines on entries from android-cts.zip?).",
+      "revId": "267e29676fec77788810968eeb41e1697951200f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
