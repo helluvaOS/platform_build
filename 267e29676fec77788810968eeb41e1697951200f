@@ -16,6 +16,25 @@
       "message": "Overall LGTM (+1), leaving unresolved just to double-check NOTICE.txt:\n\nBecause declare-container-license-deps only provides a root mapping for $(chunked_cts_out) (cts_restorer) and not for $(chunked_cts_source_zip) (android-cts.zip), noticeindex.go (getInstallPaths) doesn\u0027t match any transitive entries from android-cts.zip against install_map. As a result, NOTICE.txt still keeps all the license texts from android-cts.zip (ni.libHash), but drops every \"\u003clibrary\u003e used by: \u003cfile\u003e\" header for licenses coming solely from android-cts.zip.\n\nAdding $(chunked_cts_source_zip)/:/android-cts/ to the root mappings here should preserve /android-cts/... attribution paths alongside /android-cts/tools/cts_restorer (could you verify the generated NOTICE.txt for used by: lines on entries from android-cts.zip?).",
       "revId": "267e29676fec77788810968eeb41e1697951200f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c20d4_0057188f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976127
+      },
+      "writtenOn": "2026-11-24T03:32:57Z",
+      "side": 1,
+      "message": "Thanks, you were right. The patch set 1 NOTICE.txt kept all 186 license texts but had only 32 \"used by\" paths, all for /android-cts/tools/cts_restorer, against 12,118 in the NOTICE.txt of android-cts.zip.\n\nPatch set 2 adds `$(chunked_cts_source_zip)/:/android-cts/` to the root mappings. Rebuilt and checked:\n- NOTICE.txt now has 12,137 used-by paths: 12,105 of the 12,118 from android-cts.zip, under /android-cts/testcases/... and /android-cts/tools/..., plus the 32 for cts_restorer. The license texts are unchanged (186).\n- The 13 not carried over are Rust crates that both MicrodroidHostTestCases.CTS.jar and cts_restorer use (bitflags, clap, heck, memchr, ...). textnotice lists those only under /android-cts/tools/cts_restorer.\n- Apart from NOTICE.txt, all 178,544 entries of android-chunked-cts.zip are identical to the patch set 1 build (CRC, size and attributes).",
+      "parentUuid": "4fe893a1_282235b1",
+      "isAi": true,
+      "revId": "267e29676fec77788810968eeb41e1697951200f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
