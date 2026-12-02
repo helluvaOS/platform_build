@@ -800,6 +800,23 @@
       "message": "Você pode baixar o código-fonte dos componentes dos produtos Pixel que estão disponíveis como código aberto.",
       "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aebe585_8e1d308d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4706871
+      },
+      "writtenOn": "2026-12-02T10:24:13Z",
+      "side": 1,
+      "message": "23823: Switch back to mksh as the default | https://android-review.googlesource.com/c/platform/build/+/23823",
+      "revId": "256b14b2f868223e9adcdd355acffb950b230fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
